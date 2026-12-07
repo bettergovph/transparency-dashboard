@@ -96,7 +96,7 @@ const Navigation = () => {
             {/* Logo and Title */}
             <div className="flex items-center gap-2 sm:gap-3 lg:gap-8">
               <img
-                src="https://bettergov.ph/logos/svg/BetterGov_Icon-Primary.svg"
+                src="https://assets.bettergov.ph/logos/svg/icon-primary.svg"
                 alt="BetterGov.ph Logo"
                 className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12"
               />
