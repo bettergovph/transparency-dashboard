@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight, BarChart3, Building2, ChevronDown, Coins, Database,
-  Blocks, FileText, Grid2X2, HardHat, Landmark, MapPin, Menu,
+  Blocks, FileText, Grid2X2, HardHat, Landmark, MapPin, Menu, Orbit,
   Search, Users, X,
 } from 'lucide-react'
 import { projectGroups } from '@/data/projects'
@@ -42,7 +42,7 @@ const groups = [
   },
 ]
 
-const navItem = 'flex w-full items-center gap-[7px] border-b-[3px] border-transparent px-[18px] lg:max-[1140px]:px-2.5 whitespace-nowrap py-[15px] text-left font-display text-[14.5px] font-semibold text-ed-ink-2 transition-colors hover:bg-ed-navy-tint hover:text-ed-navy lg:w-auto'
+const navItem = 'flex w-full items-center gap-[7px] border-b-[3px] border-transparent px-[18px] lg:max-xl:px-1.5 lg:max-xl:gap-1 whitespace-nowrap py-[15px] text-left font-display text-[14.5px] font-semibold text-ed-ink-2 transition-colors hover:bg-ed-navy-tint hover:text-ed-navy lg:w-auto'
 const activeItem = 'border-ed-navy bg-ed-navy-tint text-ed-navy'
 
 function Projects({ close }: { close: () => void }) {
@@ -227,12 +227,15 @@ export default function Navigation() {
             <Link to="/treasury" onClick={close} className={cn(navItem, pathname.startsWith('/treasury') && activeItem)}>
               <Building2 size={15} aria-hidden /> Treasury
             </Link>
+            <Link to="/universe" onClick={close} className={cn(navItem, pathname === '/universe' && activeItem)}>
+              <Orbit size={15} aria-hidden /> Universe
+            </Link>
             <Link to="/#sources" onClick={close} className={cn(navItem, hash === '#sources' && activeItem)}>
               <Database size={15} aria-hidden /> Data sources
             </Link>
           </nav>
           <nav ref={quickLinks} aria-label="Quick links" className="relative flex gap-0.5 overflow-x-auto [scrollbar-width:none] lg:hidden">
-            {[['Overview', '/'], ['Procurement', '/procurement'], ['Budget', '/budget'], ['Infrastructure', '/dpwh'], ['Tax collections', '/bir'], ['Treasury', '/treasury'], ['Data sources', '/#sources']].map(([label, path]) => {
+            {[['Overview', '/'], ['Procurement', '/procurement'], ['Budget', '/budget'], ['Infrastructure', '/dpwh'], ['Tax collections', '/bir'], ['Treasury', '/treasury'], ['Universe', '/universe'], ['Data sources', '/#sources']].map(([label, path]) => {
               const active = pathname + hash === path || pathname.startsWith(path + '/') ||
                 (path === '/procurement' && /^\/(awardees|locations|contractors|categories|organizations)(\/|$)/.test(pathname))
               return (

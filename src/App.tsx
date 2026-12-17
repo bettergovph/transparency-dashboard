@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import DataHighlights from './components/DataHighlights'
 
 const EnhancedSearchInterface = lazy(() => import('./components/EnhancedSearchInterface'))
@@ -35,6 +35,13 @@ const DPWHContractorsPage = lazy(() => import('./components/dpwh/DPWHContractors
 const DPWHContractorPage = lazy(() => import('./components/dpwh/DPWHContractorPage'))
 const DPWHContractorProjectsPage = lazy(() => import('./components/dpwh/DPWHContractorProjectsPage'))
 const DPWHProjectPage = lazy(() => import('./components/dpwh/DPWHProjectPage'))
+
+const OCDSNetworkGraph = lazy(() => import('./components/network/OCDSNetworkGraph'))
+
+function NetworkRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={`/universe${search}`} replace />
+}
 
 function ScrollToPage() {
   const { pathname, hash, key } = useLocation()
@@ -89,6 +96,8 @@ function App() {
           <Route path="/dpwh/contractors/:slug" element={<DPWHContractorPage />} />
           <Route path="/dpwh/contractors/:slug/projects" element={<DPWHContractorProjectsPage />} />
           <Route path="/dpwh/projects/:contractId" element={<DPWHProjectPage />} />
+          <Route path="/universe" element={<Suspense fallback={<div className="h-screen bg-[#02030a]" />}><OCDSNetworkGraph /></Suspense>} />
+          <Route path="/network" element={<NetworkRedirect />} />
           <Route path="/contractors" element={<ContractorsPage />} />
           <Route path="/organizations" element={<OrganizationsListPage />} />
           <Route path="/locations" element={<LocationsListPage />} />
