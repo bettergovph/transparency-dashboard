@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Building2, FileText, HardHat, Landmark, Loader2, MapPin, Search, Users, X } from 'lucide-react'
+import { displayRecord } from '@/lib/utils'
 import { searchIndex, budgetIndex, dpwhIndex, awardeesIndex, areasIndex, organizationsIndex } from '@/lib/meilisearch'
 
 const indices = [
@@ -164,8 +165,8 @@ export default function RecordSearch() {
                 >
                   <Icon aria-hidden size={18} className="shrink-0 text-ed-navy" />
                   <div className="min-w-0 grow">
-                    <div className="truncate font-medium">{title || label}</div>
-                    <div className="truncate text-xs text-gray-600">{label}{detail && ' · ' + detail}</div>
+                    <div className="truncate font-medium">{displayRecord(title || label)}</div>
+                    <div className="truncate text-xs text-gray-600">{label}{detail && ' · ' + displayRecord(detail)}</div>
                   </div>
                   <ArrowRight aria-hidden size={16} className="shrink-0 text-ed-navy" />
                 </Link>

@@ -102,7 +102,7 @@ export async function searchFilterOptions(
       attributesToRetrieve: [field],
     })
 
-    return result.hits.map((hit: any) => ({
+    return result.hits.filter(hit => hit[field]).map(hit => ({
       value: hit[field],
       label: hit[field],
     }))
@@ -168,7 +168,7 @@ export async function searchBudgetFilterOptions(
     const uniqueValues = new Set<string>()
     const options: FilterOption[] = []
 
-    result.hits.forEach((hit: any) => {
+    result.hits.forEach(hit => {
       const value = hit[field]
       if (value && !uniqueValues.has(value)) {
         uniqueValues.add(value)

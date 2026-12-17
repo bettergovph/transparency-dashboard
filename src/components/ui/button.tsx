@@ -14,14 +14,14 @@ const buttonVariants = cva(
         outline:
           "btn-outline",
         secondary:
-          "bg-gray-100 text-black hover:bg-gray-200",
+          "bg-ed-paper-2 text-ed-navy-ink hover:bg-ed-navy-tint",
         ghost: "btn-ghost",
-        link: "text-black underline-offset-4 hover:underline",
+        link: "text-ed-navy underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 py-2 px-4",
-        sm: "h-9 px-3 rounded-md",
-        lg: "h-11 px-8 rounded-md",
+        sm: "h-9 px-3",
+        lg: "h-11 px-8",
         icon: "h-10 w-10",
       },
     },
@@ -52,4 +52,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export { Button, buttonVariants }
+export { Button }

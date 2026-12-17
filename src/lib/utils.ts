@@ -28,3 +28,8 @@ export function fromSlug(slug: string): string {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
 }
+
+// Keep the published spelling for index filters, decoding entities only in UI text.
+export function displayRecord(value: string) {
+  return value.replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#0?39;/g, "'")
+}

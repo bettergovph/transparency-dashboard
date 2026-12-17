@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useDashboardParams } from '@/lib/useDashboardParams'
 import { Helmet } from '@dr.pogodin/react-helmet'
 import { Info, Search } from 'lucide-react'
+import { displayRecord } from '@/lib/utils'
 import { filterIndices } from '@/lib/meilisearch'
 import Navigation from './Navigation'
 import Footer from './Footer'
@@ -206,7 +207,7 @@ export default function ProcurementDirectory({ directory }: { directory: Directo
                       <span className="md:hidden">#</span>{start + i + 1}
                     </td>
                     <th scope="row" className="text-left font-medium wrap-anywhere max-md:pb-2 md:w-2/5 md:px-4 md:py-3">
-                      <Link to={`/${path}/${encodeURIComponent(row.name)}`} className="text-ed-navy hover:underline">{row.name}</Link>
+                      <Link to={`/${path}/${encodeURIComponent(row.name)}`} className="text-ed-navy hover:underline">{displayRecord(row.name)}</Link>
                     </th>
                     <td className="md:px-4 md:py-3">
                       <span className="float-left text-ed-ink-2 md:hidden">Contracts</span>

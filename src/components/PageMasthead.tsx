@@ -10,7 +10,7 @@ type PageMastheadProps = {
 
 export default function PageMasthead({ eyebrow, title, description, meta, children }: PageMastheadProps) {
   return (
-    <section className="bg-ed-navy-2 text-white">
+    <section aria-label={title} className="bg-ed-navy-2 text-white">
       <div className="page-width py-6 md:py-9">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-white/25 pb-3 text-white/90">
           <span className="eyebrow">{eyebrow}</span>
