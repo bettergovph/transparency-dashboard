@@ -68,6 +68,8 @@ interface BreakdownProps {
 }
 
 function BreakdownChart({ chartData, lineItems, latestTotals, total, latestYear, onSelect }: BreakdownProps) {
+  const combined = latestTotals.reduce((sum, item) => sum + item.total, 0)
+  const overlapping = total > 0 && Math.round(combined / total * 1000) > 1000
   const colorFor = (name: string) => {
     const index = lineItems.findIndex(item => item.name === name)
     return index < 0 ? '#9fb2cc' : chartColors[index % chartColors.length]
@@ -93,6 +95,11 @@ function BreakdownChart({ chartData, lineItems, latestTotals, total, latestYear,
         </LineChart>
       </ResponsiveContainer>
       <p className="eyebrow mt-2 border-b border-ed-rule pb-2">{latestYear} breakdown</p>
+      {overlapping && (
+        <p className="border-b border-ed-rule py-2 text-xs leading-relaxed text-ed-ink-2">
+          Some line items overlap. Shares use the Treasury’s reported total and can add up to more than 100%.
+        </p>
+      )}
       {latestTotals.map(item => (
         <button
           key={item.name}
@@ -256,13 +263,18 @@ const TreasuryOverview = () => {
     )
   }
 
+  // Detail rows can overlap or round differently. Sum the monthly parent rows.
+  const reportedTotal = (category: string, subcategory = '') => data
+    .filter(row => row.year === latestYear && row.category === category && row.subcategory === subcategory && !row.line_item)
+    .reduce((sum, row) => sum + row.value, 0)
+
   // Get all revenue subcategories
   const revenueSubcategories = [...new Set(data.filter(r => r.category === 'Revenues' && r.subcategory !== '').map(r => r.subcategory))]
   const revenueData: RevenueSubcategory[] = revenueSubcategories.map(subcat => {
     const lineItems = getLineItemTrends('Revenues', subcat)
     const chartData = convertToChartData(lineItems)
     const latestTotals = getLatestYearTotals('Revenues', subcat)
-    const total = latestTotals.reduce((sum, item) => sum + item.total, 0)
+    const total = reportedTotal('Revenues', subcat)
     return { name: subcat, lineItems, chartData, latestTotals, total }
   })
 
@@ -309,7 +321,7 @@ const TreasuryOverview = () => {
   const expenditureLineItems = getLineItemTrends('Expenditures', '')
   const expenditureChartData = convertToChartData(expenditureLineItems)
   const expenditureLatestTotals = getLatestYearTotals('Expenditures', '')
-  const totalExpenditures = expenditureLatestTotals.reduce((sum, item) => sum + item.total, 0)
+  const totalExpenditures = reportedTotal('Expenditures')
 
   return (
     <>

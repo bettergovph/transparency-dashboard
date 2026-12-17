@@ -76,7 +76,6 @@ interface GAARegionData {
 interface GAAYearData {
   year: number
   regions: GAARegionData[]
-  total: number
 }
 
 interface GAAData {
@@ -99,6 +98,7 @@ const BIRDashboard = () => {
   const [regionByYear, setRegionByYear] = useState<RegionByYearData[]>([])
   const [regionByMonth, setRegionByMonth] = useState<RegionByMonthData[]>([])
   const [gaaData, setGaaData] = useState<GAAData | null>(null)
+  const [nationalBudget, setNationalBudget] = useState<{ year: number; amount: number }[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   // Filters
@@ -127,14 +127,19 @@ const BIRDashboard = () => {
           yearRes,
           regionYearRes,
           regionMonthRes,
-          gaaRes
+          gaaRes,
+          nationalTotals
         ] = await Promise.all([
           fetch('/data/bir/aggregates/area_by_year.json'),
           fetch('/data/bir/aggregates/monthly_time_series.json'),
           fetch('/data/bir/aggregates/total_by_year.json'),
           fetch('/data/bir/aggregates/region_by_year.json'),
           fetch('/data/bir/aggregates/region_by_month.json'),
-          fetch('/data/bir/aggregates/gaa_by_region.json')
+          fetch('/data/bir/aggregates/gaa_by_region.json'),
+          fetch('/data/gaa/aggregates/yearly_totals.json')
+            .then(response => response.json())
+            .then(result => result.data ?? [])
+            .catch(() => [])
         ])
 
         const areaYearData = await areaYearRes.json()
@@ -150,6 +155,7 @@ const BIRDashboard = () => {
         setRegionByYear(regionYearData.data)
         setRegionByMonth(regionMonthData.data)
         setGaaData(gaaDataRes)
+        setNationalBudget(nationalTotals)
 
         const years = yearData.data.map((y: YearlyData) => y.year).sort((a: number, b: number) => b - a)
         setAvailableYears(years)
@@ -229,10 +235,12 @@ const BIRDashboard = () => {
   const trend = [...(national ? totalByYear : selectedRegionData?.values ?? [])]
     .sort((a, b) => a.year - b.year)
     .map(({ year, total }) => {
-      const budget = national
-        ? gaaData?.data.find(row => row.year === year)?.total
-        : getGAAForRegion(selectedRegion, year)
-      return { year, total, gaa: budget ? budget / 1_000_000 : null }
+      // The regional file has partial coverage in 2020–21. Compare national
+      // collections with full GAA totals (thousands), regional ones with pesos.
+      const budgetMillions = national
+        ? (nationalBudget.find(row => row.year === year)?.amount ?? 0) / 1_000
+        : getGAAForRegion(selectedRegion, year) / 1_000_000
+      return { year, total, gaa: budgetMillions || null }
     })
 
   const formatCurrencyInMillions = (value: number) =>
