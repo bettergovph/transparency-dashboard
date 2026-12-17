@@ -39,29 +39,28 @@ const RegionalAllocationsPage = () => {
   const [availableYears, setAvailableYears] = useState<number[]>([])
 
   useEffect(() => {
+    const loadRegionalData = async () => {
+      try {
+        const response = await fetch('/data/bir/aggregates/gaa_by_region.json')
+        const data: RegionalData = await response.json()
+        setRegionalData(data)
+
+        // Extract available years
+        const years = data.data.map(d => d.year).sort((a, b) => b - a)
+        setAvailableYears(years)
+        if (years.length > 0) {
+          setSelectedYear(years[0])
+        }
+
+        setLoading(false)
+      } catch (error) {
+        console.error('Error loading regional data:', error)
+        setLoading(false)
+      }
+    }
+
     loadRegionalData()
   }, [])
-
-  const loadRegionalData = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch('/data/bir/aggregates/gaa_by_region.json')
-      const data: RegionalData = await response.json()
-      setRegionalData(data)
-
-      // Extract available years
-      const years = data.data.map(d => d.year).sort((a, b) => b - a)
-      setAvailableYears(years)
-      if (years.length > 0) {
-        setSelectedYear(years[0])
-      }
-
-      setLoading(false)
-    } catch (error) {
-      console.error('Error loading regional data:', error)
-      setLoading(false)
-    }
-  }
 
   const formatCurrency = (value: number) => {
     // Regional allocation data is already in actual pesos, not thousands
@@ -173,14 +172,12 @@ const RegionalAllocationsPage = () => {
         <BudgetHeader
           title="Regional Allocations"
           subtitle="National budget allocation per region"
-          icon={<MapPin className="h-5 w-5 md:h-6 md:w-6 text-white" />}
           availableYears={availableYears}
           selectedYear={selectedYear}
           onYearChange={setSelectedYear}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           searchPlaceholder="Search regions..."
-          showSearch={true}
         />
 
         {/* Content Area with Padding */}

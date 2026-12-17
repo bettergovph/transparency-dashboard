@@ -1,140 +1,87 @@
-import { Search } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { CalendarDays, Search } from 'lucide-react'
+import PageMasthead from '@/components/PageMasthead'
 
 interface BudgetHeaderProps {
   title: string
   subtitle: string
-  icon: React.ReactNode
   availableYears: number[]
   selectedYear: number
   onYearChange: (year: number) => void
   searchQuery?: string
   onSearchChange?: (query: string) => void
   searchPlaceholder?: string
-  showSearch?: boolean
+  linkToSearch?: boolean
 }
 
 const BudgetHeader = ({
   title,
   subtitle,
-  icon,
   availableYears,
   selectedYear,
   onYearChange,
   searchQuery = '',
   onSearchChange,
-  searchPlaceholder = 'Search...',
-  showSearch = true
-}: BudgetHeaderProps) => {
-  return (
-    <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
-      <div className="px-4 sm:px-6 lg:px-8 py-4">
-        {/* Desktop: Single Row with Title, Search, and Year Selection */}
-        <div className="hidden lg:flex items-center gap-4 max-w-[1800px] mx-auto">
-          {/* Title Section */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="p-2 bg-blue-600 rounded-lg">
-              {icon}
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-gray-900 whitespace-nowrap leading-tight">
-                {title}
-              </h1>
-              <p className="text-xs text-gray-600 whitespace-nowrap">
-                {subtitle}
-              </p>
-            </div>
-          </div>
-
-          {/* Search Bar */}
-          {showSearch && onSearchChange && (
-            <div className="flex-1 min-w-0 max-w-md">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder={searchPlaceholder}
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Year Tabs */}
-          <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-            {availableYears.map((year) => (
+  searchPlaceholder = 'Search',
+  linkToSearch
+}: BudgetHeaderProps) => (
+  <>
+    <PageMasthead
+      eyebrow="General Appropriations Act"
+      title={title}
+      description={subtitle}
+      meta={`FY ${selectedYear}`}
+    />
+    <div className="border-b border-ed-rule bg-ed-paper-2">
+      <div className="page-width flex flex-wrap items-center justify-between gap-3 py-4">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="eyebrow flex items-center gap-2" id="budget-year">
+            <CalendarDays size={16} className="text-ed-navy" aria-hidden="true" />
+            Fiscal year
+          </span>
+          <select
+            className="h-10 border border-ed-rule-strong bg-white px-2 text-sm font-semibold text-ed-navy sm:hidden"
+            aria-labelledby="budget-year"
+            value={selectedYear}
+            onChange={event => onYearChange(Number(event.target.value))}
+          >
+            {availableYears.map(year => <option key={year}>{year}</option>)}
+          </select>
+          <div className="hidden divide-x divide-ed-rule-strong border border-ed-rule-strong sm:flex" role="group" aria-labelledby="budget-year">
+            {availableYears.map(year => (
               <button
                 key={year}
                 onClick={() => onYearChange(year)}
-                className={`px-3 py-1.5 rounded-md font-semibold text-sm transition-all whitespace-nowrap ${selectedYear === year
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
+                aria-pressed={year === selectedYear}
+                className="min-h-10 bg-white px-3 text-sm font-semibold text-ed-ink-2 hover:bg-blue-50 aria-pressed:bg-ed-navy aria-pressed:text-white lg:px-4"
               >
                 {year}
               </button>
             ))}
           </div>
         </div>
-
-        {/* Mobile: Stacked Layout */}
-        <div className="lg:hidden max-w-[1800px] mx-auto">
-          {/* Title Section */}
-          <div className="flex items-center gap-3 mb-3">
-            <div className="p-2 bg-blue-600 rounded-lg">
-              {icon}
-            </div>
-            <div className="flex-1 min-w-0">
-              <h1 className="text-base font-bold text-gray-900 truncate">
-                {title}
-              </h1>
-              <p className="text-xs text-gray-600 truncate">
-                {subtitle}
-              </p>
-            </div>
-          </div>
-
-          {/* Search Bar */}
-          {showSearch && onSearchChange && (
-            <div className="mb-3" bg-white rounded-lg shadow-sm>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder={searchPlaceholder}
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  autoFocus
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Year Selection */}
-          <div>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase mb-2">Select Year</h3>
-            <div className="flex flex-wrap gap-2">
-              {availableYears.map((year) => (
-                <button
-                  key={year}
-                  onClick={() => onYearChange(year)}
-                  className={`px-3 py-1.5 rounded-md font-semibold text-sm transition-all ${selectedYear === year
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        {onSearchChange && (
+          <label className="relative w-full lg:max-w-sm">
+            <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ed-ink-2" aria-hidden="true" />
+            <input
+              type="search"
+              aria-label={searchPlaceholder}
+              placeholder={searchPlaceholder}
+              value={searchQuery}
+              onChange={event => onSearchChange(event.target.value)}
+              className="h-11 w-full border border-ed-rule-strong bg-white pr-3 pl-10 text-base sm:text-sm"
+            />
+          </label>
+        )}
+        {linkToSearch && (
+          <Link to={`/budget/search?year=${selectedYear}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-ed-navy hover:underline">
+            <Search size={16} aria-hidden="true" />
+            <span>Search<span className="hidden min-[400px]:inline"> line items</span></span>
+          </Link>
+        )}
       </div>
     </div>
-  )
-}
+  </>
+)
 
 export default BudgetHeader

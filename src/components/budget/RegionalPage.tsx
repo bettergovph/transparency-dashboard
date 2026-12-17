@@ -6,6 +6,7 @@ import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, BarChart, 
 import Navigation from '../Navigation'
 import Footer from '../Footer'
 import BudgetHeader from './BudgetHeader'
+import Summary from '@/components/Summary'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 interface RegionData {
@@ -38,39 +39,29 @@ const RegionalPage = () => {
   const [regionalData, setRegionalData] = useState<RegionalData | null>(null)
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedYear, setSelectedYear] = useState<number>(year ? parseInt(year) : 2026)
   const [availableYears, setAvailableYears] = useState<number[]>([])
+  const selectedYear = year ? Number(year) : availableYears[0]
 
   useEffect(() => {
+    const loadRegionalData = async () => {
+      try {
+        const response = await fetch('/data/bir/aggregates/gaa_by_region.json')
+        const data: RegionalData = await response.json()
+        setRegionalData(data)
+
+        // Extract available years
+        const years = data.data.map(d => d.year).sort((a, b) => b - a)
+        setAvailableYears(years)
+
+        setLoading(false)
+      } catch (error) {
+        console.error('Error loading regional data:', error)
+        setLoading(false)
+      }
+    }
+
     loadRegionalData()
   }, [])
-
-  useEffect(() => {
-    if (year) {
-      setSelectedYear(parseInt(year))
-    }
-  }, [year])
-
-  const loadRegionalData = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch('/data/bir/aggregates/gaa_by_region.json')
-      const data: RegionalData = await response.json()
-      setRegionalData(data)
-
-      // Extract available years
-      const years = data.data.map(d => d.year).sort((a, b) => b - a)
-      setAvailableYears(years)
-      if (!year && years.length > 0) {
-        setSelectedYear(years[0])
-      }
-
-      setLoading(false)
-    } catch (error) {
-      console.error('Error loading regional data:', error)
-      setLoading(false)
-    }
-  }
 
   const formatCurrency = (value: number) => {
     // Regional allocation data is already in actual pesos, not thousands
@@ -177,86 +168,49 @@ const RegionalPage = () => {
 
       <Navigation />
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-        {/* Sticky Header */}
+      <main>
         <BudgetHeader
-          title="Regional"
-          subtitle="National budget allocation per region"
-          icon={<MapPin className="h-5 w-5 md:h-6 md:w-6 text-white" />}
+          title="Regional budgets"
+          subtitle="Review how the national budget is allocated across regions."
           availableYears={availableYears}
           selectedYear={selectedYear}
           onYearChange={(newYear) => {
-            setSelectedYear(newYear)
             navigate(`/budget/${newYear}/regional`)
           }}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          searchPlaceholder="Search regions..."
-          showSearch={true}
+          searchPlaceholder="Search regions"
         />
 
-        {/* Content Area with Padding */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-          {/* Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 max-w-[1800px] mx-auto">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Regions ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-blue-600">
-                  {filteredRegions.length}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Active regions</p>
-              </CardContent>
-            </Card>
+        <div className="page-width py-6">
+          <Summary className="mb-6 max-md:grid-cols-2 max-md:[&>div:first-child]:col-span-2" items={[
+            { label: 'Total allocation', value: formatCurrency(currentYearData.total), detail: 'National budget' },
+            { label: 'Regions', value: filteredRegions.length, detail: 'Matching regions', icon: MapPin },
+            {
+              label: 'Annual change',
+              value: previousTotal ? `${yoyChange > 0 ? '+' : ''}${yoyChange.toFixed(2)}%` : '—',
+              detail: previousTotal ? `From ${selectedYear - 1}` : 'No prior year available',
+              icon: TrendingUp
+            },
+          ]} />
 
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Allocation ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-green-600">
-                  {formatCurrency(currentYearData.total)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">National budget</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Year-over-Year Change</CardDescription>
-                <CardTitle className={`text-2xl flex items-center gap-2 ${yoyChange > 0 ? 'text-green-600' : yoyChange < 0 ? 'text-red-600' : 'text-gray-600'
-                  }`}>
-                  <TrendingUp className={`h-6 w-6 ${yoyChange < 0 ? 'rotate-180' : ''
-                    }`} />
-                  {yoyChange > 0 ? '+' : ''}{yoyChange.toFixed(2)}%
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">vs {selectedYear - 1}</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Year-over-Year Trend Chart */}
-          <div className="mb-6 max-w-[1800px] mx-auto">
+          <div className="mb-6 grid gap-5 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>National Budget Trend (2020-2026)</CardTitle>
+                <CardTitle>National budget by year</CardTitle>
                 <CardDescription>Total budget allocation across all regions</CardDescription>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={yearOverYearData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-ed-rule)" />
                     <XAxis
                       dataKey="year"
-                      stroke="#6b7280"
+                      stroke="var(--color-ed-ink-2)"
                       style={{ fontSize: '12px' }}
                     />
                     <YAxis
-                      stroke="#6b7280"
+                      stroke="var(--color-ed-ink-2)"
                       style={{ fontSize: '12px' }}
                       tickFormatter={(value) => `₱${(value / 1_000_000_000_000).toFixed(1)}T`}
                     />
@@ -276,42 +230,40 @@ const RegionalPage = () => {
                       }}
                     />
                     <Line
+                      isAnimationActive={false}
                       type="monotone"
                       dataKey="total"
-                      stroke="#2563eb"
+                      stroke="var(--color-ed-navy)"
                       strokeWidth={3}
-                      dot={{ fill: '#2563eb', r: 5 }}
+                      dot={{ fill: 'var(--color-ed-navy)', r: 5 }}
                       activeDot={{ r: 7 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
               </CardContent>
             </Card>
-          </div>
 
-          {/* Regional Comparison Chart */}
-          <div className="mb-6 max-w-[1800px] mx-auto">
             <Card>
               <CardHeader>
-                <CardTitle>Top 10 Regions by Allocation ({selectedYear})</CardTitle>
+                <CardTitle>Top 10 regions by allocation ({selectedYear})</CardTitle>
                 <CardDescription>Budget allocation in billions (₱B)</CardDescription>
               </CardHeader>
               <CardContent>
-                <ResponsiveContainer width="100%" height={400}>
+                <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={topRegionsChartData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--color-ed-rule)" />
                     <XAxis
                       type="number"
-                      stroke="#6b7280"
+                      stroke="var(--color-ed-ink-2)"
                       style={{ fontSize: '12px' }}
                       tickFormatter={(value) => `₱${value.toFixed(0)}B`}
                     />
                     <YAxis
                       type="category"
                       dataKey="region"
-                      stroke="#6b7280"
+                      stroke="var(--color-ed-ink-2)"
                       style={{ fontSize: '11px' }}
-                      width={150}
+                      width={112}
                     />
                     <Tooltip
                       content={({ active, payload }) => {
@@ -328,7 +280,7 @@ const RegionalPage = () => {
                         return null
                       }}
                     />
-                    <Bar dataKey="gaa" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                    <Bar isAnimationActive={false} dataKey="gaa" fill="var(--color-ed-navy)" />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -336,7 +288,7 @@ const RegionalPage = () => {
           </div>
 
           {/* Regional Cards Grid */}
-          <div className="max-w-[1800px] mx-auto">
+          <div>
             <h2 className="text-xl font-bold text-gray-900 mb-4">All Regions ({selectedYear})</h2>
 
             {/* Desktop Table View */}
@@ -376,7 +328,7 @@ const RegionalPage = () => {
                         return (
                           <tr key={region.region} className="hover:bg-gray-50 transition-colors">
                             <td className="px-6 py-4 whitespace-nowrap">
-                              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">
+                              <span className="inline-flex items-center justify-center w-8 h-8 bg-ed-paper-2 text-ed-navy font-mono text-sm">
                                 {index + 1}
                               </span>
                             </td>
@@ -396,9 +348,9 @@ const RegionalPage = () => {
                                 <span className="text-sm font-medium text-gray-900">
                                   {percentage.toFixed(2)}%
                                 </span>
-                                <div className="w-24 bg-gray-200 rounded-full h-1.5">
+                                <div className="w-24 bg-gray-200 h-1.5">
                                   <div
-                                    className="bg-gradient-to-r from-blue-500 to-blue-600 h-1.5 rounded-full"
+                                    className="bg-ed-navy h-1.5"
                                     style={{ width: `${Math.min(percentage, 100)}%` }}
                                   />
                                 </div>
@@ -406,7 +358,7 @@ const RegionalPage = () => {
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-right">
                               {regionYoyChange !== 0 ? (
-                                <span className={`text-sm font-semibold flex items-center justify-end gap-1 ${regionYoyChange > 0 ? 'text-green-600' : 'text-red-600'
+                                <span className={`text-sm font-semibold flex items-center justify-end gap-1 ${regionYoyChange > 0 ? 'text-ed-success' : 'text-ed-error'
                                   }`}>
                                   <TrendingUp className={`h-4 w-4 ${regionYoyChange < 0 ? 'rotate-180' : ''
                                     }`} />
@@ -436,11 +388,11 @@ const RegionalPage = () => {
                   : 0
 
                 return (
-                  <Card key={region.region} className="border-l-4 border-l-blue-600">
+                  <Card key={region.region} className="border-ed-rule">
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">
+                          <span className="inline-flex items-center justify-center w-10 h-10 bg-ed-paper-2 text-ed-navy font-mono text-sm">
                             #{index + 1}
                           </span>
                           <div>
@@ -465,7 +417,7 @@ const RegionalPage = () => {
                           <div className="bg-gray-50 rounded-lg p-2">
                             <p className="text-xs text-gray-500">YoY Change</p>
                             {regionYoyChange !== 0 ? (
-                              <p className={`text-sm font-bold flex items-center gap-1 ${regionYoyChange > 0 ? 'text-green-600' : 'text-red-600'
+                              <p className={`text-sm font-bold flex items-center gap-1 ${regionYoyChange > 0 ? 'text-ed-success' : 'text-ed-error'
                                 }`}>
                                 <TrendingUp className={`h-3 w-3 ${regionYoyChange < 0 ? 'rotate-180' : ''
                                   }`} />
@@ -477,9 +429,9 @@ const RegionalPage = () => {
                           </div>
                         </div>
 
-                        <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="w-full bg-gray-200 h-2">
                           <div
-                            className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full transition-all"
+                            className="bg-ed-navy h-2 transition-all"
                             style={{ width: `${Math.min(percentage, 100)}%` }}
                           />
                         </div>
@@ -503,7 +455,7 @@ const RegionalPage = () => {
             )}
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>
