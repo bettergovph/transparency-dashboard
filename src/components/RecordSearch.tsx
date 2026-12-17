@@ -27,9 +27,11 @@ async function lookup(query: string) {
         url: hit.contractId ? path + '/projects/' + encodeURIComponent(hit.contractId) : url,
       }
       const name = hit.awardee_name || hit.organization_name || hit.area_of_delivery
-      return { ...result, title: name, detail: (hit.count || 0).toLocaleString('en-PH') + ' contracts', url: path + '/' + encodeURIComponent(name) }
+      return { ...result, title: name, detail: hit.count === 1 ? '1 contract' : (hit.count || 0).toLocaleString('en-PH') + ' contracts', url: path + '/' + encodeURIComponent(name) }
     })
-    return { results, count: estimatedTotalHits, url }
+    const unique = results.filter((item, index) => item.title && index === results.findIndex(other =>
+      other.title === item.title && other.detail === item.detail && other.url === item.url))
+    return { results: unique, count: estimatedTotalHits, url }
   }))
 
   // Enter searches the record index with the most matches. Directory suggestions
@@ -108,7 +110,7 @@ export default function RecordSearch() {
             aria-label="Search contracts, budget items, and infrastructure projects"
             role="combobox"
             aria-autocomplete="list"
-            aria-controls="record-options"
+            aria-controls={visible ? 'record-options' : undefined}
             aria-expanded={visible}
             aria-activedescendant={visible && selected !== -1 ? 'record-' + selected : undefined}
             autoComplete="off"
@@ -131,7 +133,6 @@ export default function RecordSearch() {
               }
             }}
             placeholder="Search contracts, budgets, or projects"
-
             className="h-12 min-w-0 flex-1 px-3 text-base max-lg:placeholder:text-transparent! outline-none! focus-visible:shadow-none! sm:h-14 sm:text-[17px]"
           />
           {!value && <span aria-hidden className="pointer-events-none absolute left-3 text-base text-gray-500 sm:left-12 lg:hidden">Search records</span>}
@@ -148,7 +149,7 @@ export default function RecordSearch() {
         </div>
 
         {visible && (
-          <div className="absolute top-full z-30 mt-2 max-h-[min(44vh,24rem)] w-full overflow-y-auto border border-ed-rule-strong bg-white text-sm">
+          <div tabIndex={0} role="region" aria-label="Matching records" className="absolute top-full z-30 mt-2 max-h-[min(44vh,24rem)] w-full overflow-y-auto border border-ed-rule-strong bg-white text-sm">
             <div role="listbox" aria-label="Search suggestions" id="record-options">
               {suggestions.map(({ label, title, detail, icon: Icon, url }, index) => (
                 <Link

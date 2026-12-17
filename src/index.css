@@ -66,6 +66,11 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 120px;
+    @media (min-width: 64rem) { scroll-padding-top: 165px; }
+  }
+
   body {
     min-height: 100vh;
     color: var(--color-ed-ink);
@@ -171,7 +176,7 @@
   }
 }
 
-:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+:is(a, button, input, textarea, select, summary, [tabindex="0"]):focus-visible {
   outline: 3px solid var(--color-ed-navy-ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px white;

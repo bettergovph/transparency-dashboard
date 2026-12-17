@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import DataHighlights from './components/DataHighlights'
 import EnhancedSearchInterface from './components/EnhancedSearchInterface'
@@ -36,16 +36,21 @@ import DPWHContractorProjectsPage from './components/dpwh/DPWHContractorProjects
 import DPWHProjectPage from './components/dpwh/DPWHProjectPage'
 
 function ScrollToPage() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const anchorKey = hash ? key : null
   const action = useNavigationType()
+  const previous = useRef('')
 
   useEffect(() => {
     if (hash === '#sources') {
-      document.getElementById('sources')?.scrollIntoView()
-    } else if (action !== 'POP' && !hash) {
+      const sources = document.getElementById('sources')
+      sources?.scrollIntoView()
+      sources?.focus({ preventScroll: true })
+    } else if (action !== 'POP' && !hash && previous.current !== pathname) {
       window.scrollTo(0, 0)
     }
-  }, [pathname, hash, action])
+    previous.current = pathname + hash
+  }, [pathname, hash, action, anchorKey])
   return null
 }
 

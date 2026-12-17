@@ -160,7 +160,7 @@ export default function DataHighlights() {
                 })}
               </div>
             ) : (
-              <div className="overflow-x-auto border border-ed-rule">
+              <div role="region" aria-label="Dataset comparison" tabIndex={0} className="overflow-x-auto border border-ed-rule">
                 <table className="w-full text-left text-sm whitespace-nowrap">
                   <thead><tr>{['Dataset', 'Source', 'Records', 'Total value'].map((title, index) => (
                     <th scope="col" key={title} className={index > 1 ? 'p-4 text-right' : 'p-4'}>{title}</th>
@@ -216,9 +216,9 @@ export default function DataHighlights() {
             ) : <p className="py-10 text-sm" role="status">{totals[trend] === null ? 'Annual figures unavailable.' : 'Loading annual figures…'}</p>}
           </section>
 
-          <section id="sources" className="scroll-mt-20 py-10 md:grid md:grid-cols-[1fr_2fr] md:gap-14">
+          <section id="sources" tabIndex={-1} aria-labelledby="sources-heading" className="outline-none py-10 md:grid md:grid-cols-[1fr_2fr] md:gap-14">
             <div>
-              <h2 className="flex items-center gap-2.5 text-2xl font-bold"><BookOpen size={22} className="text-ed-navy" aria-hidden /> Data sources</h2>
+              <h2 id="sources-heading" className="flex items-center gap-2.5 text-2xl font-bold"><BookOpen size={22} className="text-ed-navy" aria-hidden /> Data sources</h2>
               <p className="mt-3 mb-5 max-w-prose text-sm leading-relaxed text-ed-ink-2">
                 This independent community project uses public records from five government sources. Records may change or contain errors. Check the original reports before drawing conclusions.
               </p>
