@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useProjectParams } from './useProjectParams'
+import { useDashboardParams } from '@/lib/useDashboardParams'
 import { Helmet } from '@dr.pogodin/react-helmet'
 import { Search, SlidersHorizontal, ChevronRight, X, Download, BarChart3, Table, MapPin, Users, Loader2, ChevronDown, ArrowUpDown, Info, Map as MapIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -47,7 +47,7 @@ const searchLimit = 10000
 const textSort = new Intl.Collator('en-PH', { numeric: true, sensitivity: 'base' })
 
 const DPWHBrowser: React.FC<DPWHBrowserProps> = ({ filterType, filterValue, embedded = false }) => {
-  const [params, setParams] = useProjectParams()
+  const [params, setParams] = useDashboardParams()
   const [results, setResults] = useState<DPWHProject[]>([])
   const [completedSearch, setCompletedSearch] = useState<{ query: string; filter?: string; failed: boolean }>()
   const [showFilters, setShowFilters] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
@@ -493,7 +493,7 @@ const DPWHBrowser: React.FC<DPWHBrowserProps> = ({ filterType, filterValue, embe
           )}
         </section>
 
-        <div ref={resultsRef} className="scroll-mt-32">
+        <div ref={resultsRef}>
           {results.length > 0 && (
             <>
               <div className="flex flex-wrap items-center justify-between gap-3 border border-ed-rule bg-white">

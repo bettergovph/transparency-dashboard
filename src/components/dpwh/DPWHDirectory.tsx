@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { useProjectParams } from './useProjectParams'
+import { useDashboardParams } from '@/lib/useDashboardParams'
 import { Helmet } from '@dr.pogodin/react-helmet'
 import { Search } from 'lucide-react'
 import PageMasthead from '@/components/PageMasthead'
@@ -40,7 +40,7 @@ export default function DPWHDirectory({ directory }: { directory: Directory }) {
   const { name, title, extra } = directories[directory]
   const [data, setData] = useState<DPWHAggregateResponse<Row>>()
   const [failed, setFailed] = useState(false)
-  const [params, setParams] = useProjectParams()
+  const [params, setParams] = useDashboardParams()
   const query = params.get('q') ?? ''
   const region = params.get('region') ?? ''
   const sortBy = params.get('sort') === 'count' ? 'count' : 'budget'
