@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import DataHighlights from './components/DataHighlights'
 import EnhancedSearchInterface from './components/EnhancedSearchInterface'
 import AwardeePage from './components/AwardeePage'
@@ -34,9 +35,24 @@ import DPWHContractorPage from './components/dpwh/DPWHContractorPage'
 import DPWHContractorProjectsPage from './components/dpwh/DPWHContractorProjectsPage'
 import DPWHProjectPage from './components/dpwh/DPWHProjectPage'
 
+function ScrollToPage() {
+  const { pathname, hash } = useLocation()
+  const action = useNavigationType()
+
+  useEffect(() => {
+    if (hash === '#sources') {
+      document.getElementById('sources')?.scrollIntoView()
+    } else if (action !== 'POP' && !hash) {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash, action])
+  return null
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToPage />
       <Routes>
         <Route path="/" element={<DataHighlights />} />
         <Route path="/procurement" element={<EnhancedSearchInterface />} />
