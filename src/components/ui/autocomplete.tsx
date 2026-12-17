@@ -1,150 +1,83 @@
-import React, { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
-import { Input } from '@/components/ui/input'
-
-export interface AutocompleteOption {
-  value: string
-  label: string
-}
+import { Input } from './input'
+import { searchFilterOptions, type filterIndices, type FilterOption } from '@/lib/meilisearch'
 
 interface AutocompleteProps {
-  options: AutocompleteOption[]
+  field: keyof typeof filterIndices
+  label: string
   selectedValues: string[]
   onChange: (values: string[]) => void
-  onSearchChange: (query: string) => void
-  placeholder?: string
-  loading?: boolean
-  disabled?: boolean
-  className?: string
 }
 
-export const Autocomplete: React.FC<AutocompleteProps> = ({
-  options,
-  selectedValues,
-  onChange,
-  onSearchChange,
-  placeholder = 'Search...',
-  loading = false,
-  disabled = false,
-  className = '',
-}) => {
-  const [isOpen, setIsOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const containerRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+export function Autocomplete({ field, label, selectedValues, onChange }: AutocompleteProps) {
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [response, setResponse] = useState<{ query: string, options: FilterOption[] }>()
+  const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
-      }
+    if (!open) return
+    let cancelled = false
+    const timer = setTimeout(async () => {
+      const options = await searchFilterOptions(field, query)
+      if (!cancelled) setResponse({ query, options })
+    }, 250)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
     }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      onSearchChange(searchQuery)
-    }, 300)
-
-    return () => clearTimeout(delayDebounceFn)
-  }, [searchQuery, onSearchChange])
-
-  const handleSelect = (selectedValue: string) => {
-    if (selectedValues.includes(selectedValue)) {
-      // Remove if already selected
-      onChange(selectedValues.filter(v => v !== selectedValue))
-    } else {
-      // Add to selected values
-      onChange([...selectedValues, selectedValue])
-    }
-    // Don't clear search query or close dropdown - keep it open for multi-select
-    inputRef.current?.focus()
-  }
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value)
-    setIsOpen(true)
-  }
-
-  const handleInputFocus = () => {
-    setIsOpen(true)
-    // Don't trigger initial search - only search when user types
-  }
+  }, [open, query, field])
 
   return (
-    <div ref={containerRef} className={`relative ${className}`}>
-      {/* Input Field */}
+    <div
+      className="relative min-w-0"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          event.preventDefault()
+          input.current?.focus()
+          setOpen(false)
+        }
+      }}
+    >
       <Input
-        ref={inputRef}
-        type="text"
-        placeholder={placeholder}
-        value={searchQuery}
-        onChange={handleInputChange}
-        onFocus={handleInputFocus}
-        disabled={disabled}
-        className="w-full text-[10px] py-1 px-2 h-6 min-h-[24px]"
+        ref={input}
+        type="search"
+        autoComplete="off"
+        placeholder={label}
+        aria-label={label}
+        value={query}
+        onChange={event => { setOpen(true); setQuery(event.target.value) }}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        className="sm:text-sm"
       />
-
-      {/* Selected Tags - Below Input */}
-      {/* {selectedValues.length > 0 && (
-        <div className="flex flex-wrap gap-1 mt-1">
-          {selectedValues.map((value) => (
-            <div
-              key={value}
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded text-[10px]"
-            >
-              <span className="truncate max-w-[150px]">{value}</span>
-              <button
-                type="button"
-                onClick={() => handleRemove(value)}
-                className="hover:bg-blue-200 rounded-full p-0.5"
-              >
-                <X className="h-2 w-2" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )} */}
-
-      {/* Dropdown */}
-      {isOpen && (
-        <div className="absolute z-50 mt-1 w-full rounded-md border border-gray-300 bg-white shadow-lg">
-          <div className="max-h-48 overflow-y-auto p-1">
-            {loading ? (
-              <div className="py-4 text-center text-[10px] text-gray-500">
-                Loading...
-              </div>
-            ) : options.length === 0 ? (
-              <div className="py-4 text-center text-[10px] text-gray-500">
-                No results found
-              </div>
-            ) : (
-              <div className="space-y-0.5">
-                {options.map((option) => {
-                  const isSelected = selectedValues.includes(option.value)
-                  return (
-                    <button
-                      key={option.value}
-                      onClick={() => handleSelect(option.value)}
-                      className={`
-                        w-full flex items-center justify-between px-2 py-1 text-[11px] rounded
-                        hover:bg-gray-100 transition-colors
-                        ${isSelected ? 'bg-blue-50' : ''}
-                      `}
-                    >
-                      <span className="truncate">{option.label}</span>
-                      {isSelected && (
-                        <Check className="h-3 w-3 text-blue-600 flex-shrink-0" />
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
+      {open && (
+        <div className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto border border-ed-rule-strong bg-white text-sm">
+          {response?.query !== query ? <p className="p-3">Loading…</p> :
+            !response.options.length ? <p className="p-3">No matches found.</p> :
+              response.options.map(({ value, label }) => {
+                const selected = selectedValues.includes(value)
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={selected}
+                    onMouseDown={event => event.preventDefault()}
+                    onClick={() => {
+                      onChange(selected ? selectedValues.filter(item => item !== value) : [...selectedValues, value])
+                      input.current?.focus()
+                    }}
+                    className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-ed-paper-2 aria-pressed:bg-ed-navy-tint"
+                  >
+                    <span className="wrap-anywhere">{label}</span>
+                    {selected && <Check size={16} className="shrink-0 text-ed-navy" aria-hidden />}
+                  </button>
+                )
+              })}
         </div>
       )}
     </div>

@@ -1,445 +1,246 @@
-import { useState, useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Search, Loader2, FileText, Building2, HardHat, Users, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  ArrowRight, BookOpen, ChartColumn, FileText, HardHat, Info, Landmark,
+  LayoutGrid, ReceiptText, Table2,
+} from 'lucide-react'
 import Navigation from './Navigation'
 import Footer from './Footer'
-import { searchIndex, budgetIndex, dpwhIndex, awardeesIndex, areasIndex, organizationsIndex } from '@/lib/meilisearch'
+import RecordSearch from './RecordSearch'
+import { filterIndices } from '@/lib/meilisearch'
 
-interface SearchResult {
-  type: 'procurement' | 'budget' | 'dpwh' | 'awardee' | 'area' | 'organization'
-  title: string
-  subtitle?: string
-  link: string
+const datasets = [
+  {
+    key: 'procurement', title: 'Procurement', source: 'PhilGEPS', icon: FileText,
+    description: 'Government contracts, winning bids, and suppliers.',
+    unit: 'award records', path: '/procurement',
+  },
+  {
+    key: 'budget', title: 'National budget', source: 'DBM · GAA', icon: Landmark,
+    description: 'Annual budget allocations by department, agency, and region.',
+    unit: 'line items', path: '/budget',
+  },
+  {
+    key: 'infrastructure', title: 'Infrastructure', source: 'DPWH', icon: HardHat,
+    description: 'Public works projects, costs, contractors, and progress.',
+    unit: 'projects', path: '/dpwh/overview',
+  },
+  {
+    key: 'tax', title: 'Tax collections', source: 'BIR', icon: ReceiptText,
+    description: 'Monthly tax collections by revenue region and district.',
+    unit: 'monthly records', path: '/bir',
+  },
+] as const
+
+type Dataset = typeof datasets[number]['key']
+type Year = { year: number, amount: number, count: number }
+type Totals = { amount: number, count: number, years?: Year[] }
+
+async function procurement(): Promise<Totals> {
+  const { hits, estimatedTotalHits } = await filterIndices.business_categories.search('', {
+    limit: 1000, attributesToRetrieve: ['count', 'total'],
+  })
+  if (!hits.length || hits.length < estimatedTotalHits) throw new Error('Incomplete category totals')
+  return hits.reduce<Totals>((totals, hit) => ({
+    amount: totals.amount + hit.total, count: totals.count + hit.count,
+  }), { amount: 0, count: 0 })
 }
 
-const DataHighlights = () => {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [isSearching, setIsSearching] = useState(false)
-  const [showDropdown, setShowDropdown] = useState(false)
-  const [previewResults, setPreviewResults] = useState<SearchResult[]>([])
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const searchRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const navigate = useNavigate()
-
-  // Convert name to URL slug
-  const toSlug = (text: string): string => {
-    return text
-      .toLowerCase()
-    //   .replace(/[^a-z0-9\s-]/g, '') // Remove special chars
-    //   .replace(/\s+/g, '-')         // Replace spaces with hyphens
-    //   .replace(/-+/g, '-')          // Replace multiple hyphens with single
-    //   .trim()
-    //   .replace(/^-+|-+$/g, '')      // Remove leading/trailing hyphens
+async function yearly(file: string, convert: (row: Record<string, number>) => Year): Promise<Totals> {
+  const response = await fetch('/data/' + file)
+  if (!response.ok) throw new Error('Could not load annual totals')
+  const rows: Year[] = (await response.json()).data.map(convert)
+  return {
+    amount: rows.reduce((total, row) => total + row.amount, 0),
+    count: rows.reduce((total, row) => total + row.count, 0),
+    years: rows,
   }
+}
 
-  // Click outside handler
+// The GAA source is in thousands of pesos, BIR in millions, DPWH in pesos.
+const loadTotals = {
+  procurement,
+  budget: () => yearly('gaa/aggregates/yearly_totals.json', row => ({ year: row.year, amount: row.amount * 1000, count: row.count })),
+  infrastructure: () => yearly('dpwh/aggregates/years.json', row => ({ year: Number(row.year), amount: row.total_budget, count: row.project_count })),
+  tax: () => yearly('bir/aggregates/total_by_year.json', row => ({ year: row.year, amount: row.total * 1_000_000, count: row.count })),
+}
+
+const sources = [
+  ['PhilGEPS', 'Philippine Government Electronic Procurement System', 'Contract awards', '/procurement'],
+  ['DBM', 'Department of Budget and Management', 'General Appropriations Act', '/budget'],
+  ['DPWH', 'Department of Public Works and Highways', 'Infrastructure projects', '/dpwh'],
+  ['BIR', 'Bureau of Internal Revenue', 'Tax collections', '/bir'],
+  ['BTr', 'Bureau of the Treasury', 'Cash operations', '/treasury'],
+]
+
+function money(pesos: number) {
+  return pesos >= 1e12 ? '₱' + (pesos / 1e12).toFixed(2) + 'T' : '₱' + (pesos / 1e9).toFixed(2) + 'B'
+}
+
+export default function DataHighlights() {
+  const [table, setTable] = useState(false)
+  const [totals, setTotals] = useState<Partial<Record<Dataset, Totals | null>>>({})
+  const [trend, setTrend] = useState<Dataset>('budget')
+  const years = totals[trend]?.years
+  const peak = Math.max(...(years || []).map(row => row.amount))
+
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setShowDropdown(false)
-      }
+    let cancelled = false
+    for (const { key } of datasets) {
+      loadTotals[key]().catch(() => null).then(result => {
+        if (!cancelled) setTotals(previous => ({ ...previous, [key]: result }))
+      })
     }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    return () => { cancelled = true }
   }, [])
 
-  // Fetch preview results as user types
-  useEffect(() => {
-    const fetchPreviewResults = async () => {
-      if (!searchQuery.trim()) {
-        setPreviewResults([])
-        setShowDropdown(false)
-        return
-      }
-
-      setIsSearching(true)
-
-      try {
-        const [procurementResults, budgetResults, dpwhResults, awardeeResults, areaResults, organizationResults] = await Promise.all([
-          searchIndex.search(searchQuery.trim(), { limit: 2 }),
-          budgetIndex.search(searchQuery.trim(), { limit: 2 }),
-          dpwhIndex.search(searchQuery.trim(), { limit: 2 }),
-          awardeesIndex.search(searchQuery.trim(), { limit: 2 }),
-          areasIndex.search(searchQuery.trim(), { limit: 2 }),
-          organizationsIndex.search(searchQuery.trim(), { limit: 2 })
-        ])
-
-        const results: SearchResult[] = []
-
-        // Add procurement results
-        procurementResults.hits.slice(0, 2).forEach((hit: any) => {
-          results.push({
-            type: 'procurement',
-            title: hit.award_title || hit.awardee_name || 'Untitled',
-            subtitle: hit.organization_name || hit.awardee_name,
-            link: `/procurement?q=${encodeURIComponent(searchQuery.trim())}`
-          })
-        })
-
-        // Add awardee/contractor results
-        awardeeResults.hits.slice(0, 2).forEach((hit: any) => {
-          const awardee_name = hit.awardee_name || 'Contractor'
-          results.push({
-            type: 'awardee',
-            title: awardee_name,
-            subtitle: `${hit.count || 0} contracts • ₱${(hit.total || 0).toLocaleString()}`,
-            link: `/awardees/${toSlug(awardee_name)}`
-          })
-        })
-
-        // Add area/location results
-        areaResults.hits.slice(0, 2).forEach((hit: any) => {
-          const area = hit.area_of_delivery || 'Location'
-          results.push({
-            type: 'area',
-            title: area,
-            subtitle: `${hit.count || 0} contracts • ₱${(hit.total || 0).toLocaleString()}`,
-            link: `/locations/${toSlug(area)}`
-          })
-        })
-
-        // Add organization results
-        organizationResults.hits.slice(0, 2).forEach((hit: any) => {
-          const org_name = hit.organization_name || 'Organization'
-          results.push({
-            type: 'organization',
-            title: org_name,
-            subtitle: `${hit.count || 0} contracts • ₱${(hit.total || 0).toLocaleString()}`,
-            link: `/organizations/${toSlug(org_name)}`
-          })
-        })
-
-        // Add budget results
-        budgetResults.hits.slice(0, 2).forEach((hit: any) => {
-          results.push({
-            type: 'budget',
-            title: hit.dsc || hit.uacs_agy_dsc || 'Budget Item',
-            subtitle: hit.uacs_dpt_dsc || 'Department',
-            link: `/budget/search?q=${encodeURIComponent(searchQuery.trim())}`
-          })
-        })
-
-        // Add DPWH results
-        dpwhResults.hits.slice(0, 2).forEach((hit: any) => {
-          results.push({
-            type: 'dpwh',
-            title: hit.description || 'Infrastructure Project',
-            subtitle: hit.location?.province || hit.location?.region || 'Location',
-            link: `/dpwh?q=${encodeURIComponent(searchQuery.trim())}`
-          })
-        })
-
-        setPreviewResults(results)
-        setShowDropdown(results.length > 0)
-        setSelectedIndex(0)
-      } catch (error) {
-        console.error('Preview search error:', error)
-        setPreviewResults([])
-      } finally {
-        setIsSearching(false)
-      }
-    }
-
-    const debounceTimer = setTimeout(fetchPreviewResults, 300)
-    return () => clearTimeout(debounceTimer)
-  }, [searchQuery])
-
-  // Keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!showDropdown || previewResults.length === 0) return
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setSelectedIndex((prev) => (prev + 1) % previewResults.length)
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setSelectedIndex((prev) => (prev - 1 + previewResults.length) % previewResults.length)
-    } else if (e.key === 'Enter' && selectedIndex >= 0) {
-      e.preventDefault()
-      navigate(previewResults[selectedIndex].link)
-      setShowDropdown(false)
-    } else if (e.key === 'Escape') {
-      setShowDropdown(false)
-    }
-  }
-
-  const getIcon = (type: 'procurement' | 'budget' | 'dpwh' | 'awardee' | 'area' | 'organization') => {
-    switch (type) {
-      case 'procurement':
-        return <FileText className="h-4 w-4 text-blue-500" />
-      case 'awardee':
-        return <Users className="h-4 w-4 text-blue-600" />
-      case 'area':
-        return <MapPin className="h-4 w-4 text-blue-400" />
-      case 'organization':
-        return <Building2 className="h-4 w-4 text-blue-700" />
-      case 'budget':
-        return <Building2 className="h-4 w-4 text-purple-500" />
-      case 'dpwh':
-        return <HardHat className="h-4 w-4 text-orange-500" />
-    }
-  }
-
-  const getTypeLabel = (type: 'procurement' | 'budget' | 'dpwh' | 'awardee' | 'area' | 'organization') => {
-    switch (type) {
-      case 'procurement':
-        return 'Procurement'
-      case 'awardee':
-        return 'Contractor'
-      case 'area':
-        return 'Location'
-      case 'organization':
-        return 'Organization'
-      case 'budget':
-        return 'Budget'
-      case 'dpwh':
-        return 'Infrastructure'
-    }
-  }
-
-  const datasets = [
-    {
-      title: 'Procurement Records',
-      count: '2.5 Million',
-      description: 'Government contracts and awards from PhilGEPS',
-      link: '/procurement',
-      linkText: 'Search Records'
-    },
-    {
-      title: 'Budget Line Items',
-      count: '3.8 Million',
-      description: 'GAA budget allocations (2020-2026)',
-      link: '/budget',
-      linkText: 'Browse Budget'
-    },
-    {
-      title: 'Infrastructure Projects',
-      count: '248,220',
-      description: 'DPWH projects with live monitoring',
-      link: '/dpwh/overview',
-      linkText: 'View Projects'
-    },
-    {
-      title: 'Tax Collection Data',
-      count: '6,000+',
-      description: 'BIR monthly collections by region',
-      link: '/bir',
-      linkText: 'View Dashboard'
-    }
-  ]
-
-  const totalValue = {
-    procurement: '₱16T+',
-    budget: '₱31.4T',
-    infrastructure: '₱6.4T',
-    tax: '₱11.4T'
-  }
-
-  const handleSearch = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!searchQuery.trim()) return
-
-    setIsSearching(true)
-    
-    try {
-      // Search across all indices simultaneously
-      const [procurementResults, budgetResults, dpwhResults] = await Promise.all([
-        searchIndex.search(searchQuery.trim(), { limit: 5 }),
-        budgetIndex.search(searchQuery.trim(), { limit: 5 }),
-        dpwhIndex.search(searchQuery.trim(), { limit: 5 })
-      ])
-
-      // Determine which index has the most results
-      const resultCounts = {
-        procurement: procurementResults.estimatedTotalHits || 0,
-        budget: budgetResults.estimatedTotalHits || 0,
-        dpwh: dpwhResults.estimatedTotalHits || 0
-      }
-
-      // Navigate to the index with most results
-      if (resultCounts.procurement >= resultCounts.budget && resultCounts.procurement >= resultCounts.dpwh) {
-        navigate(`/procurement?q=${encodeURIComponent(searchQuery.trim())}`)
-      } else if (resultCounts.budget >= resultCounts.dpwh) {
-        navigate(`/budget/search?q=${encodeURIComponent(searchQuery.trim())}`)
-      } else {
-        navigate(`/dpwh?q=${encodeURIComponent(searchQuery.trim())}`)
-      }
-    } catch (error) {
-      console.error('Search error:', error)
-      // Fallback to procurement search
-      navigate(`/procurement?q=${encodeURIComponent(searchQuery.trim())}`)
-    } finally {
-      setIsSearching(false)
-    }
-  }
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Navigation />
-      
-      <div className="flex-1 bg-white py-12 px-4">
-        <div className="max-w-5xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-              Transparency Through Data
-            </h1>
-            <p className="text-base text-gray-600 max-w-2xl mx-auto mb-8">
-              Search and analyze millions of government records. From procurement contracts to infrastructure projects, 
-              we make Philippine government data accessible and actionable.
-            </p>
-            
-            {/* Search Box */}
-            <form onSubmit={handleSearch} className="max-w-2xl mx-auto">
-              <div ref={searchRef} className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  {isSearching ? (
-                    <Loader2 className="h-5 w-5 text-gray-400 animate-spin" />
-                  ) : (
-                    <Search className="h-5 w-5 text-gray-400" />
-                  )}
-                </div>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  onFocus={() => previewResults.length > 0 && setShowDropdown(true)}
-                  placeholder="Search across all datasets - procurement, budget, infrastructure..."
-                  autoComplete="off"
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-base"
-                />
-
-                {/* Dropdown Results */}
-                {showDropdown && previewResults.length > 0 && (
-                  <div className="absolute z-50 w-full mt-2 bg-white rounded-lg shadow-lg border border-gray-200 max-h-96 overflow-y-auto text-left">
-                    <div className="p-2">
-                      {previewResults.map((result, index) => (
-                        <Link
-                          key={index}
-                          to={result.link}
-                          onClick={() => setShowDropdown(false)}
-                          className={`flex items-start gap-3 p-3 rounded-lg transition-colors ${
-                            index === selectedIndex
-                              ? 'bg-blue-50'
-                              : 'hover:bg-gray-50'
-                          }`}
-                        >
-                          <div className="flex-shrink-0 mt-0.5">
-                            {getIcon(result.type)}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-xs font-medium text-gray-500">
-                                {getTypeLabel(result.type)}
-                              </span>
-                            </div>
-                            <p className="text-sm font-medium text-gray-900 truncate">
-                              {result.title}
-                            </p>
-                            {result.subtitle && (
-                              <p className="text-xs text-gray-500 truncate">
-                                {result.subtitle}
-                              </p>
-                            )}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                    <div className="border-t border-gray-200 p-3 bg-gray-50">
-                      <p className="text-xs text-gray-600 text-center">
-                        Press <kbd className="px-1.5 py-0.5 text-xs font-semibold text-gray-800 bg-white border border-gray-200 rounded">Enter</kbd> to see all results
-                      </p>
-                    </div>
-                  </div>
-                )}
+      <main>
+        <section className="relative isolate bg-ed-navy-2 text-white">
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none mix-blend-screen">
+            <img
+              src="/civic-building.webp" width="1774" height="887" fetchPriority="high" alt=""
+              className="civic-illustration absolute bottom-0 max-w-none"
+            />
+          </div>
+          <div className="page-width">
+            <div className="pt-8 pb-[min(calc(34vw+22px),13rem)] md:w-[65%] md:py-12 lg:w-[57%] lg:py-[54px]">
+              <div className="eyebrow mb-4 flex items-center gap-3 text-white/90">
+                <span className="w-8 border-t-2 border-white/70" /> Philippine government data
               </div>
-              <p className="text-xs text-gray-500 mt-2">
-                Press Enter to search across procurement, budget, and infrastructure records
+              <h1 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.03em]">Transparency Dashboard</h1>
+              <p className="mt-4 mb-6 max-w-[36rem] text-pretty text-[16px] leading-relaxed text-white/90 md:text-lg">
+                Explore how the Philippine government collects, allocates, and spends public funds.
               </p>
-            </form>
+              <div className="max-w-[44rem]"><RecordSearch /></div>
+            </div>
           </div>
+        </section>
 
-        {/* Data Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          {datasets.map((dataset, index) => (
-            <Link
-              key={index}
-              to={dataset.link}
-              className="group bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-md transition-all duration-200"
-            >
-              <h3 className="text-xs font-semibold text-gray-500 mb-1">{dataset.title}</h3>
-              <p className="text-2xl font-bold text-gray-900 mb-2">{dataset.count}</p>
-              <p className="text-sm text-gray-600 mb-3">{dataset.description}</p>
-              <div className="flex items-center text-sm font-medium text-blue-600 group-hover:text-blue-700">
-                {dataset.linkText}
-                <span className="ml-1 group-hover:translate-x-1 transition-transform duration-200">→</span>
+        <div className="page-width">
+          <section aria-labelledby="data-heading" className="py-8 md:py-10">
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <h2 id="data-heading" className="text-2xl font-bold md:text-[28px]">Explore datasets</h2>
+              <div role="group" aria-label="Dataset view" className="flex border border-ed-rule-strong">
+                {[{ label: 'Cards', icon: LayoutGrid }, { label: 'Table', icon: Table2 }].map(({ label, icon: Icon }) => (
+                  <button
+                    key={label} aria-label={label} aria-pressed={table === (label === 'Table')}
+                    onClick={() => setTable(label === 'Table')}
+                    className="flex h-9 items-center gap-2 px-3 text-[13px] font-medium text-ed-ink-2 hover:bg-ed-paper-2 aria-pressed:bg-ed-navy aria-pressed:text-white sm:px-4"
+                  >
+                    <Icon size={16} aria-hidden /> <span className="hidden sm:inline">{label}</span>
+                  </button>
+                ))}
               </div>
-            </Link>
-          ))}
-        </div>
+            </div>
+            {!table ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {datasets.map(({ key, title, source, icon: Icon, description, unit, path }) => {
+                  const stats = totals[key]
+                  return (
+                    <Link key={key} to={path} className="group flex flex-col border border-ed-rule bg-white p-5 transition-colors hover:border-ed-navy hover:bg-ed-paper-2 xl:p-6">
+                      <div className="mb-4 flex items-center justify-between">
+                        <span className="flex size-11 items-center justify-center bg-ed-navy-tint text-ed-navy"><Icon size={24} strokeWidth={1.8} aria-hidden /></span>
+                        <span className="eyebrow text-gray-600">{source}</span>
+                      </div>
+                      <h3 className="flex items-center justify-between gap-2 text-xl leading-tight font-bold group-hover:text-ed-navy xl:text-[22px]">
+                        {title} <ArrowRight size={20} aria-hidden className="shrink-0 text-ed-navy transition-transform group-hover:translate-x-1" />
+                      </h3>
+                      <p className="mt-1 mb-5 grow text-sm leading-relaxed text-ed-ink-2">{description}</p>
+                      <div className="flex min-h-11 flex-wrap lg:max-xl:flex-col items-baseline justify-between gap-x-2 gap-y-1 border-t border-ed-rule pt-4">
+                        {stats ? <>
+                          <strong className="font-display text-xl leading-tight tracking-tight">{money(stats.amount)}</strong>
+                          <span className="text-xs text-gray-600">{stats.count.toLocaleString('en-PH')} {unit}</span>
+                        </> : <span className="text-sm text-gray-600">{stats === null ? 'Totals unavailable' : 'Loading totals…'}</span>}
+                      </div>
+                    </Link>
+                  )
+                })}
+              </div>
+            ) : (
+              <div role="region" aria-label="Dataset comparison" tabIndex={0} className="overflow-x-auto border border-ed-rule">
+                <table className="w-full text-left text-sm whitespace-nowrap">
+                  <thead><tr>{['Dataset', 'Source', 'Records', 'Total value'].map((title, index) => (
+                    <th scope="col" key={title} className={index > 1 ? 'p-4 text-right' : 'p-4'}>{title}</th>
+                  ))}</tr></thead>
+                  <tbody>
+                    {datasets.map(({ key, title, source, path, unit, icon: Icon }) => {
+                      const stats = totals[key]
+                      return (
+                        <tr key={key} className="border-t border-ed-rule hover:bg-ed-paper-2">
+                          <th scope="row" className="p-4">
+                            <Link to={path} className="flex items-center gap-3 font-semibold text-ed-navy hover:underline"><Icon size={18} aria-hidden />{title}</Link>
+                          </th>
+                          <td className="p-4">{source}</td>
+                          <td className="p-4 text-right">{stats ? stats.count.toLocaleString('en-PH') + ' ' + unit : '—'}</td>
+                          <td className="p-4 text-right font-semibold">{stats ? money(stats.amount) : '—'}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-gray-600">
+              <Info size={15} aria-hidden className="mt-0.5 shrink-0 text-ed-navy" />
+              Totals cover different periods and may overlap. Procurement figures include possible duplicates.
+            </p>
+          </section>
 
-        {/* Value Summary */}
-        <div className="bg-gray-50 rounded-lg p-6 mb-10">
-          <h3 className="text-lg font-bold text-gray-900 mb-4 text-center">Total Value Tracked</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600 mb-1">{totalValue.procurement}</div>
-              <div className="text-xs text-gray-600">Procurement</div>
+          <section className="border-y border-ed-rule py-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="flex items-center gap-2.5 text-2xl font-bold">
+                <ChartColumn aria-hidden size={22} className="text-ed-navy" /> Annual totals
+              </h2>
+              <select aria-label="Annual totals by dataset" value={trend} onChange={event => setTrend(event.target.value as Dataset)}
+                className="h-10 border border-ed-rule-strong bg-white pr-6 pl-3 text-sm font-medium">
+                {datasets.slice(1).map(({ key, title }) => <option key={key} value={key}>{title}</option>)}
+              </select>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600 mb-1">{totalValue.budget}</div>
-              <div className="text-xs text-gray-600">Budget</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-orange-600 mb-1">{totalValue.infrastructure}</div>
-              <div className="text-xs text-gray-600">Infrastructure</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-600 mb-1">{totalValue.tax}</div>
-              <div className="text-xs text-gray-600">Tax Collections</div>
-            </div>
-          </div>
-        </div>
+            {years ? (
+              <div className="mt-6">
+                <ul className="flex max-md:flex-col max-md:gap-3">
+                  {years.map(({ year, amount }) => (
+                    <li key={year} className="flex flex-1 flex-col items-center text-xs max-md:flex-row-reverse max-md:gap-3">
+                      <div className="flex w-full items-center gap-2 max-md:flex-row-reverse max-md:justify-end md:h-44 md:flex-col md:justify-end md:border-b md:border-ed-rule-strong" style={{ '--bar-length': (amount / peak * 80) + '%' } as React.CSSProperties}>
+                        <span className="font-medium tabular-nums">{money(amount)}</span>
+                        <span aria-hidden className="bg-ed-navy max-md:h-4 max-md:w-(--bar-length) md:h-(--bar-length) md:w-2/3 md:max-w-24" />
+                      </div>
+                      <span className="font-mono md:mt-2">{year}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : <p className="py-10 text-sm" role="status">{totals[trend] === null ? 'Annual figures unavailable.' : 'Loading annual figures…'}</p>}
+          </section>
 
-        {/* CTA */}
-        <div className="text-center">
-          <p className="text-sm text-gray-600 mb-2">
-            All data is sourced from official government agencies and updated regularly.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 text-xs text-gray-500">
-            <span>PhilGEPS</span>
-            <span>•</span>
-            <span>DBM (GAA)</span>
-            <span>•</span>
-            <span>DPWH</span>
-            <span>•</span>
-            <span>BIR</span>
-            <span>•</span>
-            <span>Bureau of Treasury</span>
-          </div>
-        </div>
-
-        {/* Data Disclaimer */}
-        <div className="mt-12">
-          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm">
-            <p className="font-semibold text-yellow-800 mb-2">⚠️ Data Disclaimer:</p>
-            <ul className="text-gray-700 space-y-1">
-              <li>• Data is subject to change and may contain inaccuracies</li>
-              <li>• Some contracts may have duplicates; we've done our best to clean the data</li>
-              <li>• This is an unofficial community resource for transparency and research purposes</li>
+          <section id="sources" tabIndex={-1} aria-labelledby="sources-heading" className="outline-none py-10 md:grid md:grid-cols-[1fr_2fr] md:gap-14">
+            <div>
+              <h2 id="sources-heading" className="flex items-center gap-2.5 text-2xl font-bold"><BookOpen size={22} className="text-ed-navy" aria-hidden /> Data sources</h2>
+              <p className="mt-3 mb-5 max-w-prose text-sm leading-relaxed text-ed-ink-2">
+                This independent community project uses public records from five government sources. Records may change or contain errors. Check the original reports before drawing conclusions.
+              </p>
+            </div>
+            <ul className="divide-y divide-ed-rule border-y border-ed-rule">
+              {sources.map(([abbr, source, label, path]) => (
+                <li key={abbr}>
+                  <Link className="flex items-center gap-4 py-3 hover:bg-ed-paper-2" to={path}>
+                    <span className="eyebrow w-16 shrink-0 text-ed-ink-2">{abbr}</span>
+                    <div className="grow">
+                      <div className="text-sm font-semibold text-ed-navy">{label}</div>
+                      <div className="mt-0.5 text-xs text-ed-ink-2">{source}</div>
+                    </div>
+                    <ArrowRight className="mr-2 shrink-0 text-ed-navy" aria-hidden size={17} />
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </section>
         </div>
-      </div>
-    </div>
-    
-    <Footer />
-  </div>
+      </main>
+      <Footer />
+    </>
   )
 }
-
-export default DataHighlights

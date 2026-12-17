@@ -6,11 +6,14 @@ import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'rec
 import Navigation from '../Navigation'
 import Footer from '../Footer'
 import BudgetHeader from './BudgetHeader'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import Pagination from '../Pagination'
+import Summary from '@/components/Summary'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { formatGAAAmount } from '@/lib/formatGAAAmount'
 import { toSlug } from '@/lib/utils'
 
-interface ObjectData {
+export interface ObjectData {
+  slug: string
   id: string
   object_code: string
   description: string
@@ -36,80 +39,65 @@ const AllocationsPage = () => {
   const [agencies, setAgencies] = useState<Map<string, { id: string; description: string; department_id: string }>>(new Map())
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedYear, setSelectedYear] = useState<number>(year ? parseInt(year) : 2026)
   const [availableYears, setAvailableYears] = useState<number[]>([])
+  const selectedYear = year ? Number(year) : availableYears[0]
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 50
 
   useEffect(() => {
+    const loadObjectsData = async () => {
+      try {
+        const response = await fetch('/data/gaa/aggregates/objects.json')
+        const data: ObjectsData = await response.json()
+        setObjectsData(data)
+
+        // Extract available years from all objects
+        if (data.data.length > 0) {
+          const allYears = new Set<number>()
+          data.data.forEach(obj => {
+            Object.keys(obj.years).forEach(year => allYears.add(Number(year)))
+          })
+          const years = Array.from(allYears).sort((a, b) => b - a)
+          setAvailableYears(years)
+        }
+
+        setLoading(false)
+      } catch (error) {
+        console.error('Error loading objects data:', error)
+        setLoading(false)
+      }
+    }
+
+    const loadMappingData = async () => {
+      try {
+        const [deptRes, agencyRes] = await Promise.all([
+          fetch('/data/gaa/aggregates/departments.json'),
+          fetch('/data/gaa/aggregates/agencies.json')
+        ])
+        const deptData = await deptRes.json()
+        const agencyData = await agencyRes.json()
+
+        // Create department map
+        const deptMap = new Map()
+        deptData.data.forEach((dept: { id: string, description: string }) => {
+          deptMap.set(dept.id, { id: dept.id, description: dept.description })
+        })
+        setDepartments(deptMap)
+
+        // Create agency map
+        const agencyMap = new Map()
+        agencyData.data.forEach((agency: { id: string, description: string, department_id: string }) => {
+          agencyMap.set(agency.id, { id: agency.id, description: agency.description, department_id: agency.department_id })
+        })
+        setAgencies(agencyMap)
+      } catch (error) {
+        console.error('Error loading mapping data:', error)
+      }
+    }
+
     loadObjectsData()
     loadMappingData()
   }, [])
-
-  useEffect(() => {
-    if (year) {
-      setSelectedYear(parseInt(year))
-    }
-  }, [year])
-
-  // Reset to page 1 when search or year changes
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [searchQuery, selectedYear])
-
-  const loadObjectsData = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch('/data/gaa/aggregates/objects.json')
-      const data: ObjectsData = await response.json()
-      setObjectsData(data)
-
-      // Extract available years from all objects
-      if (data.data.length > 0) {
-        const allYears = new Set<number>()
-        data.data.forEach(obj => {
-          Object.keys(obj.years).forEach(year => allYears.add(Number(year)))
-        })
-        const years = Array.from(allYears).sort((a, b) => b - a)
-        setAvailableYears(years)
-        if (!year && years.length > 0) {
-          setSelectedYear(years[0])
-        }
-      }
-
-      setLoading(false)
-    } catch (error) {
-      console.error('Error loading objects data:', error)
-      setLoading(false)
-    }
-  }
-
-  const loadMappingData = async () => {
-    try {
-      const [deptRes, agencyRes] = await Promise.all([
-        fetch('/data/gaa/aggregates/departments.json'),
-        fetch('/data/gaa/aggregates/agencies.json')
-      ])
-      const deptData = await deptRes.json()
-      const agencyData = await agencyRes.json()
-
-      // Create department map
-      const deptMap = new Map()
-      deptData.data.forEach((dept: any) => {
-        deptMap.set(dept.id, { id: dept.id, description: dept.description })
-      })
-      setDepartments(deptMap)
-
-      // Create agency map
-      const agencyMap = new Map()
-      agencyData.data.forEach((agency: any) => {
-        agencyMap.set(agency.id, { id: agency.id, description: agency.description, department_id: agency.department_id })
-      })
-      setAgencies(agencyMap)
-    } catch (error) {
-      console.error('Error loading mapping data:', error)
-    }
-  }
 
   const formatCurrency = (value: number) => formatGAAAmount(value)
 
@@ -140,6 +128,8 @@ const AllocationsPage = () => {
       return obj.description.toLowerCase().includes(query) ||
         obj.object_code.includes(query) ||
         obj.department_id.toLowerCase().includes(query) ||
+        departments.get(obj.department_id)?.description.toLowerCase().includes(query) ||
+        agencies.get(obj.agency_id)?.description.toLowerCase().includes(query) ||
         obj.agency_id.toLowerCase().includes(query)
     })
     .sort((a, b) => {
@@ -166,75 +156,44 @@ const AllocationsPage = () => {
     <>
       <Helmet>
         <title>Allocations - GAA Budget Browser</title>
-        <meta name="description" content="Browse all budget allocation objects from the Philippine General Appropriations Act (GAA)." />
+        <meta name="description" content="Explore the goods, services and expenses funded by each department and agency. from the Philippine General Appropriations Act (GAA)." />
       </Helmet>
 
       <Navigation />
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-        {/* Sticky Header */}
+      <main>
         <BudgetHeader
-          title="Allocations"
-          subtitle="Browse all budget allocation objects"
-          icon={<Package className="h-5 w-5 md:h-6 md:w-6 text-white" />}
+          title="Budget allocations"
+          subtitle="Explore the goods, services and expenses funded by each department and agency."
           availableYears={availableYears}
           selectedYear={selectedYear}
-          onYearChange={(newYear) => navigate(`/budget/${newYear}/allocations`)}
+          onYearChange={newYear => {
+            setCurrentPage(1)
+            navigate(`/budget/${newYear}/allocations`)
+          }}
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          searchPlaceholder="Search by object, code, department, or agency..."
-          showSearch={true}
+          onSearchChange={value => {
+            setCurrentPage(1)
+            setSearchQuery(value)
+          }}
+          searchPlaceholder="Search by object, code or agency"
         />
 
-        {/* Content Area with Padding */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-          {/* Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 max-w-[1800px] mx-auto">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Objects ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-blue-600">
-                  {filteredObjects.length.toLocaleString()}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Budget allocation types</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Allocation ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-green-600">
-                  {formatCurrency(totalAllocation)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Combined budget</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Line Items</CardDescription>
-                <CardTitle className="text-2xl text-purple-600">
-                  {totalItems.toLocaleString()}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Budget entries</p>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="page-width py-6">
+          <Summary className="mb-6 max-md:grid-cols-2 max-md:[&>div:first-child]:col-span-2" items={[
+            { label: 'Total allocation', value: formatCurrency(totalAllocation), detail: 'Combined budget' },
+            { label: 'Objects', value: filteredObjects.length.toLocaleString(), detail: 'Allocation types', icon: Package },
+            { label: 'Line items', value: totalItems.toLocaleString(), detail: 'Budget entries' },
+          ]} />
 
           {/* Objects Table/Cards */}
-          <div className="max-w-[1800px] mx-auto">
-            <div className="mb-4 flex items-center justify-between">
+          <div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-bold text-gray-900">
                 Budget Allocations ({selectedYear})
               </h2>
               <p className="text-sm text-gray-600">
-                Showing {startIndex + 1}-{Math.min(endIndex, filteredObjects.length)} of {filteredObjects.length.toLocaleString()}
+                Showing {filteredObjects.length ? startIndex + 1 : 0}–{Math.min(endIndex, filteredObjects.length)} of {filteredObjects.length.toLocaleString()}
               </p>
             </div>
 
@@ -294,7 +253,7 @@ const AllocationsPage = () => {
                         return (
                           <tr key={obj.id} className="hover:bg-gray-50 transition-colors">
                             <td className="px-6 py-4 whitespace-nowrap">
-                              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-sm">
+                              <span className="inline-flex items-center justify-center w-8 h-8 bg-ed-paper-2 text-ed-navy font-mono text-sm">
                                 {globalRank}
                               </span>
                             </td>
@@ -306,16 +265,8 @@ const AllocationsPage = () => {
                             <td className="px-6 py-4">
                               {department && agency ? (
                                 <Link
-                                  to={`/budget/departments/${toSlug(department.description)}/agencies/${toSlug(agency.description)}/objects/${toSlug(obj.description)}`}
-                                  state={{
-                                    objectId: obj.id,
-                                    objectCode: obj.object_code,
-                                    objectName: obj.description,
-                                    agencyId: agency.id,
-                                    agencyName: agency.description,
-                                    departmentId: department.id,
-                                    departmentName: department.description
-                                  }}
+                                  to={`/budget/${selectedYear}/departments/${toSlug(department.description)}/${toSlug(agency.description)}/objects/${obj.slug}?id=${encodeURIComponent(obj.id)}`}
+                                  state={{ allocation: obj, agencyName: agency.description }}
                                   className="block max-w-md"
                                 >
                                   <p className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline line-clamp-2">
@@ -333,7 +284,7 @@ const AllocationsPage = () => {
                             <td className="px-6 py-4">
                               {department ? (
                                 <Link
-                                  to={`/budget/departments/${toSlug(department.description)}`}
+                                  to={`/budget/${selectedYear}/departments/${toSlug(department.description)}`}
                                   state={{ departmentId: department.id, departmentName: department.description }}
                                   className="block max-w-xs"
                                 >
@@ -364,16 +315,17 @@ const AllocationsPage = () => {
                                 <ResponsiveContainer width={60} height={30}>
                                   <LineChart data={chartData}>
                                     <Line
+                                      isAnimationActive={false}
                                       type="monotone"
                                       dataKey="amount"
-                                      stroke="#2563eb"
+                                      stroke="var(--color-ed-navy)"
                                       strokeWidth={1.5}
                                       dot={false}
                                     />
                                   </LineChart>
                                 </ResponsiveContainer>
                                 {yoyChange !== 0 && (
-                                  <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-green-600' : 'text-red-600'
+                                  <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-ed-success' : 'text-ed-error'
                                     }`}>
                                     <TrendingUp className={`h-3 w-3 ${yoyChange < 0 ? 'rotate-180' : ''
                                       }`} />
@@ -414,26 +366,18 @@ const AllocationsPage = () => {
                 const agency = agencies.get(obj.agency_id)
 
                 return (
-                  <Card key={obj.id} className="border-l-4 border-l-blue-600">
+                  <Card key={obj.id} className="border-ed-rule">
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 flex-1 min-w-0">
-                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold text-sm shrink-0">
+                          <span className="inline-flex items-center justify-center w-10 h-10 bg-ed-paper-2 text-ed-navy font-mono text-sm shrink-0">
                             #{globalRank}
                           </span>
                           <div className="min-w-0 flex-1">
                             {department && agency ? (
                               <Link
-                                to={`/budget/departments/${toSlug(department.description)}/agencies/${toSlug(agency.description)}/objects/${toSlug(obj.description)}`}
-                                state={{
-                                  objectId: obj.id,
-                                  objectCode: obj.object_code,
-                                  objectName: obj.description,
-                                  agencyId: agency.id,
-                                  agencyName: agency.description,
-                                  departmentId: department.id,
-                                  departmentName: department.description
-                                }}
+                                to={`/budget/${selectedYear}/departments/${toSlug(department.description)}/${toSlug(agency.description)}/objects/${obj.slug}?id=${encodeURIComponent(obj.id)}`}
+                                state={{ allocation: obj, agencyName: agency.description }}
                               >
                                 <h3 className="text-base font-bold text-blue-600 hover:text-blue-800 hover:underline line-clamp-2">
                                   {obj.description}
@@ -457,7 +401,7 @@ const AllocationsPage = () => {
                           <p className="text-xs text-gray-500 mb-1">Department</p>
                           {department ? (
                             <Link
-                              to={`/budget/departments/${toSlug(department.description)}`}
+                              to={`/budget/${selectedYear}/departments/${toSlug(department.description)}`}
                               state={{ departmentId: department.id, departmentName: department.description }}
                             >
                               <p className="text-sm text-blue-600 hover:text-blue-800 hover:underline line-clamp-2">{department.description}</p>
@@ -482,7 +426,7 @@ const AllocationsPage = () => {
                           <div className="flex items-center justify-between mb-2">
                             <p className="text-xs text-gray-500">Budget Trend</p>
                             {yoyChange !== 0 && (
-                              <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-green-600' : 'text-red-600'
+                              <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-ed-success' : 'text-ed-error'
                                 }`}>
                                 <TrendingUp className={`h-3 w-3 ${yoyChange < 0 ? 'rotate-180' : ''
                                   }`} />
@@ -495,7 +439,7 @@ const AllocationsPage = () => {
                               <XAxis
                                 dataKey="year"
                                 tick={{ fontSize: 9 }}
-                                stroke="#9ca3af"
+                                stroke="var(--color-ed-ink-2)"
                               />
                               <YAxis hide />
                               <Tooltip
@@ -514,11 +458,12 @@ const AllocationsPage = () => {
                                 }}
                               />
                               <Line
+                                isAnimationActive={false}
                                 type="monotone"
                                 dataKey="amount"
-                                stroke="#2563eb"
+                                stroke="var(--color-ed-navy)"
                                 strokeWidth={2}
-                                dot={{ fill: '#2563eb', r: 2 }}
+                                dot={{ fill: 'var(--color-ed-navy)', r: 2 }}
                               />
                             </LineChart>
                           </ResponsiveContainer>
@@ -530,54 +475,7 @@ const AllocationsPage = () => {
               })}
             </div>
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mb-6">
-                <button
-                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                  disabled={currentPage === 1}
-                  className="px-4 py-2 rounded-lg font-semibold text-sm bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Previous
-                </button>
-
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                    let pageNum
-                    if (totalPages <= 5) {
-                      pageNum = i + 1
-                    } else if (currentPage <= 3) {
-                      pageNum = i + 1
-                    } else if (currentPage >= totalPages - 2) {
-                      pageNum = totalPages - 4 + i
-                    } else {
-                      pageNum = currentPage - 2 + i
-                    }
-
-                    return (
-                      <button
-                        key={pageNum}
-                        onClick={() => setCurrentPage(pageNum)}
-                        className={`px-3 py-2 rounded-lg font-semibold text-sm ${currentPage === pageNum
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
-                          }`}
-                      >
-                        {pageNum}
-                      </button>
-                    )
-                  })}
-                </div>
-
-                <button
-                  onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                  disabled={currentPage === totalPages}
-                  className="px-4 py-2 rounded-lg font-semibold text-sm bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Next
-                </button>
-              </div>
-            )}
+            <Pagination page={currentPage} pages={totalPages} onChange={setCurrentPage} />
 
             {filteredObjects.length === 0 && (
               <Card>
@@ -592,7 +490,7 @@ const AllocationsPage = () => {
             )}
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>

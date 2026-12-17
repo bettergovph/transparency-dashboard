@@ -1,185 +1,88 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 
-export const ourProjects = [
+const sections = [
   {
-    label: 'Our Projects',
-    href: '#',
-    children: [
-      {
-        label: '2026 GAA Budget Report',
-        href: 'https://2026-budget.bettergov.ph',
-        target: '_blank',
-      },
-      {
-        label: 'Bisto.ph - Report Projects',
-        href: 'https://bisto.ph',
-        target: '_blank',
-      },
-      {
-        label: 'Open Data Portal',
-        href: 'https://data.bettergov.ph',
-        target: '_blank',
-      },     
-      {
-        label: 'SALN Tracker',
-        href: 'https://saln.bettergov.ph',
-        target: '_blank',
-      },
-      {
-        label: 'OpenGov Blockchain',
-        href: 'https://govchain.bettergov.ph',
-        target: '_blank',
-      },
-      {
-        label: 'Research & Visualizations',
-        href: 'https://visualizations.bettergov.ph/',
-        target: '_blank',
-      },
+    title: 'Dashboard',
+    links: [
+      ['Procurement', '/procurement'],
+      ['National budget', '/budget'],
+      ['DPWH projects', '/dpwh'],
+      ['DPWH contractors', '/dpwh/contractors'],
+      ['BIR tax collections', '/bir'],
+      ['Treasury', '/treasury'],
     ],
   },
-];
+  {
+    title: 'BetterGov.ph',
+    links: [
+      ['About us', 'https://about.bettergov.ph'],
+      ['Documentation', 'https://docs.bettergov.ph/'],
+      ['Accessibility', 'https://bettergov.ph/accessibility'],
+      ['Terms of use', 'https://bettergov.ph/terms-of-service'],
+      ['Contact us', 'https://bettergov.ph/contact'],
+      ['Facebook', 'https://facebook.com/bettergovph'],
+      ['Discord', 'https://bettergov.ph/discord'],
+    ],
+  },
+  {
+    title: 'More projects',
+    links: [
+      ['2026 budget report', 'https://2026-budget.bettergov.ph'],
+      ['Salaries and allowances', 'https://salaries.bettergov.ph/'],
+      ['Bisto.ph', 'https://bisto.ph'],
+      ['Open Data Portal', 'https://data.bettergov.ph'],
+      ['SALN Tracker', 'https://saln.bettergov.ph'],
+      ['OpenGov Blockchain', 'https://govchain.bettergov.ph'],
+      ['Visualizations', 'https://visualizations.bettergov.ph/'],
+    ],
+  },
+  {
+    title: 'Government',
+    links: [
+      ['GOV.PH', 'https://www.gov.ph'],
+      ['Open Data', 'https://data.gov.ph'],
+      ['Freedom of Information', 'https://www.foi.gov.ph'],
+      ['Contact Center', 'https://contactcenterngbayan.gov.ph'],
+      ['Official Gazette', 'https://www.officialgazette.gov.ph'],
+    ],
+  },
+]
 
-export const footerNavigation = {
-  mainSections: [
-    {
-      title: 'About',
-      links: [
-        { label: 'About BetterGov.ph', href: 'https://about.bettergov.ph' },
-        { label: 'Documentation', href: 'https://docs.bettergov.ph/' },
-        { label: 'Accessibility', href: 'https://bettergov.ph/accessibility' },
-        { label: 'Terms of Use', href: 'https://bettergov.ph/terms-of-service' },
-        { label: 'Contact Us', href: 'https://bettergov.ph/contact' },
-      ],
-    },
-    {
-      title: 'Browse',
-      links: [
-        { label: 'Procurement', href: '/procurement' },
-        { label: 'Budget', href: '/budget' },
-        { label: 'DPWH Projects', href: '/dpwh' },
-        { label: 'DPWH Contractors', href: '/dpwh/contractors' },
-        { label: 'General Appropriations Act', href: '/gaa' },
-        { label: 'BIR Collections', href: '/bir' },
-        { label: 'Treasury', href: '/treasury' },        
-      ],
-    },
-    {
-      title: 'Other Transparency Projects',
-      links: ourProjects[0].children,
-    },
-    {
-      title: 'Official Government',
-      links: [
-        { label: 'Official Gov.ph', href: 'https://www.gov.ph' },
-        { label: 'Open Data', href: 'https://data.gov.ph' },
-        { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
-        {
-          label: 'Contact Center',
-          href: 'https://contactcenterngbayan.gov.ph',
-        },
-        {
-          label: 'Official Gazette',
-          href: 'https://www.officialgazette.gov.ph',
-        },
-      ],
-    },
-  ],
-  socialLinks: [
-    { label: 'Facebook', href: 'https://facebook.com/bettergovph' },
-    { label: 'Discord', href: '/discord' },
-    // { label: 'Instagram', href: 'https://instagram.com/govph' },
-    // { label: 'YouTube', href: 'https://youtube.com/govph' },
-  ],
-};
-
-const Footer = () => {
-
-  const { pathname } = useLocation();
-
-  if (pathname === '/philippines/map') return null;
-
+export default function Footer() {
   return (
-    <footer className='bg-gray-900 text-white'>
-      <div className='container mx-auto px-4 pt-12 pb-8'>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8'>
-          <div className='col-span-1 md:col-span-2'>
-            <div className='flex items-center mb-4'>
-              <img
-                src='https://assets.bettergov.ph/logos/webp/icon-white.webp'
-                alt='BetterGov Logo'
-                className='h-12 w-12 mr-3'
-              />
-
-              <div>
-                <div className='font-bold'>Better Philippines</div>
-                <div className='text-xs text-gray-400'>BetterGov.ph Transparency Portal</div>
-              </div>
-            </div>
-            <p className='text-gray-400 text-sm mb-4'>
-              A community portal providing Philippine citizens, businesses, and
-              visitors with information and services.
+    <footer className="mt-auto bg-ed-navy-ink text-white">
+      <div className="page-width">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 py-10 md:grid-cols-4 lg:grid-cols-[1.7fr_repeat(4,1fr)]">
+          <div className="col-span-full lg:col-span-1">
+            <a href="https://bettergov.ph/" className="-ml-2 inline-block">
+              <img src="/logos/bettergov-inverse.png" alt="BetterGov.ph" width="168" height="42" />
+            </a>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/85">
+              Volunteers built this independent dashboard to help people follow Philippine public funds.
             </p>
-            <div className='flex space-x-4'>
-              {footerNavigation.socialLinks.map(link => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className='text-gray-400 hover:text-white transition-colors'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+            <p className="mt-3 text-xs">Cost to build ₱0 · Cost to the public ₱0</p>
           </div>
-
-          {footerNavigation.mainSections.map(section => (
-            <div key={section.title} className='hidden lg:block'>
-              <h3 className='text-lg font-semibold mb-4'>{section.title}</h3>
-              <ul className='space-y-2'>
-                {section.links.map(link => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className='text-gray-400 hover:text-white text-sm transition-colors'
-                    >
-                      {link.label}
-                    </Link>
+          {sections.map(({ title, links }) => (
+            <div key={title}>
+              <h2 className="eyebrow mb-3 text-white/75">{title}</h2>
+              <ul className="space-y-2 text-[13px]">
+                {links.map(([label, url]) => (
+                  <li key={url}>
+                    <Link className="hover:underline" to={url}>{label}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-
-        <div className='flex justify-center my-24'>
-          <p className='text-white text-sm md:text-lg bg-gray-800 p-4 px-12 md:px-8 rounded-full border border-gray-700'>
-            Cost to build this site to date:{' '}
-            <span className='animate-pulse text-red-500'>₱0</span>. Cost to
-            the People of the Philippines:{' '}
-            <span className='text-green-500'>₱0</span>.
-          </p>
-        </div>
-
-        <div className='border-t border-gray-800 mt-8 pt-8'>
-          <div className='flex flex-col md:flex-row justify-between items-center'>
-            <p className='text-gray-400 text-sm mb-4 md:mb-0'>
-            All content is public domain unless otherwise specified.
-            </p>
-            <div className='flex space-x-6'>
-              <Link
-                to='https://github.com/bettergovph/bettergov'
-                className='text-gray-400 hover:text-white text-sm transition-colors'
-              >
-                Contribute at GitHub
-              </Link>           
-            </div>
-          </div>
+        <div className="flex flex-wrap justify-between gap-4 border-t border-white/30 py-5 text-xs">
+          <span>All content is in the public domain unless otherwise specified.</span>
+          <a className="inline-flex items-center gap-1 font-semibold hover:underline" href="https://github.com/bettergovph/transparency-dashboard">
+            Contribute on GitHub <ArrowUpRight size={14} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}

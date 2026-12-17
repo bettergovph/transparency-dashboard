@@ -6,7 +6,8 @@ import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'rec
 import Navigation from '../Navigation'
 import Footer from '../Footer'
 import BudgetHeader from './BudgetHeader'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import Summary from '@/components/Summary'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { formatGAAAmount } from '@/lib/formatGAAAmount'
 
 interface Department {
@@ -22,41 +23,31 @@ const DepartmentsListPage = () => {
   const [departments, setDepartments] = useState<Department[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedYear, setSelectedYear] = useState<number>(year ? parseInt(year) : 2026)
   const [availableYears, setAvailableYears] = useState<number[]>([])
+  const selectedYear = year ? Number(year) : availableYears[0]
 
   useEffect(() => {
+    const loadDepartments = async () => {
+      try {
+        const response = await fetch('/data/gaa/aggregates/departments.json')
+        const data = await response.json()
+        setDepartments(data.data)
+
+        // Extract available years from first department
+        if (data.data.length > 0) {
+          const years = Object.keys(data.data[0].years).map(Number).sort((a, b) => b - a)
+          setAvailableYears(years)
+        }
+
+        setLoading(false)
+      } catch (error) {
+        console.error('Error loading departments:', error)
+        setLoading(false)
+      }
+    }
+
     loadDepartments()
   }, [])
-
-  useEffect(() => {
-    if (year) {
-      setSelectedYear(parseInt(year))
-    }
-  }, [year])
-
-  const loadDepartments = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch('/data/gaa/aggregates/departments.json')
-      const data = await response.json()
-      setDepartments(data.data)
-
-      // Extract available years from first department
-      if (data.data.length > 0) {
-        const years = Object.keys(data.data[0].years).map(Number).sort((a, b) => b - a)
-        setAvailableYears(years)
-        if (!year && years.length > 0) {
-          setSelectedYear(years[0])
-        }
-      }
-
-      setLoading(false)
-    } catch (error) {
-      console.error('Error loading departments:', error)
-      setLoading(false)
-    }
-  }
 
   const formatCurrency = (value: number) => formatGAAAmount(value)
 
@@ -106,64 +97,27 @@ const DepartmentsListPage = () => {
 
       <Navigation />
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-        {/* Sticky Header */}
+      <main>
         <BudgetHeader
-          title="Government Departments"
-          subtitle="Browse department budgets and drill down to agencies"
-          icon={<Building2 className="h-5 w-5 md:h-6 md:w-6 text-white" />}
+          title="Department budgets"
+          subtitle="Compare department allocations and select a department to see its agencies."
           availableYears={availableYears}
           selectedYear={selectedYear}
           onYearChange={(newYear) => navigate(`/budget/${newYear}/departments`)}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          searchPlaceholder="Search departments..."
-          showSearch={true}
+          searchPlaceholder="Search departments"
         />
 
-        {/* Content Area with Padding */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-          {/* Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 max-w-[1800px] mx-auto">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Departments ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-blue-600">
-                  {filteredDepartments.length}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Active departments</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Budget ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-green-600">
-                  {formatCurrency(totalBudget)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Combined allocations</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <CardDescription>Total Line Items</CardDescription>
-                <CardTitle className="text-2xl text-purple-600">
-                  {totalItems.toLocaleString()}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Budget allocations</p>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="page-width py-6">
+          <Summary className="mb-6 max-md:grid-cols-2 max-md:[&>div:first-child]:col-span-2" items={[
+            { label: 'Total budget', value: formatCurrency(totalBudget), detail: 'Combined appropriations' },
+            { label: 'Departments', value: filteredDepartments.length, detail: 'With active allocations', icon: Building2 },
+            { label: 'Line items', value: totalItems.toLocaleString(), detail: 'Budget allocations' },
+          ]} />
 
           {/* Departments Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-[1800px] mx-auto">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredDepartments.map((dept, index) => {
               const yearData = dept.years[String(selectedYear)]
               const percentage = totalBudget > 0 ? (yearData.amount / totalBudget) * 100 : 0
@@ -190,22 +144,22 @@ const DepartmentsListPage = () => {
                   to={`/budget/${selectedYear}/departments/${dept.slug}`}
                   state={{ departmentId: dept.id, departmentName: dept.description }}
                 >
-                  <Card className="hover:shadow-xl transition-all cursor-pointer border-l-4 border-l-blue-600 h-full">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3 flex-1 min-w-0">
-                          <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold text-sm shrink-0">
+                  <Card className="flex h-full flex-col transition-colors hover:border-ed-navy">
+                    <CardHeader className="grow pb-3">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex w-full items-start gap-3">
+                          <span className="inline-flex items-center justify-center w-10 h-10 bg-ed-paper-2 text-ed-navy font-mono text-sm shrink-0">
                             #{index + 1}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-base font-bold text-gray-900 line-clamp-2">
+                            <h3 className="text-lg font-semibold leading-tight text-ed-navy">
                               {dept.description}
                             </h3>
                             <p className="text-xs text-gray-500 mt-0.5">ID: {dept.id}</p>
                           </div>
                         </div>
-                        <div className="text-right shrink-0">
-                          <div className="text-xl font-bold text-blue-600">
+                        <div className="mt-auto flex w-full items-baseline justify-between gap-2 pt-2">
+                          <div className="font-display text-2xl font-bold text-ed-ink">
                             {formatCurrency(yearData.amount)}
                           </div>
                           <div className="text-xs text-gray-500 mt-0.5">
@@ -214,13 +168,13 @@ const DepartmentsListPage = () => {
                         </div>
                       </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="mt-auto">
                       {/* Year-over-Year Chart */}
                       <div className="mb-4">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-semibold text-gray-600">Budget Trend (2020-2026)</span>
+                          <span className="text-xs font-semibold text-gray-600">Annual budget</span>
                           {yoyChange !== 0 && (
-                            <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-green-600' : 'text-red-600'
+                            <span className={`text-xs font-semibold flex items-center gap-1 ${yoyChange > 0 ? 'text-ed-success' : 'text-ed-error'
                               }`}>
                               <TrendingUp className={`h-3 w-3 ${yoyChange < 0 ? 'rotate-180' : ''
                                 }`} />
@@ -229,11 +183,12 @@ const DepartmentsListPage = () => {
                           )}
                         </div>
                         <ResponsiveContainer width="100%" height={80}>
-                          <LineChart data={chartData}>
+                          <LineChart data={chartData} margin={{ left: 16, right: 16 }}>
                             <XAxis
                               dataKey="year"
+                              interval="preserveStartEnd"
                               tick={{ fontSize: 10 }}
-                              stroke="#9ca3af"
+                              stroke="var(--color-ed-ink-2)"
                             />
                             <YAxis hide />
                             <Tooltip
@@ -252,11 +207,12 @@ const DepartmentsListPage = () => {
                               }}
                             />
                             <Line
+                              isAnimationActive={false}
                               type="monotone"
                               dataKey="amount"
-                              stroke="#2563eb"
+                              stroke="var(--color-ed-navy)"
                               strokeWidth={2}
-                              dot={{ fill: '#2563eb', r: 3 }}
+                              dot={{ fill: 'var(--color-ed-navy)', r: 3 }}
                               activeDot={{ r: 5 }}
                             />
                           </LineChart>
@@ -276,16 +232,16 @@ const DepartmentsListPage = () => {
                       </div>
 
                       {/* Progress Bar */}
-                      <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="w-full bg-gray-200 h-2 mb-3">
                         <div
-                          className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full transition-all"
+                          className="bg-ed-navy h-2 transition-all"
                           style={{ width: `${Math.min(percentage, 100)}%` }}
                         />
                       </div>
 
                       {/* Action Button */}
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-gray-600">Click to explore agencies</span>
+                        <span className="font-semibold text-ed-navy">View agencies</span>
                         <ArrowRight className="h-4 w-4 text-blue-600" />
                       </div>
                     </CardContent>
@@ -296,7 +252,7 @@ const DepartmentsListPage = () => {
           </div>
 
           {filteredDepartments.length === 0 && (
-            <div className="col-span-full max-w-[1800px] mx-auto">
+            <div className="col-span-full">
               <Card>
                 <CardContent className="p-12 text-center">
                   <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
@@ -309,7 +265,7 @@ const DepartmentsListPage = () => {
             </div>
           )}
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>

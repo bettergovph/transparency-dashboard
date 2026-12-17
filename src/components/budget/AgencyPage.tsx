@@ -5,9 +5,11 @@ import { Building2, TrendingUp, Package, ChartBarStacked } from 'lucide-react'
 import Navigation from '../Navigation'
 import Footer from '../Footer'
 import BudgetHeader from './BudgetHeader'
+import Summary from '@/components/Summary'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatGAAAmount } from '@/lib/formatGAAAmount'
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar } from 'recharts'
+import BudgetTrend from './BudgetTrend'
+import BudgetRanking from './BudgetRanking'
 
 interface Agency {
   id: string  // Composite key: "department_id-agency_code"
@@ -58,83 +60,70 @@ const AgencyPage = () => {
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [objects, setObjects] = useState<Object[]>([])
   const [loading, setLoading] = useState(true)
-  const [selectedYear, setSelectedYear] = useState<number>(year ? parseInt(year) : 2026)
   const [availableYears, setAvailableYears] = useState<number[]>([])
+  const selectedYear = year ? Number(year) : availableYears[0]
   const [activeTab, setActiveTab] = useState<'fund_subcategories' | 'expenses' | 'objects'>('fund_subcategories')
 
   useEffect(() => {
-    loadData()
-  }, [agencyId])
+    const loadData = async () => {
+      try {
+        const [agenciesRes, fundRes, expensesRes, objectsRes, departmentsRes] = await Promise.all([
+          fetch('/data/gaa/aggregates/agencies.json'),
+          fetch('/data/gaa/aggregates/fund_subcategories.json'),
+          fetch('/data/gaa/aggregates/expenses.json'),
+          fetch('/data/gaa/aggregates/objects.json'),
+          fetch('/data/gaa/aggregates/departments.json')
+        ])
 
-  useEffect(() => {
-    if (year) {
-      setSelectedYear(parseInt(year))
-    }
-  }, [year])
+        const agenciesData = await agenciesRes.json()
+        const fundData = await fundRes.json()
+        const expensesData = await expensesRes.json()
+        const objectsData = await objectsRes.json()
+        const departmentsData = await departmentsRes.json()
 
-  const loadData = async () => {
-    try {
-      setLoading(true)
+        // Agencies with the same name can belong to different departments.
+        const owner = departmentsData.data.find((d: { slug: string }) => d.slug === deptSlug)
+        const foundAgency = agenciesData.data.find((a: Agency) =>
+          a.id === agencyId || (a.department_id === owner?.id && a.slug === agencySlug)
+        )
 
-      const [agenciesRes, fundRes, expensesRes, objectsRes, departmentsRes] = await Promise.all([
-        fetch('/data/gaa/aggregates/agencies.json'),
-        fetch('/data/gaa/aggregates/fund_subcategories.json'),
-        fetch('/data/gaa/aggregates/expenses.json'),
-        fetch('/data/gaa/aggregates/objects.json'),
-        fetch('/data/gaa/aggregates/departments.json')
-      ])
+        if (foundAgency) {
+          setAgency(foundAgency)
 
-      const agenciesData = await agenciesRes.json()
-      const fundData = await fundRes.json()
-      const expensesData = await expensesRes.json()
-      const objectsData = await objectsRes.json()
-      const departmentsData = await departmentsRes.json()
+          // Find and set the department for breadcrumb
+          const foundDept = departmentsData.data.find((d: { id: string }) => d.id === foundAgency.department_id)
+          if (foundDept) {
+            setDepartment({ id: foundDept.id, description: foundDept.description })
+          }
 
-      // Find the agency
-      const foundAgency = agenciesData.data.find((a: Agency) =>
-        a.id === agencyId || a.slug === agencySlug
-      )
+          const years = Object.keys(foundAgency.years).map(Number).sort((a, b) => b - a)
+          setAvailableYears(years)
 
-      if (foundAgency) {
-        setAgency(foundAgency)
+          // Filter fund subcategories, expenses, and objects for this agency using composite ID
+          const agencyFunds = fundData.data.filter((f: FundSubCategory) =>
+            f.agency_id === foundAgency.id  // Match using composite agency ID
+          )
+          const agencyExpenses = expensesData.data.filter((e: Expense) =>
+            e.agency_id === foundAgency.id  // Match using composite agency ID
+          )
+          const agencyObjects = objectsData.data.filter((o: Object) =>
+            o.agency_id === foundAgency.id  // Match using composite agency ID
+          )
 
-        // Find and set the department for breadcrumb
-        const foundDept = departmentsData.data.find((d: any) => d.id === foundAgency.department_id)
-        if (foundDept) {
-          setDepartment({ id: foundDept.id, description: foundDept.description })
+          setFundSubCategories(agencyFunds)
+          setExpenses(agencyExpenses)
+          setObjects(agencyObjects)
         }
 
-        // Get years
-        const years = Object.keys(foundAgency.years).map(Number).sort((a, b) => b - a)
-        setAvailableYears(years.reverse())
-        // if (!year && years.length > 0) {
-        //   setSelectedYear(years[0])
-        // }
-
-        // Filter fund subcategories, expenses, and objects for this agency using composite ID
-        const agencyFunds = fundData.data.filter((f: FundSubCategory) =>
-          f.agency_id === foundAgency.id  // Match using composite agency ID
-        )
-        const agencyExpenses = expensesData.data.filter((e: Expense) =>
-          e.agency_id === foundAgency.id  // Match using composite agency ID
-        )
-        const agencyObjects = objectsData.data.filter((o: Object) =>
-          o.agency_id === foundAgency.id  // Match using composite agency ID
-        )
-
-        setFundSubCategories(agencyFunds)
-        setExpenses(agencyExpenses)
-        setObjects(agencyObjects)
-      } else {
-        console.log('Agency not found:', { agencyId, agencySlug })
+        setLoading(false)
+      } catch (error) {
+        console.error('Error loading data:', error)
+        setLoading(false)
       }
-
-      setLoading(false)
-    } catch (error) {
-      console.error('Error loading data:', error)
-      setLoading(false)
     }
-  }
+
+    loadData()
+  }, [agencyId, deptSlug, agencySlug])
 
   const formatCurrency = (value: number) => formatGAAAmount(value)
 
@@ -202,7 +191,7 @@ const AgencyPage = () => {
     })
 
   // Year-over-year data
-  const yearOverYearData = availableYears
+  const yearOverYearData = [...availableYears]
     .sort((a, b) => a - b)
     .map(year => ({
       year,
@@ -210,161 +199,50 @@ const AgencyPage = () => {
       count: agency.years[String(year)]?.count || 0
     }))
 
-  const topFundsData = filteredFunds.slice(0, 10).map(fund => ({
-    name: fund.description.length > 30 ? fund.description.substring(0, 30) + '...' : fund.description,
-    amount: fund.years[String(selectedYear)]?.amount || 0
-  }))
-
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white p-3 border border-gray-200 rounded-lg shadow-lg">
-          <p className="font-semibold text-gray-900">{payload[0].payload.year || payload[0].payload.name}</p>
-          <p className="text-sm text-blue-600">
-            Amount: {formatCurrency(payload[0].value)}
-          </p>
-        </div>
-      )
-    }
-    return null
-  }
-
   return (
     <>
       <Helmet>
         <title>{agency.description} - GAA Budget Browser</title>
-        <meta name="description" content={`Browse budget allocations for ${agency.description} under ${departmentName}`} />
+        <meta name="description" content={`Browse budget allocations for ${agency.description} under ${department?.description || departmentName || 'the national government'}`} />
       </Helmet>
 
       <Navigation />
 
-      <div className="min-h-screen from-blue-50 via-white to-green-50">
-        {/* Sticky Header */}
+      <main>
         <BudgetHeader
           title={agency.description}
           subtitle={`Agency ID: ${agency.id} · ${department?.description || departmentName || 'Department'}`}
-          icon={<Building2 className="h-5 w-5 md:h-6 md:w-6 text-white" />}
-          availableYears={availableYears.reverse()}
+          linkToSearch
+          availableYears={availableYears}
           selectedYear={selectedYear}
           onYearChange={(newYear) => navigate(`/budget/${newYear}/departments/${deptSlug}/agencies/${agencySlug}`)}
-          showSearch={false}
         />
 
-        {/* Content Area with Padding */}
-        <div className="px-4 sm:px-6 lg:px-8 py-6">
-          {/* Summary Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 max-w-[1800px] mx-auto">
-            <Card className="border-l-4 border-l-blue-600">
-              <CardHeader className="pb-3">
-                <CardDescription>Total Budget ({selectedYear})</CardDescription>
-                <CardTitle className="text-2xl text-blue-600">
-                  {formatCurrency(totalAmount)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Agency allocation</p>
-              </CardContent>
-            </Card>
+        <div className="page-width py-6">
+          <Summary className="mb-6" items={[
+            { label: 'Total budget', value: formatCurrency(totalAmount), detail: 'Agency allocation', icon: Building2 },
+            { label: 'Fund categories', value: filteredFunds.length, detail: 'Sources of funding', icon: ChartBarStacked },
+            { label: 'Expense categories', value: filteredExpenses.length, detail: 'Types of spending', icon: TrendingUp },
+            { label: 'Objects', value: filteredObjects.length, detail: 'Allocation types', icon: Package },
+          ]} />
 
-            <Card className="border-l-4 border-l-green-600">
-              <CardHeader className="pb-3">
-                <CardDescription>Fund Sub-Categories</CardDescription>
-                <CardTitle className="text-2xl text-green-600">
-                  {filteredFunds.length}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Funding sources</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-purple-600">
-              <CardHeader className="pb-3">
-                <CardDescription>Expense Categories</CardDescription>
-                <CardTitle className="text-2xl text-purple-600">
-                  {filteredExpenses.length}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Expense types</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-l-4 border-l-orange-600">
-              <CardHeader className="pb-3">
-                <CardDescription>Objects</CardDescription>
-                <CardTitle className="text-2xl text-orange-600">
-                  {filteredObjects.length}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-gray-500">Budget objects</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Charts */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 max-w-[1800px] mx-auto">
-            {/* Year-over-Year Trend */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-blue-600" />
-                  Year-over-Year Budget Trend
-                </CardTitle>
-                <CardDescription>Agency budget allocation over time</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={yearOverYearData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                    <YAxis tickFormatter={(value) => formatCurrency(value)} tick={{ fontSize: 12 }} />
-                    <Tooltip content={<CustomTooltip />} />
-                    <Legend />
-                    <Line
-                      type="monotone"
-                      dataKey="amount"
-                      stroke="#10b981"
-                      strokeWidth={2}
-                      name="Budget"
-                      dot={{ fill: '#10b981', r: 4 }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-
-            {/* Top Fund Sub-Categories */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ChartBarStacked className="h-5 w-5 text-green-600" />
-                  Top 10 Fund Sub-Categories ({selectedYear})
-                </CardTitle>
-                <CardDescription>Largest funding sources</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={topFundsData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis type="number" tickFormatter={(value) => formatCurrency(value)} tick={{ fontSize: 10 }} />
-                    <YAxis type="category" dataKey="name" tick={{ fontSize: 9 }} width={120} />
-                    <Tooltip content={<CustomTooltip />} />
-                    <Bar dataKey="amount" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
+          <div className="mb-6 grid gap-5 lg:grid-cols-2">
+            <BudgetTrend title="Annual budget" data={yearOverYearData} selectedYear={selectedYear} />
+            <BudgetRanking
+              title="Top funding sources"
+              items={filteredFunds.slice(0, 10).map(fund => ({
+                id: fund.id, label: fund.description, amount: fund.years[selectedYear].amount
+              }))}
+            />
           </div>
 
           {/* Desktop: All Sections Visible, Mobile: Tabs */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-6 max-w-[1800px] mx-auto">
+          <div className="hidden lg:grid lg:grid-cols-3 gap-6">
             {/* Objects Section */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Package className="h-5 w-5 text-indigo-600" />
+                  <Package className="h-5 w-5 text-ed-navy" />
                   Objects ({filteredObjects.length})
                 </CardTitle>
                 <CardDescription>Budget allocation objects</CardDescription>
@@ -378,15 +256,15 @@ const AgencyPage = () => {
                     return (
                       <div
                         key={`${object.id}-${index}`}
-                        className="block p-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-600"
+                        className="block p-3 bg-gray-50 border border-ed-rule"
                       >
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
-                              <h4 className="text-sm font-semibold text-gray-900 truncate">
+                              <h4 className="text-sm font-semibold text-gray-900">
                                 {object.description}
                               </h4>
                             </div>
@@ -395,16 +273,16 @@ const AgencyPage = () => {
                               <span className="truncate">Code: {object.object_code}</span>
                               <span className="font-semibold">{percentage.toFixed(1)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-indigo-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-indigo-600">
+                            <div className="text-sm font-bold text-ed-navy">
                               {formatCurrency(objectYearData.amount)}
                             </div>
                           </div>
@@ -426,7 +304,7 @@ const AgencyPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-orange-600" />
+                  <TrendingUp className="h-5 w-5 text-ed-navy" />
                   Expense Categories ({filteredExpenses.length})
                 </CardTitle>
                 <CardDescription>Expense classification</CardDescription>
@@ -438,14 +316,14 @@ const AgencyPage = () => {
                     const percentage = totalAmount > 0 ? (expenseYearData.amount / totalAmount) * 100 : 0
 
                     return (
-                      <div key={`${expense.id}-${index}`} className="p-3 bg-gray-50 rounded-lg border-l-4 border-l-orange-600">
+                      <div key={`${expense.id}-${index}`} className="p-3 bg-gray-50 border border-ed-rule">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
-                              <h4 className="text-sm font-semibold text-gray-900 truncate">
+                              <h4 className="text-sm font-semibold text-gray-900">
                                 {expense.description}
                               </h4>
                             </div>
@@ -454,16 +332,16 @@ const AgencyPage = () => {
                               <span className="truncate">Code: {expense.expense_code}</span>
                               <span className="font-semibold">{percentage.toFixed(1)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-orange-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-orange-600">
+                            <div className="text-sm font-bold text-ed-navy">
                               {formatCurrency(expenseYearData.amount)}
                             </div>
                           </div>
@@ -485,7 +363,7 @@ const AgencyPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <ChartBarStacked className="h-5 w-5 text-purple-600" />
+                  <ChartBarStacked className="h-5 w-5 text-ed-navy" />
                   Fund Sub-Categories ({filteredFunds.length})
                 </CardTitle>
                 <CardDescription>Funding sources</CardDescription>
@@ -497,14 +375,14 @@ const AgencyPage = () => {
                     const percentage = totalAmount > 0 ? (fundYearData.amount / totalAmount) * 100 : 0
 
                     return (
-                      <div key={`${fund.description}-${index}`} className="p-3 bg-gray-50 rounded-lg border-l-4 border-l-purple-600">
+                      <div key={`${fund.description}-${index}`} className="p-3 bg-gray-50 border border-ed-rule">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-purple-100 text-purple-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
-                              <h4 className="text-sm font-semibold text-gray-900 truncate">
+                              <h4 className="text-sm font-semibold text-gray-900">
                                 {fund.description}
                               </h4>
                             </div>
@@ -513,16 +391,16 @@ const AgencyPage = () => {
                               <span className="truncate">{fundYearData.count.toLocaleString()} items</span>
                               <span className="font-semibold">{percentage.toFixed(1)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-purple-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-sm font-bold text-purple-600">
+                            <div className="text-sm font-bold text-ed-navy">
                               {formatCurrency(fundYearData.amount)}
                             </div>
                           </div>
@@ -542,31 +420,34 @@ const AgencyPage = () => {
           </div>
 
           {/* Mobile: Tabs */}
-          <Card className="lg:hidden max-w-[1800px] mx-auto">
+          <Card className="lg:hidden">
             <CardHeader>
-              <div className="flex items-center gap-4 border-b flex-wrap">
+              <div className="grid grid-cols-3 border-b border-ed-rule">
                 <button
+                  aria-pressed={activeTab === 'objects'}
                   onClick={() => setActiveTab('objects')}
-                  className={`px-4 py-2 font-semibold text-sm transition-all ${activeTab === 'objects'
-                    ? 'border-b-2 border-indigo-600 text-indigo-600'
+                  className={`py-2 font-semibold text-xs sm:text-sm ${activeTab === 'objects'
+                    ? 'border-b-2 border-ed-navy text-ed-navy'
                     : 'text-gray-600 hover:text-gray-900'
                     }`}
                 >
                   Objects ({filteredObjects.length})
                 </button>
                 <button
+                  aria-pressed={activeTab === 'expenses'}
                   onClick={() => setActiveTab('expenses')}
-                  className={`px-4 py-2 font-semibold text-sm transition-all ${activeTab === 'expenses'
-                    ? 'border-b-2 border-orange-600 text-orange-600'
+                  className={`py-2 font-semibold text-xs sm:text-sm ${activeTab === 'expenses'
+                    ? 'border-b-2 border-ed-navy text-ed-navy'
                     : 'text-gray-600 hover:text-gray-900'
                     }`}
                 >
                   Expenses ({filteredExpenses.length})
                 </button>
                 <button
+                  aria-pressed={activeTab === 'fund_subcategories'}
                   onClick={() => setActiveTab('fund_subcategories')}
-                  className={`px-4 py-2 font-semibold text-sm transition-all ${activeTab === 'fund_subcategories'
-                    ? 'border-b-2 border-purple-600 text-purple-600'
+                  className={`py-2 font-semibold text-xs sm:text-sm ${activeTab === 'fund_subcategories'
+                    ? 'border-b-2 border-ed-navy text-ed-navy'
                     : 'text-gray-600 hover:text-gray-900'
                     }`}
                 >
@@ -584,12 +465,12 @@ const AgencyPage = () => {
                     return (
                       <div
                         key={`${object.id}-${index}`}
-                        className="block p-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-600"
+                        className="block p-3 bg-gray-50 border border-ed-rule"
                       >
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
                               <h4 className="text-sm font-semibold text-gray-900">
@@ -601,16 +482,16 @@ const AgencyPage = () => {
                               <span>Code: {object.object_code} • {objectYearData.count.toLocaleString()} items</span>
                               <span className="font-semibold">{percentage.toFixed(2)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-indigo-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-lg font-bold text-indigo-600">
+                            <div className="text-lg font-bold text-ed-navy">
                               {formatCurrency(objectYearData.amount)}
                             </div>
                           </div>
@@ -634,11 +515,11 @@ const AgencyPage = () => {
                     const percentage = totalAmount > 0 ? (expenseYearData.amount / totalAmount) * 100 : 0
 
                     return (
-                      <div key={`${expense.id}-${index}`} className="p-3 bg-gray-50 rounded-lg border-l-4 border-l-orange-600">
+                      <div key={`${expense.id}-${index}`} className="p-3 bg-gray-50 border border-ed-rule">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-100 text-orange-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
                               <h4 className="text-sm font-semibold text-gray-900">
@@ -650,16 +531,16 @@ const AgencyPage = () => {
                               <span>Code: {expense.expense_code} • {expenseYearData.count.toLocaleString()} items</span>
                               <span className="font-semibold">{percentage.toFixed(2)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-orange-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-lg font-bold text-orange-600">
+                            <div className="text-lg font-bold text-ed-navy">
                               {formatCurrency(expenseYearData.amount)}
                             </div>
                           </div>
@@ -683,11 +564,11 @@ const AgencyPage = () => {
                     const percentage = totalAmount > 0 ? (fundYearData.amount / totalAmount) * 100 : 0
 
                     return (
-                      <div key={`${fund.description}-${index}`} className="p-3 bg-gray-50 rounded-lg border-l-4 border-l-purple-600">
+                      <div key={`${fund.description}-${index}`} className="p-3 bg-gray-50 border border-ed-rule">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-purple-100 text-purple-600 font-semibold text-xs">
+                              <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-ed-ink-2 font-mono font-semibold text-xs">
                                 #{index + 1}
                               </span>
                               <h4 className="text-sm font-semibold text-gray-900">
@@ -699,16 +580,16 @@ const AgencyPage = () => {
                               <span>{fundYearData.count.toLocaleString()} items</span>
                               <span className="font-semibold">{percentage.toFixed(2)}%</span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-1.5">
+                            <div className="w-full bg-gray-200 h-1.5">
                               <div
-                                className="bg-purple-600 h-1.5 rounded-full"
+                                className="bg-ed-navy h-1.5"
                                 style={{ width: `${Math.min(percentage, 100)}%` }}
                               />
                             </div>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <div className="text-lg font-bold text-purple-600">
+                            <div className="text-lg font-bold text-ed-navy">
                               {formatCurrency(fundYearData.amount)}
                             </div>
                           </div>
@@ -727,7 +608,7 @@ const AgencyPage = () => {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </>
