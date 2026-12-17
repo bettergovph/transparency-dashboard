@@ -81,8 +81,14 @@ export default function Navigation() {
   const mobileToggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const current = quickLinks.current?.querySelector<HTMLElement>('[aria-current]')
-    if (quickLinks.current && current) quickLinks.current.scrollLeft = current.offsetLeft - 30
+    const nav = quickLinks.current
+    const current = nav?.querySelector<HTMLElement>('[aria-current]')
+    if (!nav || !current) return
+    // Keep preceding tabs readable when bringing the selected tab into view.
+    const previous = current.previousElementSibling
+    nav.scrollLeft = current.offsetLeft + current.offsetWidth <= nav.clientWidth
+      ? 0
+      : previous instanceof HTMLElement ? previous.offsetLeft : current.offsetLeft
   }, [pathname, hash])
 
   function close() {
@@ -122,7 +128,7 @@ export default function Navigation() {
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="shrink-0 bg-white px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.14em] text-ed-navy-ink uppercase">Open data</span>
             <span className="truncate max-md:hidden">BETTERGOV.PH · Philippine government spending and revenue</span>
-            <span className="truncate text-[11px] max-[370px]:hidden md:hidden">Transparency Dashboard</span>
+            <span className="text-[11px] whitespace-nowrap max-[400px]:hidden md:hidden">Transparency Dashboard</span>
           </div>
           <div className="flex shrink-0 items-center gap-3.5">
             <a href="https://github.com/bettergovph/transparency-dashboard" className="eyebrow hover:underline max-md:hidden">GitHub</a>
