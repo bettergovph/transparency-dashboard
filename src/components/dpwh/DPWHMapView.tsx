@@ -6,6 +6,7 @@ import MarkerClusterGroup from 'react-leaflet-cluster'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { DPWHProject } from '@/types/dpwh'
+import { formatCurrency, statusColors } from './dpwhData'
 
 // Fix for default marker icons in Leaflet
 import icon from 'leaflet/dist/images/marker-icon.png'
@@ -28,12 +29,21 @@ interface MapViewProps {
   projects: DPWHProject[]
 }
 
+function FitBounds({ projects }: MapViewProps) {
+  const map = useMap()
+
+  useEffect(() => {
+    const bounds = L.latLngBounds(projects.map(p => [p.latitude!, p.longitude!]))
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 })
+  }, [map, projects])
+
+  return null
+}
+
 const MapView = ({ projects }: MapViewProps) => {
   const [selectedProject, setSelectedProject] = useState<DPWHProject | null>(null)
   const [displayLimit, setDisplayLimit] = useState(1000)
-  const [mapCenter, setMapCenter] = useState<[number, number]>([12.8797, 121.7740]) // Philippines center
   const [isFullscreen, setIsFullscreen] = useState(false)
-  const [mapKey, setMapKey] = useState(0) // Key to force map rerender
 
   // Filter projects with valid coordinates
   const projectsWithCoords = useMemo(() => {
@@ -69,32 +79,7 @@ const MapView = ({ projects }: MapViewProps) => {
       .slice(0, displayLimit)
   }, [projectsWithCoords, displayLimit])
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-PH', {
-      style: 'currency',
-      currency: 'PHP',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount)
-  }
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'Completed':
-        return '#10b981'
-      case 'On-Going':
-        return '#3b82f6'
-      case 'For Procurement':
-        return '#f59e0b'
-      case 'Not Started':
-      case 'Not Yet Started':
-        return '#6b7280'
-      case 'Terminated':
-        return '#ef4444'
-      default:
-        return '#6b7280'
-    }
-  }
+  const getStatusColor = (status: string) => statusColors[status] ?? statusColors['Not Yet Started']
 
   // Create custom colored markers for different statuses
   const createCustomIcon = (status: string) => {
@@ -119,57 +104,16 @@ const MapView = ({ projects }: MapViewProps) => {
     setDisplayLimit(prev => Math.min(prev + 1000, projectsWithCoords.length))
   }
 
-  const toggleFullscreen = () => {
-    setIsFullscreen(!isFullscreen)
-    // Force map to rerender by changing key
-    setTimeout(() => {
-      setMapKey(prev => prev + 1)
-    }, 100)
-  }
-
-  // Calculate bounds for displayed projects
-  const bounds = useMemo(() => {
-    if (displayedProjects.length === 0) return null
-    
-    const lats = displayedProjects.map(p => p.latitude!)
-    const lngs = displayedProjects.map(p => p.longitude!)
-    
-    return {
-      minLat: Math.min(...lats),
-      maxLat: Math.max(...lats),
-      minLng: Math.min(...lngs),
-      maxLng: Math.max(...lngs)
-    }
-  }, [displayedProjects])
+  const toggleFullscreen = () => setIsFullscreen(open => !open)
 
   useEffect(() => {
-    if (bounds && displayedProjects.length > 0) {
-      // Center map on the bounds
-      setMapCenter([
-        (bounds.minLat + bounds.maxLat) / 2,
-        (bounds.minLng + bounds.maxLng) / 2
-      ])
+    if (!isFullscreen) return
+    const exit = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsFullscreen(false)
     }
-  }, [bounds, displayedProjects.length])
-
-  // Component to fit bounds when they change
-  const FitBounds = () => {
-    const map = useMap()
-    
-    useEffect(() => {
-      if (bounds && displayedProjects.length > 0) {
-        map.fitBounds([
-          [bounds.minLat, bounds.minLng],
-          [bounds.maxLat, bounds.maxLng]
-        ], { 
-          padding: [50, 50],
-          maxZoom: 12 // Limit max zoom to keep pins visible
-        })
-      }
-    }, [map, bounds])
-    
-    return null
-  }
+    window.addEventListener('keydown', exit)
+    return () => window.removeEventListener('keydown', exit)
+  }, [isFullscreen])
 
   if (projectsWithCoords.length === 0) {
     return (
@@ -184,14 +128,12 @@ const MapView = ({ projects }: MapViewProps) => {
   }
 
   return (
-    <>
-      {isFullscreen && <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={toggleFullscreen} />}
-      <div className={`${isFullscreen ? 'fixed top-16 left-0 right-0 bottom-0 z-50 bg-white' : 'relative'}`}>
+    <div className={isFullscreen ? 'fixed inset-0 z-[1200] flex flex-col bg-white' : 'relative'}>
       {/* Info Banner */}
       <div className="bg-blue-50 border-b border-blue-200 px-4 py-3">
-        <div className="flex items-center justify-center gap-4 flex-wrap">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Left: Project Info */}
-          <div className="flex items-start gap-2 flex-1 min-w-0">
+          <div className="flex min-w-0 flex-1 items-start gap-2 max-sm:basis-full">
             <AlertCircle className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
             <div className="text-sm min-w-0">
               <p className="font-medium text-blue-900">
@@ -211,7 +153,7 @@ const MapView = ({ projects }: MapViewProps) => {
           {/* Center: Fullscreen Toggle Button */}
           <button
             onClick={toggleFullscreen}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition-all flex items-center gap-2 flex-shrink-0"
+            className="btn btn-primary px-2 py-2 sm:px-4"
             title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
           >
             {isFullscreen ? (
@@ -228,11 +170,11 @@ const MapView = ({ projects }: MapViewProps) => {
           </button>
 
           {/* Right: Show More Button */}
-          <div className="flex-1 flex justify-end min-w-0">
+          <div className="flex justify-end">
             {displayedProjects.length < projectsWithCoords.length && (
               <button
                 onClick={handleIncreaseLimit}
-                className="px-4 py-2 bg-white border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-sm font-medium rounded-lg transition-colors flex-shrink-0"
+                className="btn btn-outline px-2 py-2 sm:px-4"
               >
                 Show {Math.min(1000, projectsWithCoords.length - displayedProjects.length)} More
               </button>
@@ -242,10 +184,10 @@ const MapView = ({ projects }: MapViewProps) => {
       </div>
 
       {/* Map Container */}
-      <div className="relative bg-gray-100" style={{ height: isFullscreen ? 'calc(100vh - 128px)' : '600px' }}>
+      <div className={`relative bg-ed-paper-2 ${isFullscreen ? 'min-h-0 flex-1' : 'h-[min(600px,75dvh)]'}`}>
         <MapContainer
-          key={mapKey}
-          center={mapCenter}
+          key={isFullscreen ? 'expanded' : 'inline'}
+          center={[12.8797, 121.7740]}
           zoom={7}
           scrollWheelZoom={true}
           style={{ height: '100%', width: '100%' }}
@@ -255,7 +197,7 @@ const MapView = ({ projects }: MapViewProps) => {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <FitBounds />
+          <FitBounds projects={displayedProjects} />
           
           {/* Render markers with clustering */}
           <MarkerClusterGroup
@@ -267,6 +209,8 @@ const MapView = ({ projects }: MapViewProps) => {
                 key={project.contractId}
                 position={[project.latitude!, project.longitude!]}
                 icon={createCustomIcon(project.status)}
+                opacity={selectedProject && selectedProject.contractId !== project.contractId ? 0.4 : 1}
+                zIndexOffset={selectedProject?.contractId === project.contractId ? 1000 : 0}
               >
                 <Popup maxWidth={300}>
                   <div className="p-2">
@@ -318,16 +262,13 @@ const MapView = ({ projects }: MapViewProps) => {
         </MapContainer>
 
         {/* Legend */}
-        <div className="absolute top-4 right-4 bg-white rounded-lg shadow-lg p-4 max-w-xs z-[1000]">
-          <h4 className="font-semibold text-sm text-gray-900 mb-3">Project Status</h4>
-          <div className="space-y-2">
-            {[
-              { status: 'On-Going', color: '#3b82f6' },
-              { status: 'Completed', color: '#10b981' },
-              { status: 'For Procurement', color: '#f59e0b' },
-              { status: 'Not Yet Started', color: '#6b7280' },
-              { status: 'Terminated', color: '#ef4444' }
-            ].map(({ status, color }) => {
+        <details
+          open={window.matchMedia('(min-width: 640px)').matches}
+          className="absolute top-3 right-3 z-10 border border-ed-rule-strong bg-white p-3"
+        >
+          <summary className="text-sm font-semibold">Project status</summary>
+          <div className="mt-3 space-y-2">
+            {Object.entries(statusColors).map(([status, color]) => {
               const count = displayedProjects.filter(p => p.status === status || (status === 'Not Yet Started' && p.status === 'Not Started')).length
               return (
                 <div key={status} className="flex items-center justify-between gap-3">
@@ -343,7 +284,7 @@ const MapView = ({ projects }: MapViewProps) => {
               )
             })}
           </div>
-        </div>
+        </details>
       </div>
 
       {/* Project List - Scrollable sidebar - Only show when not in fullscreen */}
@@ -351,7 +292,7 @@ const MapView = ({ projects }: MapViewProps) => {
         <div className="border-t border-gray-200 bg-white">
           <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
             <h3 className="font-semibold text-sm text-gray-900">Projects on Map</h3>
-            <p className="text-xs text-gray-600 mt-0.5">Click on a project to highlight it on the map</p>
+            <p className="text-xs text-gray-600 mt-0.5">Select a project to highlight it on the map</p>
           </div>
           <div className="overflow-y-auto max-h-96">
             <div className="divide-y divide-gray-100">
@@ -362,6 +303,10 @@ const MapView = ({ projects }: MapViewProps) => {
                   selectedProject?.contractId === project.contractId ? 'bg-blue-50' : ''
                 }`}
                 onClick={() => setSelectedProject(project)}
+                tabIndex={0}
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && event.target === event.currentTarget) setSelectedProject(project)
+                }}
               >
                 <div className="flex items-start gap-3">
                   <div
@@ -384,7 +329,7 @@ const MapView = ({ projects }: MapViewProps) => {
                     <p className="text-xs text-gray-900 line-clamp-2 mb-1">
                       {project.description}
                     </p>
-                    <div className="flex items-center gap-3 text-xs text-gray-600">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600">
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
                         {project.location.province}
@@ -410,7 +355,6 @@ const MapView = ({ projects }: MapViewProps) => {
         </div>
       )}    
     </div>
-    </>
   )
 }
 

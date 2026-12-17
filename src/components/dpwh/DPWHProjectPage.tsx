@@ -6,7 +6,8 @@ import {
   MapPin, 
   Calendar, 
   TrendingUp, 
-  DollarSign, 
+  Wallet,
+  Banknote,
   Users, 
   FileText,
   ExternalLink,
@@ -20,9 +21,12 @@ import {
   ChevronRight,
   Home
 } from 'lucide-react'
+import PageMasthead from '@/components/PageMasthead'
+import Summary from '@/components/Summary'
+import { formatCompact, formatCurrency } from './dpwhData'
 import Navigation from '../Navigation'
 import Footer from '../Footer'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 // Define the full project detail interface based on the actual API response
 interface ProjectComponent {
@@ -122,40 +126,22 @@ const DPWHProjectPage = () => {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (contractId) {
-      loadProjectDetail()
-    }
+    const controller = new AbortController()
+    const { signal } = controller
+    fetch(`https://api.dpwh.bettergov.ph/projects/${encodeURIComponent(contractId || '')}`, { signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Project details are unavailable.')
+        const result: ProjectDetailResponse = await response.json()
+        if (!signal.aborted) setProject(result.data)
+      })
+      .catch(() => {
+        if (!signal.aborted) setError('Project details are unavailable.')
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false)
+      })
+    return () => controller.abort()
   }, [contractId])
-
-  const loadProjectDetail = async () => {
-    setLoading(true)
-    setError(null)
-    
-    try {
-      const response = await fetch(`https://api.dpwh.bettergov.ph/projects/${contractId}`)
-      
-      if (!response.ok) {
-        throw new Error(`Failed to load project: ${response.status}`)
-      }
-      
-      const result: ProjectDetailResponse = await response.json()
-      setProject(result.data)
-    } catch (err) {
-      console.error('Error loading project detail:', err)
-      setError(err instanceof Error ? err.message : 'Failed to load project')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-PH', {
-      style: 'currency',
-      currency: 'PHP',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount)
-  }
 
   const formatDate = (dateString?: string | null) => {
     if (!dateString) return 'N/A'
@@ -222,7 +208,7 @@ const DPWHProjectPage = () => {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="min-h-[45vh] flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
             <p className="text-gray-600">Loading project details...</p>
@@ -237,10 +223,10 @@ const DPWHProjectPage = () => {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-          <div className="text-center max-w-md">
+        <div className="min-h-[45vh] flex items-center justify-center px-4">
+          <div className="text-center max-w-md" role="alert">
             <AlertCircle className="h-16 w-16 text-red-600 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Error Loading Project</h2>
+            <h1 className="text-2xl font-bold mb-2">Could not load project</h1>
             <p className="text-gray-600 mb-4">{error || 'Project not found'}</p>
             <Link to="/dpwh" className="text-blue-600 hover:underline">
               Return to DPWH Projects
@@ -253,7 +239,7 @@ const DPWHProjectPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{project.contractId} - {project.description.substring(0, 60)} - DPWH Project</title>
         <meta name="description" content={`DPWH ${project.category} project in ${project.location.province}. Contract ID: ${project.contractId}. ${project.description.substring(0, 150)}`} />
@@ -261,50 +247,42 @@ const DPWHProjectPage = () => {
       </Helmet>
       <Navigation />
 
-      <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-8 flex-1 max-w-7xl mx-auto w-full">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs sm:text-sm text-gray-600 mb-4 overflow-x-auto pb-2">
-          <Link to="/dpwh" className="flex items-center gap-1 hover:text-blue-600 transition-colors whitespace-nowrap">
-            <Home className="h-3 w-3 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">DPWH Projects</span>
-            <span className="sm:hidden">Projects</span>
-          </Link>
-          <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 text-gray-400 flex-shrink-0" />
-          <Link 
-            to={`/dpwh/categories/${encodeURIComponent(project.category)}`}
-            className="hover:text-blue-600 transition-colors whitespace-nowrap truncate max-w-[120px] sm:max-w-none"
-            title={project.category}
-          >
-            {project.category}
-          </Link>
-          <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 text-gray-400 flex-shrink-0" />
-          <span className="text-gray-900 font-medium truncate">{project.contractId}</span>
-        </nav>
+      <PageMasthead
+        eyebrow="DPWH · Project record"
+        title={project.contractId}
+        description={project.description}
+        meta={project.location.region}
+      />
 
-        {/* Header */}
-        <div className="mb-6">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <HardHat className="h-8 w-8 text-blue-600 flex-shrink-0" />
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-                  {project.contractId}
-                </h1>
-              </div>
-              <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-          </div>
+      <main className="page-width flex-1 py-6 wrap-anywhere">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-ed-navy overflow-x-auto">
+            <Link to="/dpwh" className="flex items-center gap-1 hover:text-blue-600 transition-colors whitespace-nowrap">
+              <Home className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">DPWH Projects</span>
+              <span className="sm:hidden">Projects</span>
+            </Link>
+            <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 text-gray-400 flex-shrink-0" />
+            <Link
+              to={`/dpwh/categories/${encodeURIComponent(project.category)}`}
+              className="hover:text-blue-600 transition-colors whitespace-nowrap truncate max-w-[120px] sm:max-w-none"
+              title={project.category}
+            >
+              {project.category}
+            </Link>
+            <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 text-gray-400 flex-shrink-0" />
+            <span className="text-gray-900 font-medium truncate">{project.contractId}</span>
+          </nav>
 
           {/* Status Badge and Live Indicator */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 ${getStatusColor(project.status)}`}>
+            <div className={`inline-flex items-center gap-2 px-3 py-1 text-sm border ${getStatusColor(project.status)}`}>
               {getStatusIcon(project.status)}
               <span className="font-semibold">{project.status}</span>
             </div>
             {project.isLive && (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 bg-red-100 text-red-800 border-red-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 text-sm border bg-red-100 text-red-800 border-red-300">
                 <Video className="h-5 w-5" />
                 <span className="font-semibold">Live Stream Available</span>
               </div>
@@ -324,75 +302,24 @@ const DPWHProjectPage = () => {
           </div>
         </div>
 
-        {/* Key Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <Card className="border-l-4 border-l-green-600">
-            <CardHeader className="pb-3">
-              <CardDescription className="flex items-center gap-2">
-                <DollarSign className="h-4 w-4" />
-                Total Budget
-              </CardDescription>
-              <CardTitle className="text-xl sm:text-2xl text-green-600">
-                {formatCurrency(project.budget)}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-gray-500">Allocated for this project</p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-purple-600">
-            <CardHeader className="pb-3">
-              <CardDescription className="flex items-center gap-2">
-                <DollarSign className="h-4 w-4" />
-                Amount Paid
-              </CardDescription>
-              <CardTitle className="text-xl sm:text-2xl text-purple-600">
-                {formatCurrency(project.amountPaid)}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-gray-500">
-                {((project.amountPaid / project.budget) * 100).toFixed(1)}% of budget
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-blue-600">
-            <CardHeader className="pb-3">
-              <CardDescription className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4" />
-                Progress
-              </CardDescription>
-              <CardTitle className="text-xl sm:text-2xl text-blue-600">
-                {project.progress.toFixed(1)}%
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div 
-                  className="bg-blue-600 h-2 rounded-full transition-all" 
-                  style={{ width: `${Math.min(project.progress, 100)}%` }}
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-l-4 border-l-orange-600">
-            <CardHeader className="pb-3">
-              <CardDescription className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                Infrastructure Year
-              </CardDescription>
-              <CardTitle className="text-xl sm:text-2xl text-orange-600">
-                {project.infraYear}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-gray-500">{project.programName}</p>
-            </CardContent>
-          </Card>
-        </div>
+        <Summary className="mb-6" items={[
+          { label: 'Total budget', icon: Wallet, value: formatCompact(project.budget), detail: formatCurrency(project.budget) },
+          {
+            label: 'Amount paid',
+            icon: Banknote,
+            value: formatCompact(project.amountPaid),
+            detail: project.budget
+              ? `${project.amountPaid ? formatCurrency(project.amountPaid) + ' · ' : ''}${((project.amountPaid / project.budget) * 100).toFixed(1)}% of budget`
+              : null,
+          },
+          {
+            label: 'Progress',
+            icon: TrendingUp,
+            value: `${project.progress.toFixed(1)}%`,
+            detail: <progress aria-label="Project progress" value={project.progress} max={100} className="h-2 w-full accent-ed-navy" />,
+          },
+          { label: 'Year', icon: Calendar, value: project.infraYear, detail: project.programName },
+        ]} />
 
         {/* Two Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -409,11 +336,11 @@ const DPWHProjectPage = () => {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Contract ID</label>
+                    <span className="eyebrow text-gray-500">Contract ID</span>
                     <p className="text-gray-900 font-mono">{project.contractId}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Category</label>
+                    <span className="eyebrow text-gray-500">Category</span>
                     <p className="text-gray-900">
                       <Link 
                         to={`/dpwh/categories/${encodeURIComponent(project.category)}`}
@@ -424,15 +351,15 @@ const DPWHProjectPage = () => {
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Infrastructure Type</label>
+                    <span className="eyebrow text-gray-500">Infrastructure Type</span>
                     <p className="text-gray-900">{project.location.infraType}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Program</label>
+                    <span className="eyebrow text-gray-500">Program</span>
                     <p className="text-gray-900">{project.programName}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="text-sm font-medium text-gray-500">Source of Funds</label>
+                    <span className="eyebrow text-gray-500">Source of Funds</span>
                     <p className="text-gray-900">{project.sourceOfFunds}</p>
                   </div>
                 </div>
@@ -450,31 +377,31 @@ const DPWHProjectPage = () => {
               <CardContent className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Start Date</label>
+                    <span className="eyebrow text-gray-500">Start Date</span>
                     <p className="text-gray-900">{formatDate(project.startDate)}</p>
                   </div>
                   {project.completionDate && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Completion Date</label>
+                      <span className="eyebrow text-gray-500">Completion Date</span>
                       <p className="text-gray-900">{formatDate(project.completionDate)}</p>
                     </div>
                   )}
                   {project.contractEffectivityDate && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Contract Effectivity</label>
+                      <span className="eyebrow text-gray-500">Contract Effectivity</span>
                       <p className="text-gray-900">{formatDate(project.contractEffectivityDate)}</p>
                     </div>
                   )}
                   {project.expiryDate && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Expiry Date</label>
+                      <span className="eyebrow text-gray-500">Expiry Date</span>
                       <p className="text-gray-900">{formatDate(project.expiryDate)}</p>
                     </div>
                   )}
                 </div>
                 {project.nysReason && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Reason for Not Yet Started</label>
+                    <span className="eyebrow text-gray-500">Reason for Not Yet Started</span>
                     <p className="text-gray-900">{project.nysReason}</p>
                   </div>
                 )}
@@ -491,7 +418,7 @@ const DPWHProjectPage = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Primary Contractor</label>
+                  <span className="eyebrow text-gray-500">Primary Contractor</span>
                   <p className="text-gray-900 text-lg">
                     <Link 
                       to={`/dpwh/contractors/${encodeURIComponent(project.contractor)}`}
@@ -504,14 +431,14 @@ const DPWHProjectPage = () => {
                 
                 {project.winnerNames && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Winner Names</label>
+                    <span className="eyebrow text-gray-500">Winner Names</span>
                     <p className="text-gray-900">{project.winnerNames}</p>
                   </div>
                 )}
 
                 {project.bidders && project.bidders.length > 0 && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500 mb-2 block">Bidders</label>
+                    <span className="eyebrow text-gray-500 mb-2 block">Bidders</span>
                     <div className="space-y-2">
                       {project.bidders.map((bidder, index) => (
                         <div 
@@ -561,51 +488,51 @@ const DPWHProjectPage = () => {
                 <CardContent className="space-y-3">
                   {project.procurement.contractName && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Contract Name</label>
+                      <span className="eyebrow text-gray-500">Contract Name</span>
                       <p className="text-gray-900">{project.procurement.contractName}</p>
                     </div>
                   )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {project.procurement.abc && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">ABC</label>
+                        <span className="eyebrow text-gray-500">ABC</span>
                         <p className="text-gray-900">₱{parseFloat(project.procurement.abc).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                       </div>
                     )}
                     {project.procurement.status && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">Status Code</label>
+                        <span className="eyebrow text-gray-500">Status Code</span>
                         <p className="text-gray-900">{project.procurement.status}</p>
                       </div>
                     )}
                     {project.procurement.advertisementDate && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">Advertisement Date</label>
+                        <span className="eyebrow text-gray-500">Advertisement Date</span>
                         <p className="text-gray-900">{formatDateTime(project.procurement.advertisementDate)}</p>
                       </div>
                     )}
                     {project.procurement.bidSubmissionDeadline && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">Bid Submission Deadline</label>
+                        <span className="eyebrow text-gray-500">Bid Submission Deadline</span>
                         <p className="text-gray-900">{formatDateTime(project.procurement.bidSubmissionDeadline)}</p>
                       </div>
                     )}
                     {project.procurement.dateOfAward && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">Date of Award</label>
+                        <span className="eyebrow text-gray-500">Date of Award</span>
                         <p className="text-gray-900">{formatDateTime(project.procurement.dateOfAward)}</p>
                       </div>
                     )}
                     {project.procurement.awardAmount && (
                       <div>
-                        <label className="text-sm font-medium text-gray-500">Award Amount</label>
+                        <span className="eyebrow text-gray-500">Award Amount</span>
                         <p className="text-gray-900">₱{parseFloat(project.procurement.awardAmount).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                       </div>
                     )}
                   </div>
                   {project.procurement.fundingInstrument && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Funding Instrument</label>
+                      <span className="eyebrow text-gray-500">Funding Instrument</span>
                       <p className="text-gray-900">{project.procurement.fundingInstrument}</p>
                     </div>
                   )}
@@ -680,7 +607,7 @@ const DPWHProjectPage = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Region</label>
+                  <span className="eyebrow text-gray-500">Region</span>
                   <p className="text-gray-900">
                     <Link 
                       to={`/dpwh/regions/${encodeURIComponent(project.location.region)}`}
@@ -691,7 +618,7 @@ const DPWHProjectPage = () => {
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Province</label>
+                  <span className="eyebrow text-gray-500">Province</span>
                   <p className="text-gray-900">
                     <Link 
                       to={`/dpwh/provinces/${encodeURIComponent(project.location.province)}`}
@@ -703,7 +630,7 @@ const DPWHProjectPage = () => {
                 </div>
                 {project.location.coordinates && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Coordinates</label>
+                    <span className="eyebrow text-gray-500">Coordinates</span>
                     <p className="text-gray-900 font-mono text-sm">
                       {project.location.coordinates.latitude.toFixed(6)}, {project.location.coordinates.longitude.toFixed(6)}
                     </p>
@@ -877,7 +804,7 @@ const DPWHProjectPage = () => {
             )}
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer />
     </div>
