@@ -1,696 +1,703 @@
 {
   "metadata": {
     "title": "Total Tax Collection by Area",
-    "generated_at": "2025-12-03T13:49:14.796259",
-    "years_covered": "2020-2024",
-    "total_records": 6000
+    "generated_at": "2026-12-29T15:38:40.898524",
+    "years_covered": "2020-2025",
+    "total_records": 7200
   },
   "data": [
     {
       "region": "Large Taxpayers Service",
       "area": "Large Taxpayers Service",
-      "total": 6902245.35,
-      "count": 60,
-      "average": 115037.4225
+      "total": 8661116.2,
+      "count": 72,
+      "average": 120293.28055555554
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Makati",
-      "total": 616714.46,
-      "count": 60,
-      "average": 10278.574333333334
+      "total": 772172.04,
+      "count": 72,
+      "average": 10724.611666666668
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "Quezon City",
-      "total": 433318.02,
-      "count": 60,
-      "average": 7221.967
+      "total": 557123.33,
+      "count": 72,
+      "average": 7737.824027777777
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Taguig and Pateros",
-      "total": 371172.54,
-      "count": 60,
-      "average": 6186.209
+      "total": 476204.73,
+      "count": 72,
+      "average": 6613.954583333333
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Manila",
-      "total": 250800.36,
-      "count": 60,
-      "average": 4180.006
+      "total": 312349.85,
+      "count": 72,
+      "average": 4338.192361111111
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Pasig",
-      "total": 227544.99,
-      "count": 60,
-      "average": 3792.4165
+      "total": 291864.71,
+      "count": 72,
+      "average": 4053.676527777778
     },
     {
       "region": "Region VII (Central Visayas)",
       "area": "LTD Cebu",
-      "total": 170555.34,
-      "count": 60,
-      "average": 2842.589
+      "total": 218414.14,
+      "count": 72,
+      "average": 3033.5297222222225
     },
     {
       "region": "Region IV-A (CALABARZON)",
       "area": "Laguna",
-      "total": 145252.02,
-      "count": 60,
-      "average": 2420.867
-    },
-    {
-      "region": "Region IV-A (CALABARZON)",
-      "area": "Cavite",
-      "total": 127492.7,
-      "count": 60,
-      "average": 2124.8783333333336
+      "total": 186072.06,
+      "count": 72,
+      "average": 2584.3341666666665
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Mandaluyong",
-      "total": 127055.73,
-      "count": 60,
-      "average": 2117.5955
+      "total": 170128.35,
+      "count": 72,
+      "average": 2362.89375
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Cavite",
+      "total": 161808.42,
+      "count": 72,
+      "average": 2247.3391666666666
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "Pasay City",
-      "total": 111149.32,
-      "count": 60,
-      "average": 1852.4886666666666
+      "total": 138383.51,
+      "count": 72,
+      "average": 1921.9931944444445
     },
     {
       "region": "Region XI (Davao Region)",
       "area": "LTD Davao",
-      "total": 102923.44,
-      "count": 60,
-      "average": 1715.3906666666667
+      "total": 133743.09,
+      "count": 72,
+      "average": 1857.5429166666665
     },
     {
       "region": "Region IV-A (CALABARZON)",
       "area": "Batangas",
-      "total": 94137.01,
-      "count": 60,
-      "average": 1568.9501666666667
+      "total": 119071.73,
+      "count": 72,
+      "average": 1653.7740277777777
     },
     {
       "region": "Region VII (Central Visayas)",
       "area": "City of Cebu",
-      "total": 90300.07,
-      "count": 60,
-      "average": 1505.0011666666667
+      "total": 116210.86,
+      "count": 72,
+      "average": 1614.0397222222223
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Para\u00f1aque",
-      "total": 87179.38,
-      "count": 60,
-      "average": 1452.9896666666666
+      "total": 110061.8,
+      "count": 72,
+      "average": 1528.6361111111112
     },
     {
       "region": "Region VII (Central Visayas)",
       "area": "Cebu (includes Cities of Lapu-Lapu and Mandaue)",
-      "total": 86052.36,
-      "count": 60,
-      "average": 1434.206
+      "total": 109359.22,
+      "count": 72,
+      "average": 1518.8780555555556
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Bulacan",
-      "total": 78098.59,
-      "count": 60,
-      "average": 1301.6431666666667
-    },
-    {
-      "region": "National Capital Region (NCR)",
-      "area": "City of Muntinlupa",
-      "total": 73546.96,
-      "count": 60,
-      "average": 1225.7826666666667
+      "total": 100698.56,
+      "count": 72,
+      "average": 1398.591111111111
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Pampanga",
-      "total": 72062.27,
-      "count": 60,
-      "average": 1201.0378333333333
+      "total": 94080.52,
+      "count": 72,
+      "average": 1306.673888888889
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Muntinlupa",
+      "total": 92365.99,
+      "count": 72,
+      "average": 1282.8609722222222
     },
     {
       "region": "Region XI (Davao Region)",
       "area": "City of Davao",
-      "total": 69210.69,
-      "count": 60,
-      "average": 1153.5115
+      "total": 87156.42,
+      "count": 72,
+      "average": 1210.5058333333334
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "City of Angeles",
-      "total": 52114.49,
-      "count": 60,
-      "average": 868.5748333333333
+      "total": 70312.48,
+      "count": 72,
+      "average": 976.5622222222222
     },
     {
       "region": "Negros Island Region (NIR)",
       "area": "Negros Occidental (includes City of Bacolod)",
-      "total": 46702.38,
-      "count": 60,
-      "average": 778.373
+      "total": 58962.42,
+      "count": 72,
+      "average": 818.9225
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Marikina",
-      "total": 42844.59,
-      "count": 60,
-      "average": 714.0765
+      "total": 56285.75,
+      "count": 72,
+      "average": 781.7465277777778
     },
     {
       "region": "Region I (Ilocos Region)",
       "area": "Pangasinan",
-      "total": 42275.14,
-      "count": 60,
-      "average": 704.5856666666666
+      "total": 54065.03,
+      "count": 72,
+      "average": 750.9031944444445
     },
     {
       "region": "Region VI (Western Visayas)",
       "area": "City of Iloilo (includes the province of Guimaras)",
-      "total": 40162.55,
-      "count": 60,
-      "average": 669.3758333333334
+      "total": 51311.48,
+      "count": 72,
+      "average": 712.6594444444445
     },
     {
       "region": "Region X (Northern Mindanao)",
       "area": "City of Cagayan de Oro",
-      "total": 36389.97,
-      "count": 60,
-      "average": 606.4995
+      "total": 46377.15,
+      "count": 72,
+      "average": 644.1270833333333
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of San Juan",
-      "total": 34271.46,
-      "count": 60,
-      "average": 571.191
-    },
-    {
-      "region": "National Capital Region (NCR)",
-      "area": "City of Las Pi\u00f1as",
-      "total": 33854.42,
-      "count": 60,
-      "average": 564.2403333333333
-    },
-    {
-      "region": "National Capital Region (NCR)",
-      "area": "City of Caloocan",
-      "total": 32557.37,
-      "count": 60,
-      "average": 542.6228333333333
+      "total": 44599.05,
+      "count": 72,
+      "average": 619.4312500000001
     },
     {
       "region": "Region IV-A (CALABARZON)",
       "area": "Rizal",
-      "total": 31972.3,
-      "count": 60,
-      "average": 532.8716666666667
+      "total": 41677.58,
+      "count": 72,
+      "average": 578.8552777777778
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Caloocan",
+      "total": 41454.55,
+      "count": 72,
+      "average": 575.7576388888889
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Nueva Ecija",
-      "total": 31791.7,
-      "count": 60,
-      "average": 529.8616666666667
+      "total": 40988.48,
+      "count": 72,
+      "average": 569.2844444444445
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Las Pi\u00f1as",
+      "total": 40922.64,
+      "count": 72,
+      "average": 568.37
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "City of Valenzuela",
-      "total": 30075.73,
-      "count": 60,
-      "average": 501.26216666666664
+      "total": 38297.03,
+      "count": 72,
+      "average": 531.9031944444445
     },
     {
       "region": "Region II (Cagayan Valley)",
       "area": "Isabela",
-      "total": 24860.31,
-      "count": 60,
-      "average": 414.3385
+      "total": 32367.56,
+      "count": 72,
+      "average": 449.5494444444445
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Tarlac",
-      "total": 24701.98,
-      "count": 60,
-      "average": 411.69966666666664
+      "total": 32189.6,
+      "count": 72,
+      "average": 447.0777777777778
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Albay",
-      "total": 24246.07,
-      "count": 60,
-      "average": 404.10116666666664
+      "total": 31813.07,
+      "count": 72,
+      "average": 441.84819444444446
     },
     {
       "region": "Region IV-A (CALABARZON)",
       "area": "City of Lucena",
-      "total": 24104.53,
-      "count": 60,
-      "average": 401.74216666666666
+      "total": 31460.65,
+      "count": 72,
+      "average": 436.9534722222222
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Camarines Sur",
-      "total": 23666.16,
-      "count": 60,
-      "average": 394.436
+      "total": 30448.67,
+      "count": 72,
+      "average": 422.8981944444444
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Bataan",
-      "total": 22554.36,
-      "count": 60,
-      "average": 375.906
+      "total": 28878.61,
+      "count": 72,
+      "average": 401.09180555555554
     },
     {
       "region": "Region VIII (Eastern Visayas)",
       "area": "City of Tacloban (includes the province of Biliran)",
-      "total": 21870.35,
-      "count": 60,
-      "average": 364.5058333333333
+      "total": 28516.9,
+      "count": 72,
+      "average": 396.0680555555556
     },
     {
       "region": "Region II (Cagayan Valley)",
       "area": "Cagayan and Batanes",
-      "total": 21252.17,
-      "count": 60,
-      "average": 354.20283333333333
+      "total": 27137.95,
+      "count": 72,
+      "average": 376.91597222222225
     },
     {
       "region": "Region XI (Davao Region)",
       "area": "Davao del Norte and Davao de Oro",
-      "total": 20701.91,
-      "count": 60,
-      "average": 345.03183333333334
+      "total": 26245.32,
+      "count": 72,
+      "average": 364.5183333333333
     },
     {
       "region": "Region I (Ilocos Region)",
       "area": "La Union",
-      "total": 19391.19,
-      "count": 60,
-      "average": 323.1865
+      "total": 25137.12,
+      "count": 72,
+      "average": 349.12666666666667
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
       "area": "City of General Santos (includes the province of Sarangani)",
-      "total": 19389.63,
-      "count": 60,
-      "average": 323.1605
-    },
-    {
-      "region": "MIMAROPA Region",
-      "area": "Palawan (includes City of Puerto Princesa)",
-      "total": 19026.77,
-      "count": 60,
-      "average": 317.11283333333336
+      "total": 24733.52,
+      "count": 72,
+      "average": 343.5211111111111
     },
     {
       "region": "National Capital Region (NCR)",
       "area": "Cities of Malabon and Navotas",
-      "total": 18854.56,
-      "count": 60,
-      "average": 314.24266666666665
+      "total": 24419.18,
+      "count": 72,
+      "average": 339.15527777777777
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Palawan (includes City of Puerto Princesa)",
+      "total": 24241.91,
+      "count": 72,
+      "average": 336.69319444444443
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
       "area": "City of Baguio",
-      "total": 18776.95,
-      "count": 60,
-      "average": 312.94916666666666
+      "total": 23395.81,
+      "count": 72,
+      "average": 324.94180555555556
     },
     {
       "region": "Region XIII (Caraga)",
       "area": "Agusan del Norte (includes City of Butuan)",
-      "total": 16841.92,
-      "count": 60,
-      "average": 280.69866666666667
+      "total": 21588.52,
+      "count": 72,
+      "average": 299.84055555555557
     },
     {
       "region": "Negros Island Region (NIR)",
       "area": "Negros Oriental and Siquijor",
-      "total": 16333.84,
-      "count": 60,
-      "average": 272.23066666666665
+      "total": 21370.11,
+      "count": 72,
+      "average": 296.80708333333337
     },
     {
       "region": "Region VII (Central Visayas)",
       "area": "Bohol",
-      "total": 15950.8,
-      "count": 60,
-      "average": 265.8466666666667
+      "total": 20640.0,
+      "count": 72,
+      "average": 286.6666666666667
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
       "area": "City of Zamboanga",
-      "total": 15804.21,
-      "count": 60,
-      "average": 263.4035
+      "total": 20060.37,
+      "count": 72,
+      "average": 278.61625
     },
     {
       "region": "Region X (Northern Mindanao)",
       "area": "Bukidnon",
-      "total": 14099.26,
-      "count": 60,
-      "average": 234.98766666666666
-    },
-    {
-      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
-      "area": "Maguindanao del Norte and Maguindanao del Sur",
-      "total": 12880.67,
-      "count": 60,
-      "average": 214.67783333333333
+      "total": 17775.65,
+      "count": 72,
+      "average": 246.8840277777778
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
       "area": "South Cotabato",
-      "total": 12707.08,
-      "count": 60,
-      "average": 211.78466666666668
+      "total": 16868.58,
+      "count": 72,
+      "average": 234.28583333333336
     },
     {
-      "region": "Region I (Ilocos Region)",
-      "area": "Ilocos Sur",
-      "total": 12603.82,
-      "count": 60,
-      "average": 210.06366666666668
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Maguindanao del Norte and Maguindanao del Sur",
+      "total": 16818.46,
+      "count": 72,
+      "average": 233.5897222222222
     },
     {
       "region": "Region I (Ilocos Region)",
       "area": "Ilocos Norte",
-      "total": 12522.01,
-      "count": 60,
-      "average": 208.70016666666666
+      "total": 16333.81,
+      "count": 72,
+      "average": 226.85847222222222
+    },
+    {
+      "region": "Region I (Ilocos Region)",
+      "area": "Ilocos Sur",
+      "total": 16231.17,
+      "count": 72,
+      "average": 225.43291666666667
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "City of Olongapo",
-      "total": 11848.33,
-      "count": 60,
-      "average": 197.47216666666668
+      "total": 15175.44,
+      "count": 72,
+      "average": 210.77
     },
     {
       "region": "Region VIII (Eastern Visayas)",
       "area": "Leyte",
-      "total": 11277.04,
-      "count": 60,
-      "average": 187.95066666666668
+      "total": 15082.15,
+      "count": 72,
+      "average": 209.47430555555556
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Zambales",
-      "total": 10881.38,
-      "count": 60,
-      "average": 181.35633333333334
+      "total": 14793.85,
+      "count": 72,
+      "average": 205.4701388888889
     },
     {
       "region": "MIMAROPA Region",
       "area": "Oriental Mindoro",
-      "total": 10722.83,
-      "count": 60,
-      "average": 178.71383333333333
-    },
-    {
-      "region": "Region IX (Zamboanga Peninsula)",
-      "area": "Zamboanga del Norte",
-      "total": 10192.18,
-      "count": 60,
-      "average": 169.86966666666666
+      "total": 13897.3,
+      "count": 72,
+      "average": 193.01805555555555
     },
     {
       "region": "Region VI (Western Visayas)",
       "area": "Aklan",
-      "total": 10066.01,
-      "count": 60,
-      "average": 167.76683333333332
+      "total": 13045.0,
+      "count": 72,
+      "average": 181.18055555555554
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Zamboanga del Norte",
+      "total": 12876.08,
+      "count": 72,
+      "average": 178.83444444444444
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
       "area": "Cotabato",
-      "total": 9526.93,
-      "count": 60,
-      "average": 158.78216666666665
+      "total": 12167.19,
+      "count": 72,
+      "average": 168.98875
     },
     {
       "region": "Region X (Northern Mindanao)",
       "area": "Lanao del Norte (includes City of Iligan)",
-      "total": 9514.05,
-      "count": 60,
-      "average": 158.5675
+      "total": 12036.9,
+      "count": 72,
+      "average": 167.17916666666667
     },
     {
       "region": "Region XIII (Caraga)",
       "area": "Surigao del Norte and Dinagat Islands",
-      "total": 8702.09,
-      "count": 60,
-      "average": 145.03483333333332
+      "total": 11367.96,
+      "count": 72,
+      "average": 157.88833333333332
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
       "area": "Zamboanga del Sur",
-      "total": 8688.72,
-      "count": 60,
-      "average": 144.812
+      "total": 11169.43,
+      "count": 72,
+      "average": 155.13097222222223
     },
     {
       "region": "Region XI (Davao Region)",
       "area": "Davao del Sur and Davao Occidental",
-      "total": 8636.91,
-      "count": 60,
-      "average": 143.9485
+      "total": 11089.24,
+      "count": 72,
+      "average": 154.01722222222222
     },
     {
       "region": "Region X (Northern Mindanao)",
       "area": "Misamis Occidental",
-      "total": 7811.98,
-      "count": 60,
-      "average": 130.19966666666667
-    },
-    {
-      "region": "Region VI (Western Visayas)",
-      "area": "Capiz",
-      "total": 7444.7,
-      "count": 60,
-      "average": 124.07833333333333
+      "total": 10013.63,
+      "count": 72,
+      "average": 139.07819444444442
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Sorsogon",
-      "total": 7367.2,
-      "count": 60,
-      "average": 122.78666666666666
+      "total": 9598.86,
+      "count": 72,
+      "average": 133.3175
     },
     {
       "region": "Region VI (Western Visayas)",
-      "area": "Iloilo",
-      "total": 7298.6,
-      "count": 60,
-      "average": 121.64333333333333
+      "area": "Capiz",
+      "total": 9427.95,
+      "count": 72,
+      "average": 130.94375000000002
     },
     {
       "region": "Region II (Cagayan Valley)",
       "area": "Nueva Vizcaya",
-      "total": 7220.07,
-      "count": 60,
-      "average": 120.3345
+      "total": 9305.29,
+      "count": 72,
+      "average": 129.2401388888889
     },
     {
-      "region": "Region XIII (Caraga)",
-      "area": "Agusan del Sur",
-      "total": 6894.83,
-      "count": 60,
-      "average": 114.91383333333333
-    },
-    {
-      "region": "Region XII (SOCCSKSARGEN)",
-      "area": "Sultan Kudarat",
-      "total": 6748.24,
-      "count": 60,
-      "average": 112.47066666666667
-    },
-    {
-      "region": "Region VIII (Eastern Visayas)",
-      "area": "Samar",
-      "total": 6596.81,
-      "count": 60,
-      "average": 109.94683333333333
+      "region": "Region VI (Western Visayas)",
+      "area": "Iloilo",
+      "total": 9292.47,
+      "count": 72,
+      "average": 129.06208333333333
     },
     {
       "region": "Region XIII (Caraga)",
       "area": "Surigao del Sur",
-      "total": 6577.45,
-      "count": 60,
-      "average": 109.62416666666667
+      "total": 8735.71,
+      "count": 72,
+      "average": 121.32930555555555
+    },
+    {
+      "region": "Region XIII (Caraga)",
+      "area": "Agusan del Sur",
+      "total": 8704.65,
+      "count": 72,
+      "average": 120.89791666666666
+    },
+    {
+      "region": "Region XII (SOCCSKSARGEN)",
+      "area": "Sultan Kudarat",
+      "total": 8524.57,
+      "count": 72,
+      "average": 118.39680555555555
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
       "area": "Benguet",
-      "total": 6528.07,
-      "count": 60,
-      "average": 108.80116666666666
+      "total": 8419.25,
+      "count": 72,
+      "average": 116.93402777777777
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Samar",
+      "total": 8293.29,
+      "count": 72,
+      "average": 115.18458333333335
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Camarines Norte",
-      "total": 5682.91,
-      "count": 60,
-      "average": 94.71516666666666
+      "total": 7331.01,
+      "count": 72,
+      "average": 101.81958333333334
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Masbate",
-      "total": 5516.09,
-      "count": 60,
-      "average": 91.93483333333333
+      "total": 7089.16,
+      "count": 72,
+      "average": 98.46055555555556
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
       "area": "Apayao and Kalinga",
-      "total": 5349.42,
-      "count": 60,
-      "average": 89.157
+      "total": 6726.09,
+      "count": 72,
+      "average": 93.41791666666667
     },
     {
       "region": "Region XI (Davao Region)",
       "area": "Davao Oriental",
-      "total": 5213.68,
-      "count": 60,
-      "average": 86.89466666666667
+      "total": 6605.82,
+      "count": 72,
+      "average": 91.7475
     },
     {
       "region": "Region VIII (Eastern Visayas)",
       "area": "Northern Samar",
-      "total": 4761.5,
-      "count": 60,
-      "average": 79.35833333333333
-    },
-    {
-      "region": "Cordillera Administrative Region (CAR)",
-      "area": "Abra",
-      "total": 4745.17,
-      "count": 60,
-      "average": 79.08616666666667
-    },
-    {
-      "region": "Region VI (Western Visayas)",
-      "area": "Antique",
-      "total": 4542.65,
-      "count": 60,
-      "average": 75.71083333333333
-    },
-    {
-      "region": "Region X (Northern Mindanao)",
-      "area": "Misamis Oriental (includes the province of Camiguin)",
-      "total": 4469.0,
-      "count": 60,
-      "average": 74.48333333333333
-    },
-    {
-      "region": "MIMAROPA Region",
-      "area": "Occidental Mindoro",
-      "total": 4310.48,
-      "count": 60,
-      "average": 71.84133333333334
+      "total": 6098.34,
+      "count": 72,
+      "average": 84.69916666666667
     },
     {
       "region": "Region IV-A (CALABARZON)",
       "area": "Quezon",
-      "total": 4300.38,
-      "count": 60,
-      "average": 71.673
+      "total": 6006.78,
+      "count": 72,
+      "average": 83.4275
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Abra",
+      "total": 5903.71,
+      "count": 72,
+      "average": 81.99597222222222
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "Antique",
+      "total": 5766.07,
+      "count": 72,
+      "average": 80.08430555555555
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "Misamis Oriental (includes the province of Camiguin)",
+      "total": 5703.66,
+      "count": 72,
+      "average": 79.2175
     },
     {
       "region": "Region VIII (Eastern Visayas)",
       "area": "Eastern Samar",
-      "total": 4263.35,
-      "count": 60,
-      "average": 71.05583333333334
+      "total": 5510.63,
+      "count": 72,
+      "average": 76.53652777777778
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Occidental Mindoro",
+      "total": 5431.64,
+      "count": 72,
+      "average": 75.43944444444445
     },
     {
       "region": "Region VIII (Eastern Visayas)",
       "area": "Southern Leyte",
-      "total": 4187.1,
-      "count": 60,
-      "average": 69.785
+      "total": 5409.85,
+      "count": 72,
+      "average": 75.13680555555555
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
       "area": "Lanao del Sur",
-      "total": 4040.36,
-      "count": 60,
-      "average": 67.33933333333333
+      "total": 5290.09,
+      "count": 72,
+      "average": 73.47347222222223
     },
     {
       "region": "Region V (Bicol Region)",
       "area": "Catanduanes",
-      "total": 3664.51,
-      "count": 60,
-      "average": 61.07516666666667
+      "total": 4682.64,
+      "count": 72,
+      "average": 65.03666666666668
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
       "area": "Zamboanga Sibugay",
-      "total": 3399.04,
-      "count": 60,
-      "average": 56.650666666666666
+      "total": 4357.87,
+      "count": 72,
+      "average": 60.52597222222222
     },
     {
       "region": "MIMAROPA Region",
       "area": "Romblon",
-      "total": 3327.22,
-      "count": 60,
-      "average": 55.45366666666666
+      "total": 4247.0,
+      "count": 72,
+      "average": 58.986111111111114
     },
     {
       "region": "Region III (Central Luzon)",
       "area": "Aurora",
-      "total": 2842.68,
-      "count": 60,
-      "average": 47.378
+      "total": 3674.12,
+      "count": 72,
+      "average": 51.029444444444444
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
       "area": "Mountain Province",
-      "total": 2358.06,
-      "count": 60,
-      "average": 39.301
+      "total": 3033.02,
+      "count": 72,
+      "average": 42.125277777777775
     },
     {
       "region": "Region II (Cagayan Valley)",
       "area": "Quirino",
-      "total": 2224.61,
-      "count": 60,
-      "average": 37.07683333333333
+      "total": 2964.5,
+      "count": 72,
+      "average": 41.173611111111114
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
       "area": "Ifugao",
-      "total": 2209.18,
-      "count": 60,
-      "average": 36.81966666666667
+      "total": 2828.59,
+      "count": 72,
+      "average": 39.28597222222223
     },
     {
       "region": "MIMAROPA Region",
       "area": "Marinduque",
-      "total": 2096.72,
-      "count": 60,
-      "average": 34.94533333333333
+      "total": 2712.26,
+      "count": 72,
+      "average": 37.670277777777784
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
       "area": "Basilan (includes City of Isabela)",
-      "total": 1626.21,
-      "count": 60,
-      "average": 27.1035
+      "total": 2100.55,
+      "count": 72,
+      "average": 29.17430555555556
+    },
+    {
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Tawi-tawi",
+      "total": 1762.04,
+      "count": 72,
+      "average": 24.47277777777778
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -700,11 +707,11 @@
       "average": 25.135166666666667
     },
     {
-      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
-      "area": "Tawi-tawi",
-      "total": 1381.71,
-      "count": 60,
-      "average": 23.0285
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Sulu",
+      "total": 443.25,
+      "count": 12,
+      "average": 36.9375
     }
   ]
 }

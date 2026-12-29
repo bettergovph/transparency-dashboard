@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "Tax Collection by Area and Year",
-    "generated_at": "2025-12-03T13:49:14.800271",
-    "years_covered": "2020-2024",
+    "generated_at": "2026-12-29T15:38:40.903228",
+    "years_covered": "2020-2025",
     "note": "Year-aware area data for drill-down functionality"
   },
   "data": [
@@ -44,7 +44,7 @@
       "year": 2020,
       "total": 151.3,
       "count": 12,
-      "average": 12.608333333333333
+      "average": 12.608333333333334
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -52,7 +52,7 @@
       "year": 2020,
       "total": 2658.84,
       "count": 12,
-      "average": 221.57
+      "average": 221.57000000000002
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -68,7 +68,7 @@
       "year": 2020,
       "total": 658.45,
       "count": 12,
-      "average": 54.87083333333333
+      "average": 54.87083333333334
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -100,7 +100,7 @@
       "year": 2020,
       "total": 1219661.81,
       "count": 12,
-      "average": 101638.48416666666
+      "average": 101638.48416666668
     },
     {
       "region": "MIMAROPA Region",
@@ -236,7 +236,7 @@
       "year": 2020,
       "total": 5218.01,
       "count": 12,
-      "average": 434.83416666666665
+      "average": 434.8341666666667
     },
     {
       "region": "National Capital Region (NCR)",
@@ -284,7 +284,7 @@
       "year": 2020,
       "total": 6534.64,
       "count": 12,
-      "average": 544.5533333333333
+      "average": 544.5533333333334
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -292,7 +292,7 @@
       "year": 2020,
       "total": 2664.24,
       "count": 12,
-      "average": 222.02
+      "average": 222.01999999999998
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -356,7 +356,7 @@
       "year": 2020,
       "total": 9616.03,
       "count": 12,
-      "average": 801.3358333333333
+      "average": 801.3358333333334
     },
     {
       "region": "Region III (Central Luzon)",
@@ -404,7 +404,7 @@
       "year": 2020,
       "total": 1559.08,
       "count": 12,
-      "average": 129.92333333333335
+      "average": 129.92333333333332
     },
     {
       "region": "Region III (Central Luzon)",
@@ -412,7 +412,7 @@
       "year": 2020,
       "total": 322.76,
       "count": 12,
-      "average": 26.89666666666667
+      "average": 26.896666666666665
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -420,7 +420,7 @@
       "year": 2020,
       "total": 21801.72,
       "count": 12,
-      "average": 1816.81
+      "average": 1816.8100000000002
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -428,7 +428,7 @@
       "year": 2020,
       "total": 17230.4,
       "count": 12,
-      "average": 1435.8666666666666
+      "average": 1435.8666666666668
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -452,7 +452,7 @@
       "year": 2020,
       "total": 2873.38,
       "count": 12,
-      "average": 239.44833333333332
+      "average": 239.44833333333335
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -460,7 +460,7 @@
       "year": 2020,
       "total": 512.77,
       "count": 12,
-      "average": 42.73083333333334
+      "average": 42.73083333333333
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
@@ -484,7 +484,7 @@
       "year": 2020,
       "total": 1224.34,
       "count": 12,
-      "average": 102.02833333333334
+      "average": 102.02833333333332
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
@@ -492,7 +492,7 @@
       "year": 2020,
       "total": 477.53,
       "count": 12,
-      "average": 39.79416666666667
+      "average": 39.79416666666666
     },
     {
       "region": "Region V (Bicol Region)",
@@ -516,7 +516,7 @@
       "year": 2020,
       "total": 866.71,
       "count": 12,
-      "average": 72.22583333333333
+      "average": 72.22583333333334
     },
     {
       "region": "Region V (Bicol Region)",
@@ -572,7 +572,7 @@
       "year": 2020,
       "total": 1029.33,
       "count": 12,
-      "average": 85.7775
+      "average": 85.77749999999999
     },
     {
       "region": "Region VI (Western Visayas)",
@@ -580,7 +580,7 @@
       "year": 2020,
       "total": 612.69,
       "count": 12,
-      "average": 51.0575
+      "average": 51.057500000000005
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -612,7 +612,7 @@
       "year": 2020,
       "total": 2231.22,
       "count": 12,
-      "average": 185.935
+      "average": 185.93499999999997
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -644,7 +644,7 @@
       "year": 2020,
       "total": 603.53,
       "count": 12,
-      "average": 50.29416666666667
+      "average": 50.29416666666666
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -668,7 +668,7 @@
       "year": 2020,
       "total": 5294.23,
       "count": 12,
-      "average": 441.18583333333333
+      "average": 441.1858333333333
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -684,7 +684,7 @@
       "year": 2020,
       "total": 1490.69,
       "count": 12,
-      "average": 124.22416666666666
+      "average": 124.22416666666668
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -692,7 +692,7 @@
       "year": 2020,
       "total": 1093.81,
       "count": 12,
-      "average": 91.15083333333334
+      "average": 91.15083333333332
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -700,7 +700,7 @@
       "year": 2020,
       "total": 527.41,
       "count": 12,
-      "average": 43.950833333333335
+      "average": 43.95083333333333
     },
     {
       "region": "Region XI (Davao Region)",
@@ -740,7 +740,7 @@
       "year": 2020,
       "total": 643.56,
       "count": 12,
-      "average": 53.63
+      "average": 53.629999999999995
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -748,7 +748,7 @@
       "year": 2020,
       "total": 2594.95,
       "count": 12,
-      "average": 216.24583333333334
+      "average": 216.2458333333333
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -804,7 +804,7 @@
       "year": 2020,
       "total": 801.09,
       "count": 12,
-      "average": 66.7575
+      "average": 66.75750000000001
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -820,7 +820,7 @@
       "year": 2021,
       "total": 779.33,
       "count": 12,
-      "average": 64.94416666666666
+      "average": 64.94416666666667
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -828,7 +828,7 @@
       "year": 2021,
       "total": 285.29,
       "count": 12,
-      "average": 23.774166666666666
+      "average": 23.77416666666667
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -980,7 +980,7 @@
       "year": 2021,
       "total": 41603.16,
       "count": 12,
-      "average": 3466.93
+      "average": 3466.9300000000003
     },
     {
       "region": "National Capital Region (NCR)",
@@ -988,7 +988,7 @@
       "year": 2021,
       "total": 21553.76,
       "count": 12,
-      "average": 1796.1466666666668
+      "average": 1796.1466666666665
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1020,7 +1020,7 @@
       "year": 2021,
       "total": 7231.73,
       "count": 12,
-      "average": 602.6441666666667
+      "average": 602.6441666666666
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1036,7 +1036,7 @@
       "year": 2021,
       "total": 5871.02,
       "count": 12,
-      "average": 489.25166666666667
+      "average": 489.2516666666667
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1068,7 +1068,7 @@
       "year": 2021,
       "total": 7597.39,
       "count": 12,
-      "average": 633.1158333333333
+      "average": 633.1158333333334
     },
     {
       "region": "Negros Island Region (NIR)",
@@ -1084,7 +1084,7 @@
       "year": 2021,
       "total": 7321.39,
       "count": 12,
-      "average": 610.1158333333333
+      "average": 610.1158333333334
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -1124,7 +1124,7 @@
       "year": 2021,
       "total": 3418.76,
       "count": 12,
-      "average": 284.89666666666665
+      "average": 284.8966666666667
     },
     {
       "region": "Region II (Cagayan Valley)",
@@ -1164,7 +1164,7 @@
       "year": 2021,
       "total": 8105.44,
       "count": 12,
-      "average": 675.4533333333334
+      "average": 675.4533333333333
     },
     {
       "region": "Region III (Central Luzon)",
@@ -1172,7 +1172,7 @@
       "year": 2021,
       "total": 5162.9,
       "count": 12,
-      "average": 430.2416666666667
+      "average": 430.2416666666666
     },
     {
       "region": "Region III (Central Luzon)",
@@ -1372,7 +1372,7 @@
       "year": 2021,
       "total": 1137.87,
       "count": 12,
-      "average": 94.8225
+      "average": 94.82249999999999
     },
     {
       "region": "Region VI (Western Visayas)",
@@ -1388,7 +1388,7 @@
       "year": 2021,
       "total": 26601.17,
       "count": 12,
-      "average": 2216.764166666667
+      "average": 2216.7641666666664
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -1396,7 +1396,7 @@
       "year": 2021,
       "total": 15639.45,
       "count": 12,
-      "average": 1303.2875
+      "average": 1303.2875000000001
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -1428,7 +1428,7 @@
       "year": 2021,
       "total": 1597.67,
       "count": 12,
-      "average": 133.13916666666665
+      "average": 133.13916666666668
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -1436,7 +1436,7 @@
       "year": 2021,
       "total": 1051.9,
       "count": 12,
-      "average": 87.65833333333333
+      "average": 87.65833333333335
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -1460,7 +1460,7 @@
       "year": 2021,
       "total": 599.05,
       "count": 12,
-      "average": 49.920833333333334
+      "average": 49.92083333333333
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -1492,7 +1492,7 @@
       "year": 2021,
       "total": 1267.12,
       "count": 12,
-      "average": 105.59333333333333
+      "average": 105.59333333333332
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -1548,7 +1548,7 @@
       "year": 2021,
       "total": 2879.47,
       "count": 12,
-      "average": 239.95583333333335
+      "average": 239.95583333333332
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -1612,7 +1612,7 @@
       "year": 2022,
       "total": 2737.33,
       "count": 12,
-      "average": 228.11083333333335
+      "average": 228.11083333333332
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -1636,7 +1636,7 @@
       "year": 2022,
       "total": 312.59,
       "count": 12,
-      "average": 26.049166666666668
+      "average": 26.049166666666665
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -1644,7 +1644,7 @@
       "year": 2022,
       "total": 279.72,
       "count": 12,
-      "average": 23.31
+      "average": 23.310000000000002
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -1660,7 +1660,7 @@
       "year": 2022,
       "total": 1291.1,
       "count": 12,
-      "average": 107.59166666666667
+      "average": 107.59166666666665
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -1676,7 +1676,7 @@
       "year": 2022,
       "total": 752.8,
       "count": 12,
-      "average": 62.733333333333334
+      "average": 62.73333333333333
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -1708,7 +1708,7 @@
       "year": 2022,
       "total": 3789.36,
       "count": 12,
-      "average": 315.78
+      "average": 315.78000000000003
     },
     {
       "region": "MIMAROPA Region",
@@ -1748,7 +1748,7 @@
       "year": 2022,
       "total": 129541.57,
       "count": 12,
-      "average": 10795.130833333333
+      "average": 10795.130833333335
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1764,7 +1764,7 @@
       "year": 2022,
       "total": 83402.68,
       "count": 12,
-      "average": 6950.223333333333
+      "average": 6950.223333333332
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1780,7 +1780,7 @@
       "year": 2022,
       "total": 48253.56,
       "count": 12,
-      "average": 4021.13
+      "average": 4021.1299999999997
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1820,7 +1820,7 @@
       "year": 2022,
       "total": 8462.69,
       "count": 12,
-      "average": 705.2241666666666
+      "average": 705.2241666666667
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1836,7 +1836,7 @@
       "year": 2022,
       "total": 6583.47,
       "count": 12,
-      "average": 548.6225
+      "average": 548.6225000000001
     },
     {
       "region": "National Capital Region (NCR)",
@@ -1884,7 +1884,7 @@
       "year": 2022,
       "total": 8754.21,
       "count": 12,
-      "average": 729.5175
+      "average": 729.5174999999999
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -1908,7 +1908,7 @@
       "year": 2022,
       "total": 2171.16,
       "count": 12,
-      "average": 180.93
+      "average": 180.92999999999998
     },
     {
       "region": "Region II (Cagayan Valley)",
@@ -1932,7 +1932,7 @@
       "year": 2022,
       "total": 1375.92,
       "count": 12,
-      "average": 114.66
+      "average": 114.66000000000001
     },
     {
       "region": "Region II (Cagayan Valley)",
@@ -1964,7 +1964,7 @@
       "year": 2022,
       "total": 11063.93,
       "count": 12,
-      "average": 921.9941666666666
+      "average": 921.9941666666667
     },
     {
       "region": "Region III (Central Luzon)",
@@ -1996,7 +1996,7 @@
       "year": 2022,
       "total": 2940.86,
       "count": 12,
-      "average": 245.07166666666666
+      "average": 245.0716666666667
     },
     {
       "region": "Region III (Central Luzon)",
@@ -2012,7 +2012,7 @@
       "year": 2022,
       "total": 472.16,
       "count": 12,
-      "average": 39.346666666666664
+      "average": 39.34666666666667
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -2036,7 +2036,7 @@
       "year": 2022,
       "total": 19038.46,
       "count": 12,
-      "average": 1586.5383333333334
+      "average": 1586.5383333333332
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -2044,7 +2044,7 @@
       "year": 2022,
       "total": 6316.27,
       "count": 12,
-      "average": 526.3558333333333
+      "average": 526.3558333333334
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -2148,7 +2148,7 @@
       "year": 2022,
       "total": 8267.93,
       "count": 12,
-      "average": 688.9941666666666
+      "average": 688.9941666666667
     },
     {
       "region": "Region VI (Western Visayas)",
@@ -2164,7 +2164,7 @@
       "year": 2022,
       "total": 1433.36,
       "count": 12,
-      "average": 119.44666666666667
+      "average": 119.44666666666666
     },
     {
       "region": "Region VI (Western Visayas)",
@@ -2172,7 +2172,7 @@
       "year": 2022,
       "total": 1347.42,
       "count": 12,
-      "average": 112.285
+      "average": 112.28500000000001
     },
     {
       "region": "Region VI (Western Visayas)",
@@ -2188,7 +2188,7 @@
       "year": 2022,
       "total": 32261.72,
       "count": 12,
-      "average": 2688.4766666666665
+      "average": 2688.476666666667
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -2244,7 +2244,7 @@
       "year": 2022,
       "total": 830.55,
       "count": 12,
-      "average": 69.2125
+      "average": 69.21249999999999
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -2276,7 +2276,7 @@
       "year": 2022,
       "total": 2730.24,
       "count": 12,
-      "average": 227.52
+      "average": 227.51999999999998
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -2324,7 +2324,7 @@
       "year": 2022,
       "total": 4213.81,
       "count": 12,
-      "average": 351.1508333333333
+      "average": 351.15083333333337
     },
     {
       "region": "Region XI (Davao Region)",
@@ -2356,7 +2356,7 @@
       "year": 2022,
       "total": 2375.36,
       "count": 12,
-      "average": 197.94666666666666
+      "average": 197.9466666666667
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -2372,7 +2372,7 @@
       "year": 2022,
       "total": 1351.83,
       "count": 12,
-      "average": 112.6525
+      "average": 112.65249999999999
     },
     {
       "region": "Region XIII (Caraga)",
@@ -2380,7 +2380,7 @@
       "year": 2022,
       "total": 2978.4,
       "count": 12,
-      "average": 248.2
+      "average": 248.20000000000002
     },
     {
       "region": "Region XIII (Caraga)",
@@ -2420,7 +2420,7 @@
       "year": 2023,
       "total": 958.94,
       "count": 12,
-      "average": 79.91166666666666
+      "average": 79.91166666666668
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
@@ -2444,7 +2444,7 @@
       "year": 2023,
       "total": 280.15,
       "count": 12,
-      "average": 23.345833333333335
+      "average": 23.34583333333333
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -2452,7 +2452,7 @@
       "year": 2023,
       "total": 4641.06,
       "count": 12,
-      "average": 386.755
+      "average": 386.75500000000005
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -2460,7 +2460,7 @@
       "year": 2023,
       "total": 1547.4,
       "count": 12,
-      "average": 128.95
+      "average": 128.95000000000002
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -2540,7 +2540,7 @@
       "year": 2023,
       "total": 635.44,
       "count": 12,
-      "average": 52.95333333333333
+      "average": 52.95333333333334
     },
     {
       "region": "National Capital Region (NCR)",
@@ -2564,7 +2564,7 @@
       "year": 2023,
       "total": 73481.15,
       "count": 12,
-      "average": 6123.429166666667
+      "average": 6123.429166666666
     },
     {
       "region": "National Capital Region (NCR)",
@@ -2604,7 +2604,7 @@
       "year": 2023,
       "total": 19074.94,
       "count": 12,
-      "average": 1589.5783333333334
+      "average": 1589.5783333333331
     },
     {
       "region": "National Capital Region (NCR)",
@@ -2620,7 +2620,7 @@
       "year": 2023,
       "total": 9452.87,
       "count": 12,
-      "average": 787.7391666666666
+      "average": 787.7391666666667
     },
     {
       "region": "National Capital Region (NCR)",
@@ -2692,7 +2692,7 @@
       "year": 2023,
       "total": 4580.35,
       "count": 12,
-      "average": 381.6958333333333
+      "average": 381.6958333333334
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -2700,7 +2700,7 @@
       "year": 2023,
       "total": 3238.82,
       "count": 12,
-      "average": 269.90166666666664
+      "average": 269.9016666666667
     },
     {
       "region": "Region I (Ilocos Region)",
@@ -2724,7 +2724,7 @@
       "year": 2023,
       "total": 5074.76,
       "count": 12,
-      "average": 422.89666666666665
+      "average": 422.8966666666667
     },
     {
       "region": "Region II (Cagayan Valley)",
@@ -2764,7 +2764,7 @@
       "year": 2023,
       "total": 11724.13,
       "count": 12,
-      "average": 977.0108333333334
+      "average": 977.0108333333333
     },
     {
       "region": "Region III (Central Luzon)",
@@ -2788,7 +2788,7 @@
       "year": 2023,
       "total": 5016.69,
       "count": 12,
-      "average": 418.0575
+      "average": 418.05749999999995
     },
     {
       "region": "Region III (Central Luzon)",
@@ -2796,7 +2796,7 @@
       "year": 2023,
       "total": 2797.33,
       "count": 12,
-      "average": 233.11083333333335
+      "average": 233.11083333333332
     },
     {
       "region": "Region III (Central Luzon)",
@@ -2804,7 +2804,7 @@
       "year": 2023,
       "total": 2010.16,
       "count": 12,
-      "average": 167.51333333333332
+      "average": 167.51333333333335
     },
     {
       "region": "Region III (Central Luzon)",
@@ -2876,7 +2876,7 @@
       "year": 2023,
       "total": 2265.2,
       "count": 12,
-      "average": 188.76666666666668
+      "average": 188.76666666666665
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
@@ -2908,7 +2908,7 @@
       "year": 2023,
       "total": 5643.41,
       "count": 12,
-      "average": 470.2841666666667
+      "average": 470.28416666666664
     },
     {
       "region": "Region V (Bicol Region)",
@@ -2916,7 +2916,7 @@
       "year": 2023,
       "total": 1988.08,
       "count": 12,
-      "average": 165.67333333333335
+      "average": 165.67333333333332
     },
     {
       "region": "Region V (Bicol Region)",
@@ -2932,7 +2932,7 @@
       "year": 2023,
       "total": 1319.69,
       "count": 12,
-      "average": 109.97416666666666
+      "average": 109.97416666666668
     },
     {
       "region": "Region V (Bicol Region)",
@@ -2980,7 +2980,7 @@
       "year": 2023,
       "total": 1056.37,
       "count": 12,
-      "average": 88.03083333333333
+      "average": 88.03083333333332
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -3004,7 +3004,7 @@
       "year": 2023,
       "total": 19163.51,
       "count": 12,
-      "average": 1596.9591666666668
+      "average": 1596.9591666666665
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -3020,7 +3020,7 @@
       "year": 2023,
       "total": 5294.07,
       "count": 12,
-      "average": 441.1725
+      "average": 441.17249999999996
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -3068,7 +3068,7 @@
       "year": 2023,
       "total": 8382.96,
       "count": 12,
-      "average": 698.58
+      "average": 698.5799999999999
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -3076,7 +3076,7 @@
       "year": 2023,
       "total": 3258.3,
       "count": 12,
-      "average": 271.525
+      "average": 271.52500000000003
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -3132,7 +3132,7 @@
       "year": 2023,
       "total": 2073.95,
       "count": 12,
-      "average": 172.82916666666668
+      "average": 172.82916666666665
     },
     {
       "region": "Region XI (Davao Region)",
@@ -3140,7 +3140,7 @@
       "year": 2023,
       "total": 1423.14,
       "count": 12,
-      "average": 118.595
+      "average": 118.59500000000001
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -3148,7 +3148,7 @@
       "year": 2023,
       "total": 5009.11,
       "count": 12,
-      "average": 417.42583333333334
+      "average": 417.4258333333333
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -3164,7 +3164,7 @@
       "year": 2023,
       "total": 2231.83,
       "count": 12,
-      "average": 185.98583333333335
+      "average": 185.98583333333332
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -3188,7 +3188,7 @@
       "year": 2023,
       "total": 2275.45,
       "count": 12,
-      "average": 189.62083333333334
+      "average": 189.6208333333333
     },
     {
       "region": "Region XIII (Caraga)",
@@ -3252,7 +3252,7 @@
       "year": 2024,
       "total": 4753.24,
       "count": 12,
-      "average": 396.10333333333335
+      "average": 396.1033333333333
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -3284,7 +3284,7 @@
       "year": 2024,
       "total": 645.97,
       "count": 12,
-      "average": 53.83083333333333
+      "average": 53.83083333333334
     },
     {
       "region": "Cordillera Administrative Region (CAR)",
@@ -3324,7 +3324,7 @@
       "year": 2024,
       "total": 1135.83,
       "count": 12,
-      "average": 94.6525
+      "average": 94.65249999999999
     },
     {
       "region": "MIMAROPA Region",
@@ -3332,7 +3332,7 @@
       "year": 2024,
       "total": 1127.88,
       "count": 12,
-      "average": 93.99
+      "average": 93.99000000000001
     },
     {
       "region": "MIMAROPA Region",
@@ -3340,7 +3340,7 @@
       "year": 2024,
       "total": 628.44,
       "count": 12,
-      "average": 52.37
+      "average": 52.370000000000005
     },
     {
       "region": "National Capital Region (NCR)",
@@ -3364,7 +3364,7 @@
       "year": 2024,
       "total": 94123.05,
       "count": 12,
-      "average": 7843.5875
+      "average": 7843.587500000001
     },
     {
       "region": "National Capital Region (NCR)",
@@ -3388,7 +3388,7 @@
       "year": 2024,
       "total": 34105.33,
       "count": 12,
-      "average": 2842.110833333333
+      "average": 2842.1108333333336
     },
     {
       "region": "National Capital Region (NCR)",
@@ -3404,7 +3404,7 @@
       "year": 2024,
       "total": 21110.55,
       "count": 12,
-      "average": 1759.2125
+      "average": 1759.2124999999999
     },
     {
       "region": "National Capital Region (NCR)",
@@ -3436,7 +3436,7 @@
       "year": 2024,
       "total": 8245.06,
       "count": 12,
-      "average": 687.0883333333334
+      "average": 687.0883333333333
     },
     {
       "region": "National Capital Region (NCR)",
@@ -3508,7 +3508,7 @@
       "year": 2024,
       "total": 3384.41,
       "count": 12,
-      "average": 282.0341666666667
+      "average": 282.03416666666664
     },
     {
       "region": "Region II (Cagayan Valley)",
@@ -3540,7 +3540,7 @@
       "year": 2024,
       "total": 641.78,
       "count": 12,
-      "average": 53.48166666666667
+      "average": 53.48166666666666
     },
     {
       "region": "Region III (Central Luzon)",
@@ -3572,7 +3572,7 @@
       "year": 2024,
       "total": 8737.73,
       "count": 12,
-      "average": 728.1441666666667
+      "average": 728.1441666666666
     },
     {
       "region": "Region III (Central Luzon)",
@@ -3644,7 +3644,7 @@
       "year": 2024,
       "total": 8693.38,
       "count": 12,
-      "average": 724.4483333333334
+      "average": 724.4483333333333
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -3652,7 +3652,7 @@
       "year": 2024,
       "total": 6627.56,
       "count": 12,
-      "average": 552.2966666666666
+      "average": 552.2966666666667
     },
     {
       "region": "Region IV-A (CALABARZON)",
@@ -3684,7 +3684,7 @@
       "year": 2024,
       "total": 2174.83,
       "count": 12,
-      "average": 181.23583333333335
+      "average": 181.23583333333332
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
@@ -3788,7 +3788,7 @@
       "year": 2024,
       "total": 42696.48,
       "count": 12,
-      "average": 3558.04
+      "average": 3558.0400000000004
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -3796,7 +3796,7 @@
       "year": 2024,
       "total": 22809.56,
       "count": 12,
-      "average": 1900.7966666666666
+      "average": 1900.7966666666669
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -3804,7 +3804,7 @@
       "year": 2024,
       "total": 21920.74,
       "count": 12,
-      "average": 1826.7283333333332
+      "average": 1826.7283333333335
     },
     {
       "region": "Region VII (Central Visayas)",
@@ -3812,7 +3812,7 @@
       "year": 2024,
       "total": 4451.11,
       "count": 12,
-      "average": 370.92583333333334
+      "average": 370.9258333333333
     },
     {
       "region": "Region VIII (Eastern Visayas)",
@@ -3884,7 +3884,7 @@
       "year": 2024,
       "total": 2344.63,
       "count": 12,
-      "average": 195.38583333333332
+      "average": 195.38583333333335
     },
     {
       "region": "Region X (Northern Mindanao)",
@@ -3900,7 +3900,7 @@
       "year": 2024,
       "total": 1327.15,
       "count": 12,
-      "average": 110.59583333333333
+      "average": 110.59583333333335
     },
     {
       "region": "Region XI (Davao Region)",
@@ -3948,7 +3948,7 @@
       "year": 2024,
       "total": 5519.65,
       "count": 12,
-      "average": 459.97083333333336
+      "average": 459.9708333333333
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -3956,7 +3956,7 @@
       "year": 2024,
       "total": 3737.55,
       "count": 12,
-      "average": 311.4625
+      "average": 311.46250000000003
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
@@ -4005,6 +4005,806 @@
       "total": 1695.67,
       "count": 12,
       "average": 141.30583333333334
+    },
+    {
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Maguindanao del Norte and Maguindanao del Sur",
+      "year": 2025,
+      "total": 3937.79,
+      "count": 12,
+      "average": 328.14916666666664
+    },
+    {
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Lanao del Sur",
+      "year": 2025,
+      "total": 1249.73,
+      "count": 12,
+      "average": 104.14416666666666
+    },
+    {
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Basilan (includes City of Isabela)",
+      "year": 2025,
+      "total": 474.34,
+      "count": 12,
+      "average": 39.52833333333333
+    },
+    {
+      "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "area": "Tawi-tawi",
+      "year": 2025,
+      "total": 380.33,
+      "count": 12,
+      "average": 31.694166666666664
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "City of Baguio",
+      "year": 2025,
+      "total": 4618.86,
+      "count": 12,
+      "average": 384.905
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Benguet",
+      "year": 2025,
+      "total": 1891.18,
+      "count": 12,
+      "average": 157.59833333333333
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Apayao and Kalinga",
+      "year": 2025,
+      "total": 1376.67,
+      "count": 12,
+      "average": 114.72250000000001
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Abra",
+      "year": 2025,
+      "total": 1158.54,
+      "count": 12,
+      "average": 96.545
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Mountain Province",
+      "year": 2025,
+      "total": 674.96,
+      "count": 12,
+      "average": 56.24666666666667
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "area": "Ifugao",
+      "year": 2025,
+      "total": 619.41,
+      "count": 12,
+      "average": 51.6175
+    },
+    {
+      "region": "Large Taxpayers Service",
+      "area": "Large Taxpayers Service",
+      "year": 2025,
+      "total": 1758870.85,
+      "count": 12,
+      "average": 146572.57083333333
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Palawan (includes City of Puerto Princesa)",
+      "year": 2025,
+      "total": 5215.14,
+      "count": 12,
+      "average": 434.595
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Oriental Mindoro",
+      "year": 2025,
+      "total": 3174.47,
+      "count": 12,
+      "average": 264.53916666666663
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Occidental Mindoro",
+      "year": 2025,
+      "total": 1121.16,
+      "count": 12,
+      "average": 93.43
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Romblon",
+      "year": 2025,
+      "total": 919.78,
+      "count": 12,
+      "average": 76.64833333333333
+    },
+    {
+      "region": "MIMAROPA Region",
+      "area": "Marinduque",
+      "year": 2025,
+      "total": 615.54,
+      "count": 12,
+      "average": 51.294999999999995
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Makati",
+      "year": 2025,
+      "total": 155457.58,
+      "count": 12,
+      "average": 12954.798333333332
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "Quezon City",
+      "year": 2025,
+      "total": 123805.31,
+      "count": 12,
+      "average": 10317.109166666667
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Taguig and Pateros",
+      "year": 2025,
+      "total": 105032.19,
+      "count": 12,
+      "average": 8752.6825
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Pasig",
+      "year": 2025,
+      "total": 64319.72,
+      "count": 12,
+      "average": 5359.9766666666665
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Manila",
+      "year": 2025,
+      "total": 61549.49,
+      "count": 12,
+      "average": 5129.1241666666665
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Mandaluyong",
+      "year": 2025,
+      "total": 43072.62,
+      "count": 12,
+      "average": 3589.385
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "Pasay City",
+      "year": 2025,
+      "total": 27234.19,
+      "count": 12,
+      "average": 2269.5158333333334
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Para\u00f1aque",
+      "year": 2025,
+      "total": 22882.42,
+      "count": 12,
+      "average": 1906.868333333333
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Muntinlupa",
+      "year": 2025,
+      "total": 18819.03,
+      "count": 12,
+      "average": 1568.2524999999998
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Marikina",
+      "year": 2025,
+      "total": 13441.16,
+      "count": 12,
+      "average": 1120.0966666666666
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of San Juan",
+      "year": 2025,
+      "total": 10327.59,
+      "count": 12,
+      "average": 860.6325
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Caloocan",
+      "year": 2025,
+      "total": 8897.18,
+      "count": 12,
+      "average": 741.4316666666667
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Valenzuela",
+      "year": 2025,
+      "total": 8221.3,
+      "count": 12,
+      "average": 685.1083333333332
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "City of Las Pi\u00f1as",
+      "year": 2025,
+      "total": 7068.22,
+      "count": 12,
+      "average": 589.0183333333333
+    },
+    {
+      "region": "National Capital Region (NCR)",
+      "area": "Cities of Malabon and Navotas",
+      "year": 2025,
+      "total": 5564.62,
+      "count": 12,
+      "average": 463.7183333333333
+    },
+    {
+      "region": "Negros Island Region (NIR)",
+      "area": "Negros Occidental (includes City of Bacolod)",
+      "year": 2025,
+      "total": 12260.04,
+      "count": 12,
+      "average": 1021.6700000000001
+    },
+    {
+      "region": "Negros Island Region (NIR)",
+      "area": "Negros Oriental and Siquijor",
+      "year": 2025,
+      "total": 5036.27,
+      "count": 12,
+      "average": 419.6891666666667
+    },
+    {
+      "region": "Region I (Ilocos Region)",
+      "area": "Pangasinan",
+      "year": 2025,
+      "total": 11789.89,
+      "count": 12,
+      "average": 982.4908333333333
+    },
+    {
+      "region": "Region I (Ilocos Region)",
+      "area": "La Union",
+      "year": 2025,
+      "total": 5745.93,
+      "count": 12,
+      "average": 478.82750000000004
+    },
+    {
+      "region": "Region I (Ilocos Region)",
+      "area": "Ilocos Norte",
+      "year": 2025,
+      "total": 3811.8,
+      "count": 12,
+      "average": 317.65000000000003
+    },
+    {
+      "region": "Region I (Ilocos Region)",
+      "area": "Ilocos Sur",
+      "year": 2025,
+      "total": 3627.35,
+      "count": 12,
+      "average": 302.27916666666664
+    },
+    {
+      "region": "Region II (Cagayan Valley)",
+      "area": "Isabela",
+      "year": 2025,
+      "total": 7507.25,
+      "count": 12,
+      "average": 625.6041666666666
+    },
+    {
+      "region": "Region II (Cagayan Valley)",
+      "area": "Cagayan and Batanes",
+      "year": 2025,
+      "total": 5885.78,
+      "count": 12,
+      "average": 490.4816666666666
+    },
+    {
+      "region": "Region II (Cagayan Valley)",
+      "area": "Nueva Vizcaya",
+      "year": 2025,
+      "total": 2085.22,
+      "count": 12,
+      "average": 173.76833333333332
+    },
+    {
+      "region": "Region II (Cagayan Valley)",
+      "area": "Quirino",
+      "year": 2025,
+      "total": 739.89,
+      "count": 12,
+      "average": 61.6575
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Bulacan",
+      "year": 2025,
+      "total": 22599.97,
+      "count": 12,
+      "average": 1883.3308333333334
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Pampanga",
+      "year": 2025,
+      "total": 22018.25,
+      "count": 12,
+      "average": 1834.8541666666667
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "City of Angeles",
+      "year": 2025,
+      "total": 18197.99,
+      "count": 12,
+      "average": 1516.4991666666667
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Nueva Ecija",
+      "year": 2025,
+      "total": 9196.78,
+      "count": 12,
+      "average": 766.3983333333334
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Tarlac",
+      "year": 2025,
+      "total": 7487.62,
+      "count": 12,
+      "average": 623.9683333333334
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Bataan",
+      "year": 2025,
+      "total": 6324.25,
+      "count": 12,
+      "average": 527.0208333333334
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Zambales",
+      "year": 2025,
+      "total": 3912.47,
+      "count": 12,
+      "average": 326.03916666666663
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "City of Olongapo",
+      "year": 2025,
+      "total": 3327.11,
+      "count": 12,
+      "average": 277.25916666666666
+    },
+    {
+      "region": "Region III (Central Luzon)",
+      "area": "Aurora",
+      "year": 2025,
+      "total": 831.44,
+      "count": 12,
+      "average": 69.28666666666668
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Laguna",
+      "year": 2025,
+      "total": 40820.04,
+      "count": 12,
+      "average": 3401.67
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Cavite",
+      "year": 2025,
+      "total": 34315.72,
+      "count": 12,
+      "average": 2859.6433333333334
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Batangas",
+      "year": 2025,
+      "total": 24934.72,
+      "count": 12,
+      "average": 2077.8933333333334
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Rizal",
+      "year": 2025,
+      "total": 9705.28,
+      "count": 12,
+      "average": 808.7733333333334
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "City of Lucena",
+      "year": 2025,
+      "total": 7356.12,
+      "count": 12,
+      "average": 613.01
+    },
+    {
+      "region": "Region IV-A (CALABARZON)",
+      "area": "Quezon",
+      "year": 2025,
+      "total": 1706.4,
+      "count": 12,
+      "average": 142.20000000000002
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "City of Zamboanga",
+      "year": 2025,
+      "total": 4256.16,
+      "count": 12,
+      "average": 354.68
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Zamboanga del Norte",
+      "year": 2025,
+      "total": 2683.9,
+      "count": 12,
+      "average": 223.65833333333333
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Zamboanga del Sur",
+      "year": 2025,
+      "total": 2480.71,
+      "count": 12,
+      "average": 206.72583333333333
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Zamboanga Sibugay",
+      "year": 2025,
+      "total": 958.83,
+      "count": 12,
+      "average": 79.9025
+    },
+    {
+      "region": "Region IX (Zamboanga Peninsula)",
+      "area": "Sulu",
+      "year": 2025,
+      "total": 443.25,
+      "count": 12,
+      "average": 36.9375
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Albay",
+      "year": 2025,
+      "total": 7567.0,
+      "count": 12,
+      "average": 630.5833333333334
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Camarines Sur",
+      "year": 2025,
+      "total": 6782.51,
+      "count": 12,
+      "average": 565.2091666666666
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Sorsogon",
+      "year": 2025,
+      "total": 2231.66,
+      "count": 12,
+      "average": 185.97166666666666
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Camarines Norte",
+      "year": 2025,
+      "total": 1648.1,
+      "count": 12,
+      "average": 137.34166666666667
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Masbate",
+      "year": 2025,
+      "total": 1573.07,
+      "count": 12,
+      "average": 131.08916666666667
+    },
+    {
+      "region": "Region V (Bicol Region)",
+      "area": "Catanduanes",
+      "year": 2025,
+      "total": 1018.13,
+      "count": 12,
+      "average": 84.84416666666667
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "City of Iloilo (includes the province of Guimaras)",
+      "year": 2025,
+      "total": 11148.93,
+      "count": 12,
+      "average": 929.0775
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "Aklan",
+      "year": 2025,
+      "total": 2978.99,
+      "count": 12,
+      "average": 248.24916666666664
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "Iloilo",
+      "year": 2025,
+      "total": 1993.87,
+      "count": 12,
+      "average": 166.15583333333333
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "Capiz",
+      "year": 2025,
+      "total": 1983.25,
+      "count": 12,
+      "average": 165.27083333333334
+    },
+    {
+      "region": "Region VI (Western Visayas)",
+      "area": "Antique",
+      "year": 2025,
+      "total": 1223.42,
+      "count": 12,
+      "average": 101.95166666666667
+    },
+    {
+      "region": "Region VII (Central Visayas)",
+      "area": "LTD Cebu",
+      "year": 2025,
+      "total": 47858.8,
+      "count": 12,
+      "average": 3988.2333333333336
+    },
+    {
+      "region": "Region VII (Central Visayas)",
+      "area": "City of Cebu",
+      "year": 2025,
+      "total": 25910.79,
+      "count": 12,
+      "average": 2159.2325
+    },
+    {
+      "region": "Region VII (Central Visayas)",
+      "area": "Cebu (includes Cities of Lapu-Lapu and Mandaue)",
+      "year": 2025,
+      "total": 23306.86,
+      "count": 12,
+      "average": 1942.2383333333335
+    },
+    {
+      "region": "Region VII (Central Visayas)",
+      "area": "Bohol",
+      "year": 2025,
+      "total": 4689.2,
+      "count": 12,
+      "average": 390.76666666666665
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "City of Tacloban (includes the province of Biliran)",
+      "year": 2025,
+      "total": 6646.55,
+      "count": 12,
+      "average": 553.8791666666667
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Leyte",
+      "year": 2025,
+      "total": 3805.11,
+      "count": 12,
+      "average": 317.09250000000003
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Samar",
+      "year": 2025,
+      "total": 1696.48,
+      "count": 12,
+      "average": 141.37333333333333
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Northern Samar",
+      "year": 2025,
+      "total": 1336.84,
+      "count": 12,
+      "average": 111.40333333333332
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Eastern Samar",
+      "year": 2025,
+      "total": 1247.28,
+      "count": 12,
+      "average": 103.94
+    },
+    {
+      "region": "Region VIII (Eastern Visayas)",
+      "area": "Southern Leyte",
+      "year": 2025,
+      "total": 1222.75,
+      "count": 12,
+      "average": 101.89583333333333
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "City of Cagayan de Oro",
+      "year": 2025,
+      "total": 9987.18,
+      "count": 12,
+      "average": 832.265
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "Bukidnon",
+      "year": 2025,
+      "total": 3676.39,
+      "count": 12,
+      "average": 306.36583333333334
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "Lanao del Norte (includes City of Iligan)",
+      "year": 2025,
+      "total": 2522.85,
+      "count": 12,
+      "average": 210.23749999999998
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "Misamis Occidental",
+      "year": 2025,
+      "total": 2201.65,
+      "count": 12,
+      "average": 183.47083333333333
+    },
+    {
+      "region": "Region X (Northern Mindanao)",
+      "area": "Misamis Oriental (includes the province of Camiguin)",
+      "year": 2025,
+      "total": 1234.66,
+      "count": 12,
+      "average": 102.88833333333334
+    },
+    {
+      "region": "Region XI (Davao Region)",
+      "area": "LTD Davao",
+      "year": 2025,
+      "total": 30819.65,
+      "count": 12,
+      "average": 2568.304166666667
+    },
+    {
+      "region": "Region XI (Davao Region)",
+      "area": "City of Davao",
+      "year": 2025,
+      "total": 17945.73,
+      "count": 12,
+      "average": 1495.4775
+    },
+    {
+      "region": "Region XI (Davao Region)",
+      "area": "Davao del Norte and Davao de Oro",
+      "year": 2025,
+      "total": 5543.41,
+      "count": 12,
+      "average": 461.9508333333333
+    },
+    {
+      "region": "Region XI (Davao Region)",
+      "area": "Davao del Sur and Davao Occidental",
+      "year": 2025,
+      "total": 2452.33,
+      "count": 12,
+      "average": 204.36083333333332
+    },
+    {
+      "region": "Region XI (Davao Region)",
+      "area": "Davao Oriental",
+      "year": 2025,
+      "total": 1392.14,
+      "count": 12,
+      "average": 116.01166666666667
+    },
+    {
+      "region": "Region XII (SOCCSKSARGEN)",
+      "area": "City of General Santos (includes the province of Sarangani)",
+      "year": 2025,
+      "total": 5343.89,
+      "count": 12,
+      "average": 445.3241666666667
+    },
+    {
+      "region": "Region XII (SOCCSKSARGEN)",
+      "area": "South Cotabato",
+      "year": 2025,
+      "total": 4161.5,
+      "count": 12,
+      "average": 346.7916666666667
+    },
+    {
+      "region": "Region XII (SOCCSKSARGEN)",
+      "area": "Cotabato",
+      "year": 2025,
+      "total": 2640.26,
+      "count": 12,
+      "average": 220.02166666666668
+    },
+    {
+      "region": "Region XII (SOCCSKSARGEN)",
+      "area": "Sultan Kudarat",
+      "year": 2025,
+      "total": 1776.33,
+      "count": 12,
+      "average": 148.0275
+    },
+    {
+      "region": "Region XIII (Caraga)",
+      "area": "Agusan del Norte (includes City of Butuan)",
+      "year": 2025,
+      "total": 4746.6,
+      "count": 12,
+      "average": 395.55
+    },
+    {
+      "region": "Region XIII (Caraga)",
+      "area": "Surigao del Norte and Dinagat Islands",
+      "year": 2025,
+      "total": 2665.87,
+      "count": 12,
+      "average": 222.15583333333333
+    },
+    {
+      "region": "Region XIII (Caraga)",
+      "area": "Surigao del Sur",
+      "year": 2025,
+      "total": 2158.26,
+      "count": 12,
+      "average": 179.85500000000002
+    },
+    {
+      "region": "Region XIII (Caraga)",
+      "area": "Agusan del Sur",
+      "year": 2025,
+      "total": 1809.82,
+      "count": 12,
+      "average": 150.81833333333333
     }
   ]
 }
