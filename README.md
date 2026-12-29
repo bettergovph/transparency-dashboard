@@ -178,6 +178,12 @@ npm run gaa:configure-search    # Configure MeiliSearch index
 npm run gaa:reload              # Re-import and configure search only
 ```
 
+#### ODA Loans Data Pipeline
+```bash
+# Full pipeline: DEPDev reports → JSON (see data/oda/README.md)
+npm run oda:pipeline
+```
+
 #### Sitemap Generation
 ```bash
 npm run generate:sitemap             # Generate budget sitemap

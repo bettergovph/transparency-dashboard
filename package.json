@@ -11,6 +11,7 @@
     "seed": "node seed-meilisearch.mjs",
     "search:stats": "node scripts/search-stats.mjs",
     "test:department-csv": "node scripts/test-department-csv-download.mjs",
+    "test:loans-data": "node scripts/test-loans-data.mjs",
     "generate:sitemap": "cd data/gaa && python3 generate_sitemap.py --base-url https://transparency.bettergov.ph",
     "generate:sitemap:procurement": "node scripts/generate-procurement-sitemap.mjs --base-url https://transparency.bettergov.ph",
     "generate:sitemap:index": "node scripts/generate-sitemap-index.mjs --base-url https://transparency.bettergov.ph",
@@ -25,7 +26,10 @@
     "dpwh:configure-search": "cd data/dpwh && bash configure_meilisearch.sh",
     "dpwh:create-aggregates": "cd data/dpwh && python3 create_aggregates.py --parquet-file dpwh_transparency_data.parquet --output-dir ../../public/data/dpwh/aggregates",
     "dpwh:pipeline": "npm run dpwh:create-aggregates && npm run dpwh:import && npm run dpwh:configure-search",
-    "dpwh:reload": "npm run dpwh:import && npm run dpwh:configure-search"
+    "dpwh:reload": "npm run dpwh:import && npm run dpwh:configure-search",
+    "oda:extract": "cd data/oda && python3 extract_annexes.py --source-dir reports --work-dir work && python3 extract_2025.py --source-dir reports --work-dir work --output-file loans_2025.csv",
+    "oda:build-loans": "cd data/oda && python3 build_loans.py --work-dir work --loans-2025 loans_2025.csv --output-dir ../../public/data/oda",
+    "oda:pipeline": "npm run oda:extract && npm run oda:build-loans && npm run test:loans-data"
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "^3.0.4",

@@ -36,3 +36,5 @@ data/import.py
 data/bir/bir_collections.sql
 data/.venv
 data/ai-reports/
+data/oda/reports
+data/oda/work/
