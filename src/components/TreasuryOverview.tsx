@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react'
 import PageMasthead from '@/components/PageMasthead'
 import { RevenueStatus } from './revenue/RevenueControls'
 import { TreasuryNavigation, TreasuryTrend } from './revenue/TreasuryControls'
-import { axisCurrency, chartColors, formatCurrency } from './revenue/chart'
+import { axisCurrency, chartColors, formatCurrency, preliminaryYear } from './revenue/chart'
 import {
   LineChart,
   Line,
@@ -341,7 +341,7 @@ const TreasuryOverview = () => {
         <section>
           <h2 className="text-2xl font-semibold">Key fiscal indicators</h2>
           <p className="mt-1 mb-4 text-sm text-ed-ink-2">
-            Figures show {latestYear} totals. Select a chart to see its yearly values.
+            Figures show {latestYear === preliminaryYear && 'preliminary '}{latestYear} totals. Select a chart to see its yearly values.
           </p>
           <div className="grid gap-px border border-ed-rule bg-ed-rule md:grid-cols-2 xl:grid-cols-3">
             {specificItems.map(config => {

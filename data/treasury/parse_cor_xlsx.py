@@ -12,6 +12,7 @@ Run:
 """
 
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -95,7 +96,8 @@ def extract_sheet_data(ws, year):
         for col in range(1, max_label_col):
             val = ws.cell(row=row_idx, column=col).value
             if val is not None and str(val).strip():
-                label = str(val).strip()
+                # Drop footnote marks so a line item keeps one name across years
+                label = re.sub(r"\s*\*+$", "", str(val).strip())
                 label_col = col
                 break
 

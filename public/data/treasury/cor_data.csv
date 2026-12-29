@@ -1,4 +1,388 @@
 year,month,category,subcategory,line_item,value
+2025,Jan,Revenues,,,467147
+2025,Feb,Revenues,,,251767
+2025,Mar,Revenues,,,279253
+2025,Apr,Revenues,,,522055
+2025,May,Revenues,,,433090
+2025,Jun,Revenues,,,306906
+2025,Jul,Revenues,,,472276
+2025,Aug,Revenues,,,352515
+2025,Sep,Revenues,,,281716
+2025,Oct,Revenues,,,441714
+2025,Nov,Revenues,,,340740
+2025,Dec,Revenues,,,304253
+2025,Jan,Revenues,Tax Revenues,,437538
+2025,Feb,Revenues,Tax Revenues,,234345
+2025,Mar,Revenues,Tax Revenues,,259637
+2025,Apr,Revenues,Tax Revenues,,497983
+2025,May,Revenues,Tax Revenues,,322895
+2025,Jun,Revenues,Tax Revenues,,280115
+2025,Jul,Revenues,Tax Revenues,,422996
+2025,Aug,Revenues,Tax Revenues,,331240
+2025,Sep,Revenues,Tax Revenues,,265904
+2025,Oct,Revenues,Tax Revenues,,414501
+2025,Nov,Revenues,Tax Revenues,,331434
+2025,Dec,Revenues,Tax Revenues,,278582
+2025,Jan,Revenues,Tax Revenues,BIR,355096
+2025,Feb,Revenues,Tax Revenues,BIR,159653
+2025,Mar,Revenues,Tax Revenues,BIR,175660
+2025,Apr,Revenues,Tax Revenues,BIR,420527
+2025,May,Revenues,Tax Revenues,BIR,242704
+2025,Jun,Revenues,Tax Revenues,BIR,200524
+2025,Jul,Revenues,Tax Revenues,BIR,335254
+2025,Aug,Revenues,Tax Revenues,BIR,250112
+2025,Sep,Revenues,Tax Revenues,BIR,182961
+2025,Oct,Revenues,Tax Revenues,BIR,328842
+2025,Nov,Revenues,Tax Revenues,BIR,254285
+2025,Dec,Revenues,Tax Revenues,BIR,204210
+2025,Jan,Revenues,Tax Revenues,BIR - Documentary Stamp,0
+2025,Feb,Revenues,Tax Revenues,BIR - Documentary Stamp,1212
+2025,Mar,Revenues,Tax Revenues,BIR - Documentary Stamp,131
+2025,Apr,Revenues,Tax Revenues,BIR - Documentary Stamp,5885
+2025,May,Revenues,Tax Revenues,BIR - Documentary Stamp,1764
+2025,Jun,Revenues,Tax Revenues,BIR - Documentary Stamp,3433
+2025,Jul,Revenues,Tax Revenues,BIR - Documentary Stamp,1757
+2025,Aug,Revenues,Tax Revenues,BIR - Documentary Stamp,1687
+2025,Sep,Revenues,Tax Revenues,BIR - Documentary Stamp,1624
+2025,Oct,Revenues,Tax Revenues,BIR - Documentary Stamp,6414
+2025,Nov,Revenues,Tax Revenues,BIR - Documentary Stamp,0
+2025,Dec,Revenues,Tax Revenues,BIR - Documentary Stamp,1130
+2025,Jan,Revenues,Tax Revenues,BIR - Tax Expenditures,0
+2025,Feb,Revenues,Tax Revenues,BIR - Tax Expenditures,7930
+2025,Mar,Revenues,Tax Revenues,BIR - Tax Expenditures,157
+2025,Apr,Revenues,Tax Revenues,BIR - Tax Expenditures,15
+2025,May,Revenues,Tax Revenues,BIR - Tax Expenditures,63
+2025,Jun,Revenues,Tax Revenues,BIR - Tax Expenditures,2815
+2025,Jul,Revenues,Tax Revenues,BIR - Tax Expenditures,287
+2025,Aug,Revenues,Tax Revenues,BIR - Tax Expenditures,19
+2025,Sep,Revenues,Tax Revenues,BIR - Tax Expenditures,44
+2025,Oct,Revenues,Tax Revenues,BIR - Tax Expenditures,1383
+2025,Nov,Revenues,Tax Revenues,BIR - Tax Expenditures,104
+2025,Dec,Revenues,Tax Revenues,BIR - Tax Expenditures,2776
+2025,Jan,Revenues,Tax Revenues,BOC,79254
+2025,Feb,Revenues,Tax Revenues,BOC,71765
+2025,Mar,Revenues,Tax Revenues,BOC,80359
+2025,Apr,Revenues,Tax Revenues,BOC,74701
+2025,May,Revenues,Tax Revenues,BOC,75657
+2025,Jun,Revenues,Tax Revenues,BOC,77035
+2025,Jul,Revenues,Tax Revenues,BOC,85180
+2025,Aug,Revenues,Tax Revenues,BOC,77436
+2025,Sep,Revenues,Tax Revenues,BOC,80284
+2025,Oct,Revenues,Tax Revenues,BOC,82962
+2025,Nov,Revenues,Tax Revenues,BOC,74867
+2025,Dec,Revenues,Tax Revenues,BOC,73172
+2025,Jan,Revenues,Tax Revenues,BOC - Tax Expenditures,0
+2025,Feb,Revenues,Tax Revenues,BOC - Tax Expenditures,29
+2025,Mar,Revenues,Tax Revenues,BOC - Tax Expenditures,1800
+2025,Apr,Revenues,Tax Revenues,BOC - Tax Expenditures,298
+2025,May,Revenues,Tax Revenues,BOC - Tax Expenditures,267
+2025,Jun,Revenues,Tax Revenues,BOC - Tax Expenditures,231
+2025,Jul,Revenues,Tax Revenues,BOC - Tax Expenditures,3103
+2025,Aug,Revenues,Tax Revenues,BOC - Tax Expenditures,1842
+2025,Sep,Revenues,Tax Revenues,BOC - Tax Expenditures,507
+2025,Oct,Revenues,Tax Revenues,BOC - Tax Expenditures,92
+2025,Nov,Revenues,Tax Revenues,BOC - Tax Expenditures,1028
+2025,Dec,Revenues,Tax Revenues,BOC - Tax Expenditures,622
+2025,Jan,Revenues,Tax Revenues,Other Offices,3188
+2025,Feb,Revenues,Tax Revenues,Other Offices,2927
+2025,Mar,Revenues,Tax Revenues,Other Offices,3618
+2025,Apr,Revenues,Tax Revenues,Other Offices,2755
+2025,May,Revenues,Tax Revenues,Other Offices,4534
+2025,Jun,Revenues,Tax Revenues,Other Offices,2556
+2025,Jul,Revenues,Tax Revenues,Other Offices,2562
+2025,Aug,Revenues,Tax Revenues,Other Offices,3692
+2025,Sep,Revenues,Tax Revenues,Other Offices,2659
+2025,Oct,Revenues,Tax Revenues,Other Offices,2697
+2025,Nov,Revenues,Tax Revenues,Other Offices,2282
+2025,Dec,Revenues,Tax Revenues,Other Offices,1200
+2025,Jan,Revenues,Non-tax Revenues,,29609
+2025,Feb,Revenues,Non-tax Revenues,,17422
+2025,Mar,Revenues,Non-tax Revenues,,19616
+2025,Apr,Revenues,Non-tax Revenues,,24072
+2025,May,Revenues,Non-tax Revenues,,110195
+2025,Jun,Revenues,Non-tax Revenues,,26791
+2025,Jul,Revenues,Non-tax Revenues,,49280
+2025,Aug,Revenues,Non-tax Revenues,,21275
+2025,Sep,Revenues,Non-tax Revenues,,15812
+2025,Oct,Revenues,Non-tax Revenues,,27213
+2025,Nov,Revenues,Non-tax Revenues,,9306
+2025,Dec,Revenues,Non-tax Revenues,,25671
+2025,Jan,Revenues,Non-tax Revenues,BTr Income,15744
+2025,Feb,Revenues,Non-tax Revenues,BTr Income,7921
+2025,Mar,Revenues,Non-tax Revenues,BTr Income,8676
+2025,Apr,Revenues,Non-tax Revenues,BTr Income,13837
+2025,May,Revenues,Non-tax Revenues,BTr Income,83022
+2025,Jun,Revenues,Non-tax Revenues,BTr Income,16066
+2025,Jul,Revenues,Non-tax Revenues,BTr Income,36328
+2025,Aug,Revenues,Non-tax Revenues,BTr Income,7692
+2025,Sep,Revenues,Non-tax Revenues,BTr Income,7765
+2025,Oct,Revenues,Non-tax Revenues,BTr Income,12513
+2025,Nov,Revenues,Non-tax Revenues,BTr Income,5615
+2025,Dec,Revenues,Non-tax Revenues,BTr Income,18030
+2025,Jan,Revenues,Non-tax Revenues,Fees and Charges,4693
+2025,Feb,Revenues,Non-tax Revenues,Fees and Charges,3664
+2025,Mar,Revenues,Non-tax Revenues,Fees and Charges,4636
+2025,Apr,Revenues,Non-tax Revenues,Fees and Charges,4829
+2025,May,Revenues,Non-tax Revenues,Fees and Charges,3951
+2025,Jun,Revenues,Non-tax Revenues,Fees and Charges,4837
+2025,Jul,Revenues,Non-tax Revenues,Fees and Charges,6041
+2025,Aug,Revenues,Non-tax Revenues,Fees and Charges,4261
+2025,Sep,Revenues,Non-tax Revenues,Fees and Charges,7181
+2025,Oct,Revenues,Non-tax Revenues,Fees and Charges,4356
+2025,Nov,Revenues,Non-tax Revenues,Fees and Charges,3689
+2025,Dec,Revenues,Non-tax Revenues,Fees and Charges,4326
+2025,Jan,Revenues,Non-tax Revenues,Privatization,0
+2025,Feb,Revenues,Non-tax Revenues,Privatization,19
+2025,Mar,Revenues,Non-tax Revenues,Privatization,302
+2025,Apr,Revenues,Non-tax Revenues,Privatization,155
+2025,May,Revenues,Non-tax Revenues,Privatization,777
+2025,Jun,Revenues,Non-tax Revenues,Privatization,13
+2025,Jul,Revenues,Non-tax Revenues,Privatization,7
+2025,Aug,Revenues,Non-tax Revenues,Privatization,73
+2025,Sep,Revenues,Non-tax Revenues,Privatization,11
+2025,Oct,Revenues,Non-tax Revenues,Privatization,605
+2025,Nov,Revenues,Non-tax Revenues,Privatization,21
+2025,Dec,Revenues,Non-tax Revenues,Privatization,11
+2025,Jan,Revenues,Non-tax Revenues,Income from Malampaya,433
+2025,Feb,Revenues,Non-tax Revenues,Income from Malampaya,593
+2025,Mar,Revenues,Non-tax Revenues,Income from Malampaya,986
+2025,Apr,Revenues,Non-tax Revenues,Income from Malampaya,932
+2025,May,Revenues,Non-tax Revenues,Income from Malampaya,569
+2025,Jun,Revenues,Non-tax Revenues,Income from Malampaya,537
+2025,Jul,Revenues,Non-tax Revenues,Income from Malampaya,1054
+2025,Aug,Revenues,Non-tax Revenues,Income from Malampaya,771
+2025,Sep,Revenues,Non-tax Revenues,Income from Malampaya,997
+2025,Oct,Revenues,Non-tax Revenues,Income from Malampaya,344
+2025,Nov,Revenues,Non-tax Revenues,Income from Malampaya,551
+2025,Dec,Revenues,Non-tax Revenues,Income from Malampaya,256
+2025,Jan,Revenues,Non-tax Revenues,Other non-tax,8739
+2025,Feb,Revenues,Non-tax Revenues,Other non-tax,5159
+2025,Mar,Revenues,Non-tax Revenues,Other non-tax,5015
+2025,Apr,Revenues,Non-tax Revenues,Other non-tax,4143
+2025,May,Revenues,Non-tax Revenues,Other non-tax,21876
+2025,Jun,Revenues,Non-tax Revenues,Other non-tax,5330
+2025,Jul,Revenues,Non-tax Revenues,Other non-tax,5850
+2025,Aug,Revenues,Non-tax Revenues,Other non-tax,8476
+2025,Sep,Revenues,Non-tax Revenues,Other non-tax,-142
+2025,Oct,Revenues,Non-tax Revenues,Other non-tax,9395
+2025,Nov,Revenues,Non-tax Revenues,Other non-tax,-578
+2025,Dec,Revenues,Non-tax Revenues,Other non-tax,2867
+2025,Jan,Revenues,Non-tax Revenues,Grants,0
+2025,Feb,Revenues,Non-tax Revenues,Grants,66
+2025,Mar,Revenues,Non-tax Revenues,Grants,1
+2025,Apr,Revenues,Non-tax Revenues,Grants,176
+2025,May,Revenues,Non-tax Revenues,Grants,0
+2025,Jun,Revenues,Non-tax Revenues,Grants,8
+2025,Jul,Revenues,Non-tax Revenues,Grants,0
+2025,Aug,Revenues,Non-tax Revenues,Grants,2
+2025,Sep,Revenues,Non-tax Revenues,Grants,0
+2025,Oct,Revenues,Non-tax Revenues,Grants,0
+2025,Nov,Revenues,Non-tax Revenues,Grants,8
+2025,Dec,Revenues,Non-tax Revenues,Grants,181
+2025,Jan,Expenditures,,,398785
+2025,Feb,Expenditures,,,423211
+2025,Mar,Expenditures,,,622200
+2025,Apr,Expenditures,,,454756
+2025,May,Expenditures,,,578241
+2025,Jun,Expenditures,,,548518
+2025,Jul,Expenditures,,,491193
+2025,Aug,Expenditures,,,437283
+2025,Sep,Expenditures,,,529796
+2025,Oct,Expenditures,,,430560
+2025,Nov,Expenditures,,,498305
+2025,Dec,Expenditures,,,617426
+2025,Jan,Expenditures,,Allotment to LGUs,86112
+2025,Feb,Expenditures,,Allotment to LGUs,102016
+2025,Mar,Expenditures,,Allotment to LGUs,101127
+2025,Apr,Expenditures,,Allotment to LGUs,93115
+2025,May,Expenditures,,Allotment to LGUs,93409
+2025,Jun,Expenditures,,Allotment to LGUs,95520
+2025,Jul,Expenditures,,Allotment to LGUs,98346
+2025,Aug,Expenditures,,Allotment to LGUs,103085
+2025,Sep,Expenditures,,Allotment to LGUs,95467
+2025,Oct,Expenditures,,Allotment to LGUs,94914
+2025,Nov,Expenditures,,Allotment to LGUs,93979
+2025,Dec,Expenditures,,Allotment to LGUs,94822
+2025,Jan,Expenditures,,Interest Payments,104435
+2025,Feb,Expenditures,,Interest Payments,48445
+2025,Mar,Expenditures,,Interest Payments,88121
+2025,Apr,Expenditures,,Interest Payments,46446
+2025,May,Expenditures,,Interest Payments,69954
+2025,Jun,Expenditures,,Interest Payments,57420
+2025,Jul,Expenditures,,Interest Payments,106219
+2025,Aug,Expenditures,,Interest Payments,63105
+2025,Sep,Expenditures,,Interest Payments,81704
+2025,Oct,Expenditures,,Interest Payments,57367
+2025,Nov,Expenditures,,Interest Payments,77289
+2025,Dec,Expenditures,,Interest Payments,63634
+2025,Jan,Expenditures,,Tax Expenditures,0
+2025,Feb,Expenditures,,Tax Expenditures,9171
+2025,Mar,Expenditures,,Tax Expenditures,2088
+2025,Apr,Expenditures,,Tax Expenditures,6198
+2025,May,Expenditures,,Tax Expenditures,2094
+2025,Jun,Expenditures,,Tax Expenditures,6479
+2025,Jul,Expenditures,,Tax Expenditures,5147
+2025,Aug,Expenditures,,Tax Expenditures,3548
+2025,Sep,Expenditures,,Tax Expenditures,2175
+2025,Oct,Expenditures,,Tax Expenditures,7889
+2025,Nov,Expenditures,,Tax Expenditures,1132
+2025,Dec,Expenditures,,Tax Expenditures,4528
+2025,Jan,Expenditures,,Subsidy,4385
+2025,Feb,Expenditures,,Subsidy,7574
+2025,Mar,Expenditures,,Subsidy,10630
+2025,Apr,Expenditures,,Subsidy,14544
+2025,May,Expenditures,,Subsidy,7916
+2025,Jun,Expenditures,,Subsidy,7449
+2025,Jul,Expenditures,,Subsidy,9735
+2025,Aug,Expenditures,,Subsidy,8018
+2025,Sep,Expenditures,,Subsidy,9203
+2025,Oct,Expenditures,,Subsidy,8920
+2025,Nov,Expenditures,,Subsidy,7472
+2025,Dec,Expenditures,,Subsidy,11078
+2025,Jan,Expenditures,,Equity,0
+2025,Feb,Expenditures,,Equity,48
+2025,Mar,Expenditures,,Equity,811
+2025,Apr,Expenditures,,Equity,31
+2025,May,Expenditures,,Equity,74
+2025,Jun,Expenditures,,Equity,69
+2025,Jul,Expenditures,,Equity,0
+2025,Aug,Expenditures,,Equity,134
+2025,Sep,Expenditures,,Equity,84
+2025,Oct,Expenditures,,Equity,121
+2025,Nov,Expenditures,,Equity,0
+2025,Dec,Expenditures,,Equity,65
+2025,Jan,Expenditures,,Net Lending,0
+2025,Feb,Expenditures,,Net Lending,0
+2025,Mar,Expenditures,,Net Lending,555
+2025,Apr,Expenditures,,Net Lending,763
+2025,May,Expenditures,,Net Lending,549
+2025,Jun,Expenditures,,Net Lending,406
+2025,Jul,Expenditures,,Net Lending,0
+2025,Aug,Expenditures,,Net Lending,0
+2025,Sep,Expenditures,,Net Lending,553
+2025,Oct,Expenditures,,Net Lending,167
+2025,Nov,Expenditures,,Net Lending,41
+2025,Dec,Expenditures,,Net Lending,36
+2025,Jan,Expenditures,,NG Disbursements,203853
+2025,Feb,Expenditures,,NG Disbursements,255957
+2025,Mar,Expenditures,,NG Disbursements,418868
+2025,Apr,Expenditures,,NG Disbursements,293659
+2025,May,Expenditures,,NG Disbursements,404245
+2025,Jun,Expenditures,,NG Disbursements,381175
+2025,Jul,Expenditures,,NG Disbursements,271746
+2025,Aug,Expenditures,,NG Disbursements,259393
+2025,Sep,Expenditures,,NG Disbursements,340610
+2025,Oct,Expenditures,,NG Disbursements,261182
+2025,Nov,Expenditures,,NG Disbursements,318392
+2025,Dec,Expenditures,,NG Disbursements,443263
+2025,Jan,Surplus/Deficit,,,68362
+2025,Feb,Surplus/Deficit,,,-171444
+2025,Mar,Surplus/Deficit,,,-342947
+2025,Apr,Surplus/Deficit,,,67299
+2025,May,Surplus/Deficit,,,-145151
+2025,Jun,Surplus/Deficit,,,-241612
+2025,Jul,Surplus/Deficit,,,-18917
+2025,Aug,Surplus/Deficit,,,-84768
+2025,Sep,Surplus/Deficit,,,-248080
+2025,Oct,Surplus/Deficit,,,11154
+2025,Nov,Surplus/Deficit,,,-157565
+2025,Dec,Surplus/Deficit,,,-313173
+2025,Jan,Financing,,,211066
+2025,Feb,Financing,,,335842
+2025,Mar,Financing,,,97212
+2025,Apr,Financing,,,155608
+2025,May,Financing,,,182212
+2025,Jun,Financing,,,256270
+2025,Jul,Financing,,,164271
+2025,Aug,Financing,,,-11544
+2025,Sep,Financing,,,-117275
+2025,Oct,Financing,,,79389
+2025,Nov,Financing,,,100853
+2025,Dec,Financing,,,42449
+2025,Jan,Financing,External (Net),,59183
+2025,Feb,Financing,External (Net),,195163
+2025,Mar,Financing,External (Net),,-60450
+2025,Apr,Financing,External (Net),,-59275
+2025,May,Financing,External (Net),,-3846
+2025,Jun,Financing,External (Net),,88745
+2025,Jul,Financing,External (Net),,11909
+2025,Aug,Financing,External (Net),,6584
+2025,Sep,Financing,External (Net),,102
+2025,Oct,Financing,External (Net),,8826
+2025,Nov,Financing,External (Net),,23030
+2025,Dec,Financing,External (Net),,49603
+2025,Jan,Financing,External (Net),External (Gross),60941
+2025,Feb,Financing,External (Net),External (Gross),198751
+2025,Mar,Financing,External (Net),External (Gross),34650
+2025,Apr,Financing,External (Net),External (Gross),5350
+2025,May,Financing,External (Net),External (Gross),6247
+2025,Jun,Financing,External (Net),External (Gross),96412
+2025,Jul,Financing,External (Net),External (Gross),13567
+2025,Aug,Financing,External (Net),External (Gross),10314
+2025,Sep,Financing,External (Net),External (Gross),8365
+2025,Oct,Financing,External (Net),External (Gross),14756
+2025,Nov,Financing,External (Net),External (Gross),35533
+2025,Dec,Financing,External (Net),External (Gross),58357
+2025,Jan,Financing,External (Net),Less: Amortization,1758
+2025,Feb,Financing,External (Net),Less: Amortization,3588
+2025,Mar,Financing,External (Net),Less: Amortization,95100
+2025,Apr,Financing,External (Net),Less: Amortization,64625
+2025,May,Financing,External (Net),Less: Amortization,10093
+2025,Jun,Financing,External (Net),Less: Amortization,7667
+2025,Jul,Financing,External (Net),Less: Amortization,1658
+2025,Aug,Financing,External (Net),Less: Amortization,3730
+2025,Sep,Financing,External (Net),Less: Amortization,8263
+2025,Oct,Financing,External (Net),Less: Amortization,5930
+2025,Nov,Financing,External (Net),Less: Amortization,12503
+2025,Dec,Financing,External (Net),Less: Amortization,8754
+2025,Jan,Financing,Domestic (Net),,151883
+2025,Feb,Financing,Domestic (Net),,140679
+2025,Mar,Financing,Domestic (Net),,157662
+2025,Apr,Financing,Domestic (Net),,214883
+2025,May,Financing,Domestic (Net),,186058
+2025,Jun,Financing,Domestic (Net),,167525
+2025,Jul,Financing,Domestic (Net),,152362
+2025,Aug,Financing,Domestic (Net),,-18128
+2025,Sep,Financing,Domestic (Net),,-117377
+2025,Oct,Financing,Domestic (Net),,70563
+2025,Nov,Financing,Domestic (Net),,77823
+2025,Dec,Financing,Domestic (Net),,-7154
+2025,Jan,Financing,Domestic (Net),Domestic (Gross),152200
+2025,Feb,Financing,Domestic (Net),Domestic (Gross),140800
+2025,Mar,Financing,Domestic (Net),Domestic (Gross),157800
+2025,Apr,Financing,Domestic (Net),Domestic (Gross),384710
+2025,May,Financing,Domestic (Net),Domestic (Gross),186058
+2025,Jun,Financing,Domestic (Net),Domestic (Gross),167579
+2025,Jul,Financing,Domestic (Net),Domestic (Gross),152540
+2025,Aug,Financing,Domestic (Net),Domestic (Gross),498213
+2025,Sep,Financing,Domestic (Net),Domestic (Gross),120548
+2025,Oct,Financing,Domestic (Net),Domestic (Gross),73050
+2025,Nov,Financing,Domestic (Net),Domestic (Gross),78000
+2025,Dec,Financing,Domestic (Net),Domestic (Gross),-900
+2025,Jan,Financing,Domestic (Net),Less: Amortization,317
+2025,Feb,Financing,Domestic (Net),Less: Amortization,121
+2025,Mar,Financing,Domestic (Net),Less: Amortization,138
+2025,Apr,Financing,Domestic (Net),Less: Amortization,169827
+2025,May,Financing,Domestic (Net),Less: Amortization,0
+2025,Jun,Financing,Domestic (Net),Less: Amortization,54
+2025,Jul,Financing,Domestic (Net),Less: Amortization,178
+2025,Aug,Financing,Domestic (Net),Less: Amortization,516341
+2025,Sep,Financing,Domestic (Net),Less: Amortization,237925
+2025,Oct,Financing,Domestic (Net),Less: Amortization,2487
+2025,Nov,Financing,Domestic (Net),Less: Amortization,177
+2025,Dec,Financing,Domestic (Net),Less: Amortization,6254
+2025,Jan,Budgetary Change-In-Cash,,,279428
+2025,Feb,Budgetary Change-In-Cash,,,164398
+2025,Mar,Budgetary Change-In-Cash,,,-245735
+2025,Apr,Budgetary Change-In-Cash,,,222907
+2025,May,Budgetary Change-In-Cash,,,37061
+2025,Jun,Budgetary Change-In-Cash,,,14658
+2025,Jul,Budgetary Change-In-Cash,,,145354
+2025,Aug,Budgetary Change-In-Cash,,,-96312
+2025,Sep,Budgetary Change-In-Cash,,,-365355
+2025,Oct,Budgetary Change-In-Cash,,,90543
+2025,Nov,Budgetary Change-In-Cash,,,-56712
+2025,Dec,Budgetary Change-In-Cash,,,-270724
 2024,Jan,Revenues,,,421801
 2024,Feb,Revenues,,,224016
 2024,Mar,Revenues,,,287923
@@ -119,18 +503,18 @@ year,month,category,subcategory,line_item,value
 2024,Oct,Revenues,Non-tax Revenues,BTr Income,14519
 2024,Nov,Revenues,Non-tax Revenues,BTr Income,7942
 2024,Dec,Revenues,Non-tax Revenues,BTr Income,50668
-2024,Jan,Revenues,Non-tax Revenues,Fees and Charges*,5310
-2024,Feb,Revenues,Non-tax Revenues,Fees and Charges*,4203
-2024,Mar,Revenues,Non-tax Revenues,Fees and Charges*,4433
-2024,Apr,Revenues,Non-tax Revenues,Fees and Charges*,5496
-2024,May,Revenues,Non-tax Revenues,Fees and Charges*,4682
-2024,Jun,Revenues,Non-tax Revenues,Fees and Charges*,5305
-2024,Jul,Revenues,Non-tax Revenues,Fees and Charges*,5136
-2024,Aug,Revenues,Non-tax Revenues,Fees and Charges*,7777
-2024,Sep,Revenues,Non-tax Revenues,Fees and Charges*,7930
-2024,Oct,Revenues,Non-tax Revenues,Fees and Charges*,4695
-2024,Nov,Revenues,Non-tax Revenues,Fees and Charges*,4324
-2024,Dec,Revenues,Non-tax Revenues,Fees and Charges*,5924
+2024,Jan,Revenues,Non-tax Revenues,Fees and Charges,5310
+2024,Feb,Revenues,Non-tax Revenues,Fees and Charges,4203
+2024,Mar,Revenues,Non-tax Revenues,Fees and Charges,4433
+2024,Apr,Revenues,Non-tax Revenues,Fees and Charges,5496
+2024,May,Revenues,Non-tax Revenues,Fees and Charges,4682
+2024,Jun,Revenues,Non-tax Revenues,Fees and Charges,5305
+2024,Jul,Revenues,Non-tax Revenues,Fees and Charges,5136
+2024,Aug,Revenues,Non-tax Revenues,Fees and Charges,7777
+2024,Sep,Revenues,Non-tax Revenues,Fees and Charges,7930
+2024,Oct,Revenues,Non-tax Revenues,Fees and Charges,4695
+2024,Nov,Revenues,Non-tax Revenues,Fees and Charges,4324
+2024,Dec,Revenues,Non-tax Revenues,Fees and Charges,5924
 2024,Jan,Revenues,Non-tax Revenues,Privatization,187
 2024,Feb,Revenues,Non-tax Revenues,Privatization,44
 2024,Mar,Revenues,Non-tax Revenues,Privatization,3
@@ -155,18 +539,18 @@ year,month,category,subcategory,line_item,value
 2024,Oct,Revenues,Non-tax Revenues,Income from Malampaya,1168
 2024,Nov,Revenues,Non-tax Revenues,Income from Malampaya,1390
 2024,Dec,Revenues,Non-tax Revenues,Income from Malampaya,247
-2024,Jan,Revenues,Non-tax Revenues,Other non-tax**,13406
-2024,Feb,Revenues,Non-tax Revenues,Other non-tax**,1286
-2024,Mar,Revenues,Non-tax Revenues,Other non-tax**,10017
-2024,Apr,Revenues,Non-tax Revenues,Other non-tax**,5459
-2024,May,Revenues,Non-tax Revenues,Other non-tax**,52003
-2024,Jun,Revenues,Non-tax Revenues,Other non-tax**,32922
-2024,Jul,Revenues,Non-tax Revenues,Other non-tax**,28508
-2024,Aug,Revenues,Non-tax Revenues,Other non-tax**,37909
-2024,Sep,Revenues,Non-tax Revenues,Other non-tax**,27559
-2024,Oct,Revenues,Non-tax Revenues,Other non-tax**,37740
-2024,Nov,Revenues,Non-tax Revenues,Other non-tax**,2256
-2024,Dec,Revenues,Non-tax Revenues,Other non-tax**,6237
+2024,Jan,Revenues,Non-tax Revenues,Other non-tax,13406
+2024,Feb,Revenues,Non-tax Revenues,Other non-tax,1286
+2024,Mar,Revenues,Non-tax Revenues,Other non-tax,10017
+2024,Apr,Revenues,Non-tax Revenues,Other non-tax,5459
+2024,May,Revenues,Non-tax Revenues,Other non-tax,52003
+2024,Jun,Revenues,Non-tax Revenues,Other non-tax,32922
+2024,Jul,Revenues,Non-tax Revenues,Other non-tax,28508
+2024,Aug,Revenues,Non-tax Revenues,Other non-tax,37909
+2024,Sep,Revenues,Non-tax Revenues,Other non-tax,27559
+2024,Oct,Revenues,Non-tax Revenues,Other non-tax,37740
+2024,Nov,Revenues,Non-tax Revenues,Other non-tax,2256
+2024,Dec,Revenues,Non-tax Revenues,Other non-tax,6237
 2024,Jan,Revenues,Non-tax Revenues,Grants,1
 2024,Feb,Revenues,Non-tax Revenues,Grants,0
 2024,Mar,Revenues,Non-tax Revenues,Grants,0
@@ -359,18 +743,18 @@ year,month,category,subcategory,line_item,value
 2024,Oct,Financing,Domestic (Net),Domestic (Gross),67464
 2024,Nov,Financing,Domestic (Net),Domestic (Gross),48880
 2024,Dec,Financing,Domestic (Net),Domestic (Gross),11015
-2024,Jan,Financing,Domestic (Net),Less: Amortization***,138
-2024,Feb,Financing,Domestic (Net),Less: Amortization***,243625
-2024,Mar,Financing,Domestic (Net),Less: Amortization***,455910
-2024,Apr,Financing,Domestic (Net),Less: Amortization***,55097
-2024,May,Financing,Domestic (Net),Less: Amortization***,85
-2024,Jun,Financing,Domestic (Net),Less: Amortization***,2578
-2024,Jul,Financing,Domestic (Net),Less: Amortization***,185
-2024,Aug,Financing,Domestic (Net),Less: Amortization***,122034
-2024,Sep,Financing,Domestic (Net),Less: Amortization***,87
-2024,Oct,Financing,Domestic (Net),Less: Amortization***,120000
-2024,Nov,Financing,Domestic (Net),Less: Amortization***,18297
-2024,Dec,Financing,Domestic (Net),Less: Amortization***,0
+2024,Jan,Financing,Domestic (Net),Less: Amortization,138
+2024,Feb,Financing,Domestic (Net),Less: Amortization,243625
+2024,Mar,Financing,Domestic (Net),Less: Amortization,455910
+2024,Apr,Financing,Domestic (Net),Less: Amortization,55097
+2024,May,Financing,Domestic (Net),Less: Amortization,85
+2024,Jun,Financing,Domestic (Net),Less: Amortization,2578
+2024,Jul,Financing,Domestic (Net),Less: Amortization,185
+2024,Aug,Financing,Domestic (Net),Less: Amortization,122034
+2024,Sep,Financing,Domestic (Net),Less: Amortization,87
+2024,Oct,Financing,Domestic (Net),Less: Amortization,120000
+2024,Nov,Financing,Domestic (Net),Less: Amortization,18297
+2024,Dec,Financing,Domestic (Net),Less: Amortization,0
 2024,Jan,Budgetary Change-In-Cash,,,206425
 2024,Feb,Budgetary Change-In-Cash,,,252957
 2024,Mar,Budgetary Change-In-Cash,,,-451232
@@ -1612,17 +1996,17 @@ year,month,category,subcategory,line_item,value
 2020,Oct,Revenues,Tax Revenues,BOC - Tax Expenditures,1370
 2020,Nov,Revenues,Tax Revenues,BOC - Tax Expenditures,17
 2020,Dec,Revenues,Tax Revenues,BOC - Tax Expenditures,514
-2020,Jan,Revenues,Tax Revenues,Other Offices **,3399
-2020,Feb,Revenues,Tax Revenues,Other Offices **,1772
-2020,Apr,Revenues,Tax Revenues,Other Offices **,1418
-2020,May,Revenues,Tax Revenues,Other Offices **,913
-2020,Jun,Revenues,Tax Revenues,Other Offices **,1359
-2020,Jul,Revenues,Tax Revenues,Other Offices **,1323
-2020,Aug,Revenues,Tax Revenues,Other Offices **,1081
-2020,Sep,Revenues,Tax Revenues,Other Offices **,1322
-2020,Oct,Revenues,Tax Revenues,Other Offices **,2225
-2020,Nov,Revenues,Tax Revenues,Other Offices **,1195
-2020,Dec,Revenues,Tax Revenues,Other Offices **,1505
+2020,Jan,Revenues,Tax Revenues,Other Offices,3399
+2020,Feb,Revenues,Tax Revenues,Other Offices,1772
+2020,Apr,Revenues,Tax Revenues,Other Offices,1418
+2020,May,Revenues,Tax Revenues,Other Offices,913
+2020,Jun,Revenues,Tax Revenues,Other Offices,1359
+2020,Jul,Revenues,Tax Revenues,Other Offices,1323
+2020,Aug,Revenues,Tax Revenues,Other Offices,1081
+2020,Sep,Revenues,Tax Revenues,Other Offices,1322
+2020,Oct,Revenues,Tax Revenues,Other Offices,2225
+2020,Nov,Revenues,Tax Revenues,Other Offices,1195
+2020,Dec,Revenues,Tax Revenues,Other Offices,1505
 2020,Jan,Revenues,Non-tax Revenues,,40471
 2020,Feb,Revenues,Non-tax Revenues,,18060
 2020,Apr,Revenues,Non-tax Revenues,,61428
@@ -1645,17 +2029,17 @@ year,month,category,subcategory,line_item,value
 2020,Oct,Revenues,Non-tax Revenues,BTr Income,6905
 2020,Nov,Revenues,Non-tax Revenues,BTr Income,2824
 2020,Dec,Revenues,Non-tax Revenues,BTr Income,8373
-2020,Jan,Revenues,Non-tax Revenues,Fees and Charges  **,6118
-2020,Feb,Revenues,Non-tax Revenues,Fees and Charges  **,5715
-2020,Apr,Revenues,Non-tax Revenues,Fees and Charges  **,154
-2020,May,Revenues,Non-tax Revenues,Fees and Charges  **,0
-2020,Jun,Revenues,Non-tax Revenues,Fees and Charges  **,224
-2020,Jul,Revenues,Non-tax Revenues,Fees and Charges  **,4149
-2020,Aug,Revenues,Non-tax Revenues,Fees and Charges  **,758
-2020,Sep,Revenues,Non-tax Revenues,Fees and Charges  **,1452
-2020,Oct,Revenues,Non-tax Revenues,Fees and Charges  **,1018
-2020,Nov,Revenues,Non-tax Revenues,Fees and Charges  **,470
-2020,Dec,Revenues,Non-tax Revenues,Fees and Charges  **,1293
+2020,Jan,Revenues,Non-tax Revenues,Fees and Charges,6118
+2020,Feb,Revenues,Non-tax Revenues,Fees and Charges,5715
+2020,Apr,Revenues,Non-tax Revenues,Fees and Charges,154
+2020,May,Revenues,Non-tax Revenues,Fees and Charges,0
+2020,Jun,Revenues,Non-tax Revenues,Fees and Charges,224
+2020,Jul,Revenues,Non-tax Revenues,Fees and Charges,4149
+2020,Aug,Revenues,Non-tax Revenues,Fees and Charges,758
+2020,Sep,Revenues,Non-tax Revenues,Fees and Charges,1452
+2020,Oct,Revenues,Non-tax Revenues,Fees and Charges,1018
+2020,Nov,Revenues,Non-tax Revenues,Fees and Charges,470
+2020,Dec,Revenues,Non-tax Revenues,Fees and Charges,1293
 2020,Jan,Revenues,Non-tax Revenues,Income from Malampaya,2035
 2020,Feb,Revenues,Non-tax Revenues,Income from Malampaya,1989
 2020,Apr,Revenues,Non-tax Revenues,Income from Malampaya,716
