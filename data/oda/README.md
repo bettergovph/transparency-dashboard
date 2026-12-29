@@ -30,6 +30,22 @@ npm run test:loans-data                # Check the JSON files
 `build_loans.py` prints each year's count and total beside the figures in the report, and any loan to look at by
 hand. A ⚠ on 2015 is expected (see below).
 
+## Search
+
+The search on the home page finds loans in the MeiliSearch index `oda`. After the JSON files change:
+
+```bash
+npm run oda:reload                     # Import the loans and configure the index
+
+# Individual steps:
+npm run oda:import                     # public/data/oda → MeiliSearch
+npm run oda:configure-search           # Searchable, filterable and sortable fields
+```
+
+Set `VITE_MEILISEARCH_HOST` and `VITE_MEILISEARCH_API_KEY` in `.env` first. The key needs write access. If the site uses
+a separate search key limited to certain indexes, add `oda` to it. Until the index exists, the home page search works
+as before, without loans. The Browse loans page filters the JSON files in the browser and does not need the index.
+
 ## Corrections and gaps
 
 - **2001–2005, 2016–2018:** the reports give totals only. There is no list of active loans.
