@@ -9,6 +9,7 @@ const sections = [
       ['National budget', '/budget'],
       ['DPWH projects', '/dpwh'],
       ['DPWH contractors', '/dpwh/contractors'],
+      ['Development loans', '/loans'],
       ['BIR tax collections', '/bir'],
       ['Treasury', '/treasury'],
     ],

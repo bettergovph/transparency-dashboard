@@ -69,6 +69,7 @@ const sources = [
   ['PhilGEPS', 'Philippine Government Electronic Procurement System', 'Contract awards', '/procurement'],
   ['DBM', 'Department of Budget and Management', 'General Appropriations Act', '/budget'],
   ['DPWH', 'Department of Public Works and Highways', 'Infrastructure projects', '/dpwh'],
+  ['DEPDev', 'Department of Economy, Planning, and Development', 'Development loans', '/loans'],
   ['BIR', 'Bureau of Internal Revenue', 'Tax collections', '/bir'],
   ['BTr', 'Bureau of the Treasury', 'Cash operations', '/treasury'],
 ]
@@ -220,7 +221,7 @@ export default function DataHighlights() {
             <div>
               <h2 id="sources-heading" className="flex items-center gap-2.5 text-2xl font-bold"><BookOpen size={22} className="text-ed-navy" aria-hidden /> Data sources</h2>
               <p className="mt-3 mb-5 max-w-prose text-sm leading-relaxed text-ed-ink-2">
-                This independent community project uses public records from five government sources. Records may change or contain errors. Check the original reports before drawing conclusions.
+                This independent community project uses public records from six government sources. Records may change or contain errors. Check the original reports before drawing conclusions.
               </p>
             </div>
             <ul className="divide-y divide-ed-rule border-y border-ed-rule">
