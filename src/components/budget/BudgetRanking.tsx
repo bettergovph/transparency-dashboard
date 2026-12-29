@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { ChartBar } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { formatGAAAmount } from '@/lib/formatGAAAmount'
@@ -5,12 +6,14 @@ import { formatGAAAmount } from '@/lib/formatGAAAmount'
 interface BudgetRankingProps {
   title: string
   items: { id: string, label: string, amount: number, href?: string }[]
+  format?: (amount: number) => string
 }
 
-export default function BudgetRanking({ title, items }: BudgetRankingProps) {
+export default function BudgetRanking({ title, items, format = formatGAAAmount }: BudgetRankingProps) {
+  const headingId = useId()
   return (
-    <section className="min-w-0 border border-ed-rule" aria-labelledby="budget-ranking">
-      <h2 className="flex items-center gap-2 border-b border-ed-rule px-4 py-4 text-lg font-semibold lg:px-5" id="budget-ranking">
+    <section className="min-w-0 border border-ed-rule" aria-labelledby={headingId}>
+      <h2 className="flex items-center gap-2 border-b border-ed-rule px-4 py-4 text-lg font-semibold lg:px-5" id={headingId}>
         <ChartBar className="text-ed-navy" size={18} aria-hidden="true" />
         {title}
       </h2>
@@ -23,7 +26,7 @@ export default function BudgetRanking({ title, items }: BudgetRankingProps) {
               ) : (
                 <span>{label}</span>
               )}
-              <span className="font-semibold tabular-nums">{formatGAAAmount(amount)}</span>
+              <span className="shrink-0 font-semibold tabular-nums">{format(amount)}</span>
             </div>
             <div className="mt-1 h-1 bg-ed-paper-2">
               <div className="h-full bg-ed-navy" style={{ width: `${100 * amount / items[0].amount}%` }} />

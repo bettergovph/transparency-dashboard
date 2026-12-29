@@ -35,6 +35,10 @@ const DPWHContractorsPage = lazy(() => import('./components/dpwh/DPWHContractors
 const DPWHContractorPage = lazy(() => import('./components/dpwh/DPWHContractorPage'))
 const DPWHContractorProjectsPage = lazy(() => import('./components/dpwh/DPWHContractorProjectsPage'))
 const DPWHProjectPage = lazy(() => import('./components/dpwh/DPWHProjectPage'))
+const LoansOverview = lazy(() => import('./components/loans/LoansOverview'))
+const LoansBrowser = lazy(() => import('./components/loans/LoansBrowser'))
+const LoanRegionsPage = lazy(() => import('./components/loans/LoanRegionsPage'))
+const LoanProjectPage = lazy(() => import('./components/loans/LoanProjectPage'))
 
 const OCDSNetworkGraph = lazy(() => import('./components/network/OCDSNetworkGraph'))
 
@@ -96,6 +100,11 @@ function App() {
           <Route path="/dpwh/contractors/:slug" element={<DPWHContractorPage />} />
           <Route path="/dpwh/contractors/:slug/projects" element={<DPWHContractorProjectsPage />} />
           <Route path="/dpwh/projects/:contractId" element={<DPWHProjectPage />} />
+          <Route path="/loans" element={<LoansOverview />} />
+          <Route path="/loans/browse" element={<LoansBrowser key="loans" />} />
+          <Route path="/loans/projects" element={<LoansBrowser key="projects" page="projects" />} />
+          <Route path="/loans/projects/:slug" element={<LoanProjectPage />} />
+          <Route path="/loans/regions" element={<LoanRegionsPage />} />
           <Route path="/universe" element={<Suspense fallback={<div className="h-screen bg-[#02030a]" />}><OCDSNetworkGraph /></Suspense>} />
           <Route path="/network" element={<NetworkRedirect />} />
           <Route path="/contractors" element={<ContractorsPage />} />
