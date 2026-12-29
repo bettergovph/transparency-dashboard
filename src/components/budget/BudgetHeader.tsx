@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import PageMasthead from '@/components/PageMasthead'
+import YearTabs from '@/components/YearTabs'
 
 interface BudgetHeaderProps {
   title: string
@@ -34,32 +35,7 @@ const BudgetHeader = ({
     />
     <div className="border-b border-ed-rule bg-ed-paper-2">
       <div className="page-width flex flex-wrap items-center justify-between gap-3 py-4">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="eyebrow flex items-center gap-2" id="budget-year">
-            <CalendarDays size={16} className="text-ed-navy" aria-hidden="true" />
-            Fiscal year
-          </span>
-          <select
-            className="h-10 border border-ed-rule-strong bg-white px-2 text-sm font-semibold text-ed-navy sm:hidden"
-            aria-labelledby="budget-year"
-            value={selectedYear}
-            onChange={event => onYearChange(Number(event.target.value))}
-          >
-            {availableYears.map(year => <option key={year}>{year}</option>)}
-          </select>
-          <div className="hidden divide-x divide-ed-rule-strong border border-ed-rule-strong sm:flex" role="group" aria-labelledby="budget-year">
-            {availableYears.map(year => (
-              <button
-                key={year}
-                onClick={() => onYearChange(year)}
-                aria-pressed={year === selectedYear}
-                className="min-h-10 bg-white px-3 text-sm font-semibold text-ed-ink-2 hover:bg-blue-50 aria-pressed:bg-ed-navy aria-pressed:text-white lg:px-4"
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-        </div>
+        <YearTabs years={availableYears} year={selectedYear} onChange={onYearChange} />
         {onSearchChange && (
           <label className="relative w-full lg:max-w-sm">
             <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ed-ink-2" aria-hidden="true" />
