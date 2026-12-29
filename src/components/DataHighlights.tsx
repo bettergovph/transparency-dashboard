@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, BookOpen, ChartColumn, FileText, HardHat, Info, Landmark,
+  ArrowRight, BookOpen, Building2, ChartColumn, FileText, Handshake, HardHat, Info, Landmark,
   LayoutGrid, ReceiptText, Table2,
 } from 'lucide-react'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import RecordSearch from './RecordSearch'
 import { filterIndices } from '@/lib/meilisearch'
+import { usd } from './loans/loansData'
 
 const datasets = [
   {
@@ -26,15 +27,25 @@ const datasets = [
     unit: 'projects', path: '/dpwh/overview',
   },
   {
+    key: 'loans', title: 'Loans', source: 'DEPDev', icon: Handshake,
+    description: 'Foreign loans for development projects, by lender and region.',
+    unit: 'active loans', path: '/loans',
+  },
+  {
     key: 'tax', title: 'Tax collections', source: 'BIR', icon: ReceiptText,
     description: 'Monthly tax collections by revenue region and district.',
     unit: 'monthly records', path: '/bir',
+  },
+  {
+    key: 'treasury', title: 'Treasury', source: 'BTr', icon: Building2,
+    description: 'Government revenue, spending, and borrowing each month.',
+    unit: 'monthly reports', path: '/treasury',
   },
 ] as const
 
 type Dataset = typeof datasets[number]['key']
 type Year = { year: number, amount: number, count: number }
-type Totals = { amount: number, count: number, years?: Year[] }
+type Totals = { amount: number, count: number, years?: Year[], latest?: number }
 
 async function procurement(): Promise<Totals> {
   const { hits, estimatedTotalHits } = await filterIndices.business_categories.search('', {
@@ -57,12 +68,39 @@ async function yearly(file: string, convert: (row: Record<string, number>) => Ye
   }
 }
 
+function latestYear(years: Year[]): Totals {
+  const { year, amount, count } = years[years.length - 1]
+  return { amount, count, years: years.slice(-7), latest: year }
+}
+
+// Each report lists every loan still active, so adding the years would count a loan more than once.
+async function loans(): Promise<Totals> {
+  const { years = [] } = await yearly('oda/aggregates/yearly_totals.json', row => ({ year: row.year, amount: row.net, count: row.count }))
+  return latestYear(years)
+}
+
+// Monthly revenue in millions of pesos. Rows with a subcategory or line item are parts of the total.
+async function treasury(): Promise<Totals> {
+  const response = await fetch('/data/treasury/cor_data.csv')
+  if (!response.ok) throw new Error('Could not load annual totals')
+  const totals = new Map<number, Year>()
+  for (const line of (await response.text()).split('\n').slice(1)) {
+    const [year, , category, subcategory, item, value] = line.trim().split(',')
+    if (category !== 'Revenues' || subcategory || item) continue
+    const row = totals.get(+year) || { year: +year, amount: 0, count: 0 }
+    totals.set(+year, { year: +year, amount: row.amount + Number(value) * 1_000_000, count: row.count + 1 })
+  }
+  return latestYear([...totals.values()].sort((a, b) => a.year - b.year))
+}
+
 // The GAA source is in thousands of pesos, BIR in millions, DPWH in pesos.
 const loadTotals = {
   procurement,
   budget: () => yearly('gaa/aggregates/yearly_totals.json', row => ({ year: row.year, amount: row.amount * 1000, count: row.count })),
   infrastructure: () => yearly('dpwh/aggregates/years.json', row => ({ year: Number(row.year), amount: row.total_budget, count: row.project_count })),
+  loans,
   tax: () => yearly('bir/aggregates/total_by_year.json', row => ({ year: row.year, amount: row.total * 1_000_000, count: row.count })),
+  treasury,
 }
 
 const sources = [
@@ -76,6 +114,15 @@ const sources = [
 
 function money(pesos: number) {
   return pesos >= 1e12 ? '₱' + (pesos / 1e12).toFixed(2) + 'T' : '₱' + (pesos / 1e9).toFixed(2) + 'B'
+}
+
+// Loan amounts are in millions of US dollars, the rest in pesos.
+function format(key: Dataset, amount: number) {
+  return key === 'loans' ? usd(amount) : money(amount)
+}
+
+function records({ count, latest }: Totals, unit: string) {
+  return count.toLocaleString('en-PH') + ' ' + unit + (latest ? ', ' + latest : '')
 }
 
 export default function DataHighlights() {
@@ -137,7 +184,7 @@ export default function DataHighlights() {
               </div>
             </div>
             {!table ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {datasets.map(({ key, title, source, icon: Icon, description, unit, path }) => {
                   const stats = totals[key]
                   return (
@@ -150,10 +197,10 @@ export default function DataHighlights() {
                         {title} <ArrowRight size={20} aria-hidden className="shrink-0 text-ed-navy transition-transform group-hover:translate-x-1" />
                       </h3>
                       <p className="mt-1 mb-5 grow text-sm leading-relaxed text-ed-ink-2">{description}</p>
-                      <div className="flex min-h-11 flex-wrap lg:max-xl:flex-col items-baseline justify-between gap-x-2 gap-y-1 border-t border-ed-rule pt-4">
+                      <div className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-t border-ed-rule pt-4">
                         {stats ? <>
-                          <strong className="font-display text-xl leading-tight tracking-tight">{money(stats.amount)}</strong>
-                          <span className="text-xs text-gray-600">{stats.count.toLocaleString('en-PH')} {unit}</span>
+                          <strong className="font-display text-xl leading-tight tracking-tight">{format(key, stats.amount)}</strong>
+                          <span className="text-xs text-gray-600">{records(stats, unit)}</span>
                         </> : <span className="text-sm text-gray-600">{stats === null ? 'Totals unavailable' : 'Loading totals…'}</span>}
                       </div>
                     </Link>
@@ -175,8 +222,8 @@ export default function DataHighlights() {
                             <Link to={path} className="flex items-center gap-3 font-semibold text-ed-navy hover:underline"><Icon size={18} aria-hidden />{title}</Link>
                           </th>
                           <td className="p-4">{source}</td>
-                          <td className="p-4 text-right">{stats ? stats.count.toLocaleString('en-PH') + ' ' + unit : '—'}</td>
-                          <td className="p-4 text-right font-semibold">{stats ? money(stats.amount) : '—'}</td>
+                          <td className="p-4 text-right">{stats ? records(stats, unit) : '—'}</td>
+                          <td className="p-4 text-right font-semibold">{stats ? format(key, stats.amount) : '—'}</td>
                         </tr>
                       )
                     })}
@@ -186,7 +233,7 @@ export default function DataHighlights() {
             )}
             <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-gray-600">
               <Info size={15} aria-hidden className="mt-0.5 shrink-0 text-ed-navy" />
-              Totals cover different periods and may overlap. Procurement figures include possible duplicates.
+              Totals cover different periods and may overlap. Procurement figures include possible duplicates. Loans show the latest year’s net commitments in US dollars; Treasury shows the latest year’s revenue.
             </p>
           </section>
 
@@ -206,8 +253,8 @@ export default function DataHighlights() {
                   {years.map(({ year, amount }) => (
                     <li key={year} className="flex flex-1 flex-col items-center text-xs max-md:flex-row-reverse max-md:gap-3">
                       <div className="flex w-full items-center gap-2 max-md:flex-row-reverse max-md:justify-end md:h-44 md:flex-col md:justify-end md:border-b md:border-ed-rule-strong" style={{ '--bar-length': (amount / peak * 80) + '%' } as React.CSSProperties}>
-                        <span className="font-medium tabular-nums">{money(amount)}</span>
-                        <span aria-hidden className="bg-ed-navy max-md:h-4 max-md:w-(--bar-length) md:h-(--bar-length) md:w-2/3 md:max-w-24" />
+                        <span className="font-medium tabular-nums">{format(trend, amount)}</span>
+                        <span aria-hidden className="bg-ed-navy max-md:h-4 max-md:w-[calc(var(--bar-length)*0.9)] md:h-(--bar-length) md:w-2/3 md:max-w-24" />
                       </div>
                       <span className="font-mono md:mt-2">{year}</span>
                     </li>
