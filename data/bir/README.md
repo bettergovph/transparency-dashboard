@@ -6,6 +6,10 @@ You can download the excel file from the Bureau of Internal Revenue (BIR) websit
 
 Data transformation has been done for you by removing the empty rows, totals, and other unnecessary data. You can find the transformed SQL files in the `data/bir/data/` directory.
 
+The figures are the "Total BIR Operations" rows of the monthly collections by region and province. They leave out non-BIR operations and tax refunds, so they are lower than the BIR line in the Treasury's Cash Operations Report.
+
+The 2025 file (published 30 April 2026) lists provinces that were combined before in separate rows with merged cells. `2025_bir_collection.csv` keeps the combined names of earlier years. The BIR moved Sulu from BARMM to Region IX in 2025.
+
 ## 📈 Interactive Dashboard
 
 View the **BIR Tax Collection Dashboard** at:

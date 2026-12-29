@@ -361,6 +361,7 @@ const BIRDashboard = () => {
           <p>
             <strong>Coverage</strong> excludes tax refunds and collections outside the BIR.
             The Large Taxpayers Service appears separately because it serves taxpayers nationwide and lacks a regional breakdown.
+            Sulu counts under Region IX from 2025 and under BARMM in earlier years.
           </p>
         </div>
 

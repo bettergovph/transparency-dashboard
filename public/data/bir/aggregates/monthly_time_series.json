@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "Monthly Tax Collection Time Series",
-    "generated_at": "2025-12-03T13:49:14.808420",
-    "years_covered": "2020-2024",
+    "generated_at": "2026-12-29T15:38:40.917931",
+    "years_covered": "2020-2025",
     "note": "Granular month-by-month data for trend analysis"
   },
   "data": [
@@ -424,6 +424,90 @@
       "month": "December",
       "month_num": 12,
       "total": 182700.28,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "January",
+      "month_num": 1,
+      "total": 345227.16,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "February",
+      "month_num": 2,
+      "total": 153197.62,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "March",
+      "month_num": 3,
+      "total": 167682.79,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "April",
+      "month_num": 4,
+      "total": 410997.86,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "May",
+      "month_num": 5,
+      "total": 234520.55,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "June",
+      "month_num": 6,
+      "total": 193192.91,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "July",
+      "month_num": 7,
+      "total": 325683.69,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "August",
+      "month_num": 8,
+      "total": 242242.18,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "September",
+      "month_num": 9,
+      "total": 171775.63,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "October",
+      "month_num": 10,
+      "total": 316049.95,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "November",
+      "month_num": 11,
+      "total": 246296.01,
+      "count": 100
+    },
+    {
+      "year": 2025,
+      "month": "December",
+      "month_num": 12,
+      "total": 198119.56,
       "count": 100
     }
   ]

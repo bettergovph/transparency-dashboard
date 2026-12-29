@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "Total Tax Collection by Year",
-    "generated_at": "2025-12-03T13:49:14.805557",
-    "years_covered": "2020-2024"
+    "generated_at": "2026-12-29T15:38:40.911841",
+    "years_covered": "2020-2025"
   },
   "data": [
     {
@@ -15,13 +15,13 @@
       "year": 2021,
       "total": 2020062.36,
       "count": 1200,
-      "average": 1683.3853
+      "average": 1683.3853000000001
     },
     {
       "year": 2022,
       "total": 2268592.41,
       "count": 1200,
-      "average": 1890.493675
+      "average": 1890.4936750000002
     },
     {
       "year": 2023,
@@ -34,6 +34,12 @@
       "total": 2768418.19,
       "count": 1200,
       "average": 2307.015158333333
+    },
+    {
+      "year": 2025,
+      "total": 3004985.91,
+      "count": 1200,
+      "average": 2504.1549250000003
     }
   ]
 }

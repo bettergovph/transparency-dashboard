@@ -1,82 +1,82 @@
 {
   "metadata": {
     "title": "Total Tax Collection by Month (All Years Combined)",
-    "generated_at": "2025-12-03T13:49:14.804911",
-    "years_covered": "2020-2024",
+    "generated_at": "2026-12-29T15:38:40.909712",
+    "years_covered": "2020-2025",
     "note": "Aggregates same month across multiple years"
   },
   "data": [
     {
       "month": "January",
-      "total": 1089200.24,
-      "count": 500,
-      "average": 2178.40048
+      "total": 1434427.4,
+      "count": 600,
+      "average": 2390.7123333333334
     },
     {
       "month": "February",
-      "total": 664321.29,
-      "count": 500,
-      "average": 1328.64258
+      "total": 817518.91,
+      "count": 600,
+      "average": 1362.5315166666667
     },
     {
       "month": "March",
-      "total": 697341.41,
-      "count": 500,
-      "average": 1394.68282
+      "total": 865024.2,
+      "count": 600,
+      "average": 1441.7069999999999
     },
     {
       "month": "April",
-      "total": 1227079.86,
-      "count": 500,
-      "average": 2454.15972
+      "total": 1638077.72,
+      "count": 600,
+      "average": 2730.1295333333333
     },
     {
       "month": "May",
-      "total": 922642.92,
-      "count": 500,
-      "average": 1845.28584
+      "total": 1157163.47,
+      "count": 600,
+      "average": 1928.6057833333332
     },
     {
       "month": "June",
-      "total": 932594.87,
-      "count": 500,
-      "average": 1865.18974
+      "total": 1125787.78,
+      "count": 600,
+      "average": 1876.3129666666666
     },
     {
       "month": "July",
-      "total": 1089081.98,
-      "count": 500,
-      "average": 2178.16396
+      "total": 1414765.67,
+      "count": 600,
+      "average": 2357.9427833333334
     },
     {
       "month": "August",
-      "total": 1021432.1,
-      "count": 500,
-      "average": 2042.8642
+      "total": 1263674.28,
+      "count": 600,
+      "average": 2106.1238
     },
     {
       "month": "September",
-      "total": 758915.86,
-      "count": 500,
-      "average": 1517.83172
+      "total": 930691.49,
+      "count": 600,
+      "average": 1551.1524833333333
     },
     {
       "month": "October",
-      "total": 1080972.19,
-      "count": 500,
-      "average": 2161.94438
+      "total": 1397022.14,
+      "count": 600,
+      "average": 2328.370233333333
     },
     {
       "month": "November",
-      "total": 1071417.57,
-      "count": 500,
-      "average": 2142.83514
+      "total": 1317713.58,
+      "count": 600,
+      "average": 2196.1893
     },
     {
       "month": "December",
-      "total": 838528.52,
-      "count": 500,
-      "average": 1677.05704
+      "total": 1036648.08,
+      "count": 600,
+      "average": 1727.7468
     }
   ]
 }

@@ -1,124 +1,124 @@
 {
   "metadata": {
     "title": "Total Tax Collection by Region",
-    "generated_at": "2025-12-03T13:49:14.794435",
-    "years_covered": "2020-2024",
-    "total_records": 6000
+    "generated_at": "2026-12-29T15:38:40.895882",
+    "years_covered": "2020-2025",
+    "total_records": 7200
   },
   "data": [
     {
       "region": "Large Taxpayers Service",
-      "total": 6902245.35,
-      "count": 60,
-      "average": 115037.4225
+      "total": 8661116.2,
+      "count": 72,
+      "average": 120293.28055555554
     },
     {
       "region": "National Capital Region (NCR)",
-      "total": 2490939.89,
-      "count": 900,
-      "average": 2767.710988888889
+      "total": 3166632.51,
+      "count": 1080,
+      "average": 2932.0671388888886
     },
     {
       "region": "Region IV-A (CALABARZON)",
-      "total": 427258.94,
-      "count": 360,
-      "average": 1186.8303888888888
+      "total": 546097.22,
+      "count": 432,
+      "average": 1264.113935185185
     },
     {
       "region": "Region VII (Central Visayas)",
-      "total": 362858.57,
-      "count": 240,
-      "average": 1511.9107083333333
+      "total": 464624.22,
+      "count": 288,
+      "average": 1613.2785416666666
     },
     {
       "region": "Region III (Central Luzon)",
-      "total": 306895.78,
-      "count": 540,
-      "average": 568.3255185185185
+      "total": 400791.66,
+      "count": 648,
+      "average": 618.5056481481481
     },
     {
       "region": "Region XI (Davao Region)",
-      "total": 206686.63,
-      "count": 300,
-      "average": 688.9554333333333
+      "total": 264839.89,
+      "count": 360,
+      "average": 735.6663611111112
     },
     {
       "region": "Region I (Ilocos Region)",
-      "total": 86792.16,
-      "count": 240,
-      "average": 361.634
+      "total": 111767.13,
+      "count": 288,
+      "average": 388.0803125
     },
     {
       "region": "Region X (Northern Mindanao)",
-      "total": 72284.26,
-      "count": 300,
-      "average": 240.94753333333333
+      "total": 91906.99,
+      "count": 360,
+      "average": 255.29719444444447
     },
     {
       "region": "Region V (Bicol Region)",
-      "total": 70142.94,
-      "count": 360,
-      "average": 194.8415
+      "total": 90963.41,
+      "count": 432,
+      "average": 210.56344907407407
     },
     {
       "region": "Region VI (Western Visayas)",
-      "total": 69514.51,
-      "count": 300,
-      "average": 231.71503333333334
+      "total": 88842.97,
+      "count": 360,
+      "average": 246.78602777777778
     },
     {
       "region": "Negros Island Region (NIR)",
-      "total": 63036.22,
-      "count": 120,
-      "average": 525.3018333333333
+      "total": 80332.53,
+      "count": 144,
+      "average": 557.8647916666666
     },
     {
       "region": "Region II (Cagayan Valley)",
-      "total": 55557.16,
-      "count": 240,
-      "average": 231.48816666666667
+      "total": 71775.3,
+      "count": 288,
+      "average": 249.21979166666668
     },
     {
       "region": "Region VIII (Eastern Visayas)",
-      "total": 52956.15,
-      "count": 360,
-      "average": 147.10041666666666
+      "total": 68911.16,
+      "count": 432,
+      "average": 159.51657407407407
     },
     {
       "region": "Region XII (SOCCSKSARGEN)",
-      "total": 48371.88,
-      "count": 240,
-      "average": 201.5495
-    },
-    {
-      "region": "Cordillera Administrative Region (CAR)",
-      "total": 39966.85,
-      "count": 360,
-      "average": 111.01902777777778
+      "total": 62293.86,
+      "count": 288,
+      "average": 216.298125
     },
     {
       "region": "MIMAROPA Region",
-      "total": 39484.02,
-      "count": 300,
-      "average": 131.6134
+      "total": 50530.11,
+      "count": 360,
+      "average": 140.36141666666666
     },
     {
       "region": "Region XIII (Caraga)",
-      "total": 39016.29,
-      "count": 240,
-      "average": 162.567875
+      "total": 50396.84,
+      "count": 288,
+      "average": 174.98902777777778
+    },
+    {
+      "region": "Cordillera Administrative Region (CAR)",
+      "total": 50306.47,
+      "count": 432,
+      "average": 116.45016203703705
     },
     {
       "region": "Region IX (Zamboanga Peninsula)",
-      "total": 38084.15,
-      "count": 240,
-      "average": 158.68395833333332
+      "total": 48907.0,
+      "count": 300,
+      "average": 163.02333333333334
     },
     {
       "region": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
-      "total": 21437.06,
-      "count": 300,
-      "average": 71.45686666666667
+      "total": 27479.25,
+      "count": 348,
+      "average": 78.96336206896552
     }
   ]
 }

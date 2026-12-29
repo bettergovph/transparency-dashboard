@@ -14,4 +14,7 @@ export function axisCurrency(value: number) {
   return formatCurrency(value, 1).replace('.0', '')
 }
 
+// The Treasury marks its latest full-year report as preliminary.
+export const preliminaryYear = 2025
+
 export const chartColors = ['#0b4fd9', '#4a6b5a', '#8e621e', '#08286e', '#7b519e', '#006f82', '#9c4a59', '#526277']

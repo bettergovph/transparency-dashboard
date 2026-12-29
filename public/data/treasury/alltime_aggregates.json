@@ -3,39 +3,39 @@
     "title": "Treasury All-Time Aggregates",
     "source": "Bureau of Treasury - Cash Operations Report (COR)",
     "description": "Total values for each line item aggregated across all years and months",
-    "generated_at": "2026-01-19T12:02:08.854786",
+    "generated_at": "2026-12-29T15:38:39.418897",
     "date_range": {
       "start_year": 1986,
-      "end_year": 2024,
-      "total_years": 39
+      "end_year": 2025,
+      "total_years": 40
     },
-    "total_line_items": 54,
+    "total_line_items": 49,
     "scale": "Values in thousands of Philippine Pesos",
     "note": "To get actual PHP amounts, multiply values by 1,000",
     "category_summary": [
       {
         "category": "Budgetary Change-In-Cash",
-        "total": 1234377.29,
+        "total": 1153888.29,
         "line_item_count": 1
       },
       {
         "category": "Expenditures",
-        "total": 122268495.84,
+        "total": 134329043.84,
         "line_item_count": 9
       },
       {
         "category": "Financing",
-        "total": 65599234.55,
-        "line_item_count": 12
+        "total": 72403269.55,
+        "line_item_count": 11
       },
       {
         "category": "Revenues",
-        "total": 150565775.21,
-        "line_item_count": 31
+        "total": 163976520.21,
+        "line_item_count": 27
       },
       {
         "category": "Surplus/Deficit",
-        "total": -12427091.84,
+        "total": -14003933.84,
         "line_item_count": 1
       }
     ]
@@ -45,223 +45,199 @@
       "category": "Revenues",
       "subcategory": "",
       "line_item": "",
-      "total": 49964918.07
+      "total": 54418350.07
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "",
-      "total": 44315415.0
+      "total": 48392585.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "BIR",
-      "total": 33728697.0
+      "total": 36838525.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "BIR - Documentary Stamp",
-      "total": 207091.0
+      "total": 232128.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "BIR - Tax Expenditures",
-      "total": 192700.0
+      "total": 208293.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "BOC",
-      "total": 10191903.0
+      "total": 11124575.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "BOC - Tax Expenditures",
-      "total": 243111.0
+      "total": 252930.0
     },
     {
       "category": "Revenues",
       "subcategory": "Tax Revenues",
       "line_item": "Other Offices",
-      "total": 254384.0
+      "total": 306566.0
     },
     {
       "category": "Revenues",
       "subcategory": "Non-tax Revenues",
       "line_item": "",
-      "total": 5649502.07
+      "total": 6025764.07
     },
     {
       "category": "Revenues",
       "subcategory": "Non-tax Revenues",
       "line_item": "BTr Income",
-      "total": 2739757.0
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Fees and Charges*",
-      "total": 65215.0
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Privatization",
-      "total": 328296.81
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Income from Malampaya",
-      "total": 390655.64
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Other non-tax**",
-      "total": 255302.0
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Grants",
-      "total": 30081.08
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "",
-      "total": 62392009.92
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Allotment to LGUs",
-      "total": 10956016.0
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Interest Payments",
-      "total": 9217586.88
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Tax Expenditures",
-      "total": 716980.16
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Subsidy",
-      "total": 2050708.05
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Equity",
-      "total": 209321.0
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "Net Lending",
-      "total": 326518.12
-    },
-    {
-      "category": "Expenditures",
-      "subcategory": "",
-      "line_item": "NG Disbursements",
-      "total": 36395769.71
-    },
-    {
-      "category": "Surplus/Deficit",
-      "subcategory": "",
-      "line_item": "",
-      "total": -12427091.84
-    },
-    {
-      "category": "Financing",
-      "subcategory": "",
-      "line_item": "",
-      "total": 13661469.13
-    },
-    {
-      "category": "Financing",
-      "subcategory": "External (Net)",
-      "line_item": "",
-      "total": 3759398.13
-    },
-    {
-      "category": "Financing",
-      "subcategory": "External (Net)",
-      "line_item": "External (Gross)",
-      "total": 7243010.71
-    },
-    {
-      "category": "Financing",
-      "subcategory": "External (Net)",
-      "line_item": "Less: Amortization",
-      "total": 1895768.58
-    },
-    {
-      "category": "Financing",
-      "subcategory": "Domestic (Net)",
-      "line_item": "",
-      "total": 9894411.0
-    },
-    {
-      "category": "Financing",
-      "subcategory": "Domestic (Net)",
-      "line_item": "Domestic (Gross)",
-      "total": 18729702.0
-    },
-    {
-      "category": "Financing",
-      "subcategory": "Domestic (Net)",
-      "line_item": "Less: Amortization***",
-      "total": 1018036.0
-    },
-    {
-      "category": "Budgetary Change-In-Cash",
-      "subcategory": "",
-      "line_item": "",
-      "total": 1234377.29
+      "total": 2972966.0
     },
     {
       "category": "Revenues",
       "subcategory": "Non-tax Revenues",
       "line_item": "Fees and Charges",
-      "total": 422760.0
+      "total": 565790.0
+    },
+    {
+      "category": "Revenues",
+      "subcategory": "Non-tax Revenues",
+      "line_item": "Privatization",
+      "total": 330290.81
+    },
+    {
+      "category": "Revenues",
+      "subcategory": "Non-tax Revenues",
+      "line_item": "Income from Malampaya",
+      "total": 398678.64
     },
     {
       "category": "Revenues",
       "subcategory": "Non-tax Revenues",
       "line_item": "Other non-tax",
-      "total": 758306.26
+      "total": 1089738.26
+    },
+    {
+      "category": "Revenues",
+      "subcategory": "Non-tax Revenues",
+      "line_item": "Grants",
+      "total": 30523.08
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "",
+      "total": 68422283.92
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Allotment to LGUs",
+      "total": 12107928.0
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Interest Payments",
+      "total": 10081725.88
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Tax Expenditures",
+      "total": 767429.16
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Subsidy",
+      "total": 2157632.05
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Equity",
+      "total": 210758.0
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "Net Lending",
+      "total": 329588.12
+    },
+    {
+      "category": "Expenditures",
+      "subcategory": "",
+      "line_item": "NG Disbursements",
+      "total": 40248112.71
+    },
+    {
+      "category": "Surplus/Deficit",
+      "subcategory": "",
+      "line_item": "",
+      "total": -14003933.84
+    },
+    {
+      "category": "Financing",
+      "subcategory": "",
+      "line_item": "",
+      "total": 15157822.13
+    },
+    {
+      "category": "Financing",
+      "subcategory": "External (Net)",
+      "line_item": "",
+      "total": 4078972.13
+    },
+    {
+      "category": "Financing",
+      "subcategory": "External (Net)",
+      "line_item": "External (Gross)",
+      "total": 7786253.71
+    },
+    {
+      "category": "Financing",
+      "subcategory": "External (Net)",
+      "line_item": "Less: Amortization",
+      "total": 2119437.58
+    },
+    {
+      "category": "Financing",
+      "subcategory": "Domestic (Net)",
+      "line_item": "",
+      "total": 11071190.0
+    },
+    {
+      "category": "Financing",
+      "subcategory": "Domestic (Net)",
+      "line_item": "Domestic (Gross)",
+      "total": 20840300.0
+    },
+    {
+      "category": "Financing",
+      "subcategory": "Domestic (Net)",
+      "line_item": "Less: Amortization",
+      "total": 2577427.0
+    },
+    {
+      "category": "Budgetary Change-In-Cash",
+      "subcategory": "",
+      "line_item": "",
+      "total": 1153888.29
     },
     {
       "category": "Financing",
       "subcategory": "Domestic (Net)",
       "line_item": "Less: Amortization2/ R/",
       "total": 2760884.0
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Tax Revenues",
-      "line_item": "Other Offices **",
-      "total": 17512.0
-    },
-    {
-      "category": "Revenues",
-      "subcategory": "Non-tax Revenues",
-      "line_item": "Fees and Charges  **",
-      "total": 21351.0
     },
     {
       "category": "Financing",
@@ -316,12 +292,6 @@
       "subcategory": "Tax Revenues",
       "line_item": "o.w.  Tax Expenditures",
       "total": 11109.0
-    },
-    {
-      "category": "Financing",
-      "subcategory": "Domestic (Net)",
-      "line_item": "Less: Amortization",
-      "total": 625572.0
     },
     {
       "category": "Revenues",

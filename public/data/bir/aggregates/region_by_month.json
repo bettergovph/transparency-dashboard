@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "Regional Tax Collection by Month (Seasonal Patterns)",
-    "generated_at": "2025-12-03T13:49:14.810674",
-    "years_covered": "2020-2024",
+    "generated_at": "2026-12-29T15:38:40.921462",
+    "years_covered": "2020-2025",
     "note": "Aggregates same month across all years per region"
   },
   "data": [
@@ -12,86 +12,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 2263.25,
-          "count": 25,
-          "average": 90.53
+          "total": 2831.74,
+          "count": 29,
+          "average": 97.64620689655172
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 1553.08,
-          "count": 25,
-          "average": 62.1232
+          "total": 1877.2,
+          "count": 29,
+          "average": 64.73103448275862
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 1505.56,
-          "count": 25,
-          "average": 60.2224
+          "total": 1947.02,
+          "count": 29,
+          "average": 67.13862068965517
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 1854.39,
-          "count": 25,
-          "average": 74.1756
+          "total": 2478.38,
+          "count": 29,
+          "average": 85.46137931034482
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 1627.25,
-          "count": 25,
-          "average": 65.09
+          "total": 2132.98,
+          "count": 29,
+          "average": 73.55103448275862
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 1696.96,
-          "count": 25,
-          "average": 67.8784
+          "total": 2145.28,
+          "count": 29,
+          "average": 73.9751724137931
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 1864.88,
-          "count": 25,
-          "average": 74.5952
+          "total": 2488.54,
+          "count": 29,
+          "average": 85.81172413793104
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 1609.27,
-          "count": 25,
-          "average": 64.3708
+          "total": 2014.38,
+          "count": 29,
+          "average": 69.46137931034482
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 1618.76,
-          "count": 25,
-          "average": 64.7504
+          "total": 2104.84,
+          "count": 29,
+          "average": 72.58068965517242
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 1808.47,
-          "count": 25,
-          "average": 72.3388
+          "total": 2381.99,
+          "count": 29,
+          "average": 82.13758620689654
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 1856.44,
-          "count": 25,
-          "average": 74.2576
+          "total": 2299.22,
+          "count": 29,
+          "average": 79.28344827586206
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 2178.75,
-          "count": 25,
-          "average": 87.15
+          "total": 2777.68,
+          "count": 29,
+          "average": 95.78206896551724
         }
       ]
     },
@@ -101,86 +101,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 3893.15,
-          "count": 30,
-          "average": 129.77166666666668
+          "total": 4970.85,
+          "count": 36,
+          "average": 138.07916666666668
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2289.01,
-          "count": 30,
-          "average": 76.30033333333333
+          "total": 2979.67,
+          "count": 36,
+          "average": 82.76861111111111
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 2603.55,
-          "count": 30,
-          "average": 86.785
+          "total": 3500.2,
+          "count": 36,
+          "average": 97.22777777777777
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 3692.05,
-          "count": 30,
-          "average": 123.06833333333333
+          "total": 4807.31,
+          "count": 36,
+          "average": 133.5363888888889
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 2940.55,
-          "count": 30,
-          "average": 98.01833333333333
+          "total": 3632.32,
+          "count": 36,
+          "average": 100.89777777777778
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 3183.34,
-          "count": 30,
-          "average": 106.11133333333333
+          "total": 4234.54,
+          "count": 36,
+          "average": 117.62611111111111
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 3751.43,
-          "count": 30,
-          "average": 125.04766666666667
+          "total": 4726.66,
+          "count": 36,
+          "average": 131.29611111111112
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 3379.83,
-          "count": 30,
-          "average": 112.661
+          "total": 4059.74,
+          "count": 36,
+          "average": 112.77055555555555
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 3142.13,
-          "count": 30,
-          "average": 104.73766666666667
+          "total": 3802.42,
+          "count": 36,
+          "average": 105.62277777777778
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 3925.2,
-          "count": 30,
-          "average": 130.84
+          "total": 4840.29,
+          "count": 36,
+          "average": 134.4525
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 3341.4,
-          "count": 30,
-          "average": 111.38
+          "total": 4108.47,
+          "count": 36,
+          "average": 114.12416666666667
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 3825.21,
-          "count": 30,
-          "average": 127.507
+          "total": 4644.0,
+          "count": 36,
+          "average": 129.0
         }
       ]
     },
@@ -190,86 +190,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 637995.47,
-          "count": 5,
-          "average": 127599.094
+          "total": 838698.68,
+          "count": 6,
+          "average": 139783.11333333334
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 401761.23,
-          "count": 5,
-          "average": 80352.246
+          "total": 494239.09,
+          "count": 6,
+          "average": 82373.18166666667
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 414126.87,
-          "count": 5,
-          "average": 82825.374
+          "total": 510347.47,
+          "count": 6,
+          "average": 85057.91166666667
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 743547.29,
-          "count": 5,
-          "average": 148709.458
+          "total": 983589.83,
+          "count": 6,
+          "average": 163931.63833333334
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 576159.22,
-          "count": 5,
-          "average": 115231.844
+          "total": 719253.71,
+          "count": 6,
+          "average": 119875.61833333333
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 558148.83,
-          "count": 5,
-          "average": 111629.766
+          "total": 664808.96,
+          "count": 6,
+          "average": 110801.49333333333
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 668223.06,
-          "count": 5,
-          "average": 133644.612
+          "total": 860848.25,
+          "count": 6,
+          "average": 143474.70833333334
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 645879.14,
-          "count": 5,
-          "average": 129175.828
+          "total": 790905.82,
+          "count": 6,
+          "average": 131817.63666666666
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 453479.85,
-          "count": 5,
-          "average": 90695.97
+          "total": 549181.99,
+          "count": 6,
+          "average": 91530.33166666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 651356.07,
-          "count": 5,
-          "average": 130271.214
+          "total": 834823.36,
+          "count": 6,
+          "average": 139137.22666666665
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 660646.36,
-          "count": 5,
-          "average": 132129.272
+          "total": 809766.39,
+          "count": 6,
+          "average": 134961.065
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 490921.96,
-          "count": 5,
-          "average": 98184.392
+          "total": 604652.65,
+          "count": 6,
+          "average": 100775.44166666667
         }
       ]
     },
@@ -279,86 +279,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 4364.33,
-          "count": 25,
-          "average": 174.5732
+          "total": 5710.18,
+          "count": 30,
+          "average": 190.33933333333334
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2362.47,
-          "count": 25,
-          "average": 94.4988
+          "total": 2884.46,
+          "count": 30,
+          "average": 96.14866666666667
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 2603.88,
-          "count": 25,
-          "average": 104.1552
+          "total": 3341.89,
+          "count": 30,
+          "average": 111.39633333333333
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 4136.78,
-          "count": 25,
-          "average": 165.4712
+          "total": 5632.33,
+          "count": 30,
+          "average": 187.74433333333334
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 3095.92,
-          "count": 25,
-          "average": 123.8368
+          "total": 3992.53,
+          "count": 30,
+          "average": 133.08433333333335
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 3311.15,
-          "count": 25,
-          "average": 132.446
+          "total": 4221.24,
+          "count": 30,
+          "average": 140.708
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 3750.26,
-          "count": 25,
-          "average": 150.0104
+          "total": 5015.79,
+          "count": 30,
+          "average": 167.193
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 3131.73,
-          "count": 25,
-          "average": 125.2692
+          "total": 3924.01,
+          "count": 30,
+          "average": 130.80033333333333
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 2742.58,
-          "count": 25,
-          "average": 109.7032
+          "total": 3392.23,
+          "count": 30,
+          "average": 113.07433333333333
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 3781.31,
-          "count": 25,
-          "average": 151.2524
+          "total": 4791.05,
+          "count": 30,
+          "average": 159.70166666666668
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 3219.82,
-          "count": 25,
-          "average": 128.7928
+          "total": 3963.18,
+          "count": 30,
+          "average": 132.106
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 2983.79,
-          "count": 25,
-          "average": 119.3516
+          "total": 3661.22,
+          "count": 30,
+          "average": 122.04066666666667
         }
       ]
     },
@@ -368,86 +368,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 252652.65,
-          "count": 75,
-          "average": 3368.702
+          "total": 335217.7,
+          "count": 90,
+          "average": 3724.641111111111
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 147552.73,
-          "count": 75,
-          "average": 1967.3697333333334
+          "total": 178600.31,
+          "count": 90,
+          "average": 1984.4478888888889
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 152439.68,
-          "count": 75,
-          "average": 2032.5290666666667
+          "total": 188223.59,
+          "count": 90,
+          "average": 2091.373222222222
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 271673.88,
-          "count": 75,
-          "average": 3622.3184
+          "total": 366090.66,
+          "count": 90,
+          "average": 4067.6739999999995
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 188776.97,
-          "count": 75,
-          "average": 2517.0262666666667
+          "total": 235089.8,
+          "count": 90,
+          "average": 2612.108888888889
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 210839.16,
-          "count": 75,
-          "average": 2811.1888
+          "total": 254797.29,
+          "count": 90,
+          "average": 2831.081
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 237085.12,
-          "count": 75,
-          "average": 3161.1349333333333
+          "total": 310467.51,
+          "count": 90,
+          "average": 3449.639
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 203200.7,
-          "count": 75,
-          "average": 2709.3426666666664
+          "total": 254624.86,
+          "count": 90,
+          "average": 2829.165111111111
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 165983.11,
-          "count": 75,
-          "average": 2213.108133333333
+          "total": 206388.1,
+          "count": 90,
+          "average": 2293.201111111111
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 238710.35,
-          "count": 75,
-          "average": 3182.804666666667
+          "total": 315963.69,
+          "count": 90,
+          "average": 3510.7076666666667
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 230077.3,
-          "count": 75,
-          "average": 3067.6973333333335
+          "total": 281294.27,
+          "count": 90,
+          "average": 3125.491888888889
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 191948.24,
-          "count": 75,
-          "average": 2559.3098666666665
+          "total": 239874.73,
+          "count": 90,
+          "average": 2665.2747777777777
         }
       ]
     },
@@ -457,86 +457,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 6116.3,
-          "count": 10,
-          "average": 611.63
+          "total": 8003.11,
+          "count": 12,
+          "average": 666.9258333333333
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 3906.42,
-          "count": 10,
-          "average": 390.642
+          "total": 4746.42,
+          "count": 12,
+          "average": 395.535
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 4361.57,
-          "count": 10,
-          "average": 436.157
+          "total": 5483.76,
+          "count": 12,
+          "average": 456.98
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 7231.29,
-          "count": 10,
-          "average": 723.129
+          "total": 9313.21,
+          "count": 12,
+          "average": 776.1008333333333
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 4680.25,
-          "count": 10,
-          "average": 468.025
+          "total": 6043.53,
+          "count": 12,
+          "average": 503.6275
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 5239.73,
-          "count": 10,
-          "average": 523.973
+          "total": 6894.64,
+          "count": 12,
+          "average": 574.5533333333334
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 5566.54,
-          "count": 10,
-          "average": 556.654
+          "total": 7324.7,
+          "count": 12,
+          "average": 610.3916666666667
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 4840.7,
-          "count": 10,
-          "average": 484.07
+          "total": 6058.18,
+          "count": 12,
+          "average": 504.84833333333336
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 4628.18,
-          "count": 10,
-          "average": 462.818
+          "total": 5857.71,
+          "count": 12,
+          "average": 488.1425
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 6619.46,
-          "count": 10,
-          "average": 661.946
+          "total": 8432.11,
+          "count": 12,
+          "average": 702.6758333333333
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 5120.8,
-          "count": 10,
-          "average": 512.08
+          "total": 6397.94,
+          "count": 12,
+          "average": 533.1616666666666
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 4724.98,
-          "count": 10,
-          "average": 472.498
+          "total": 5777.22,
+          "count": 12,
+          "average": 481.435
         }
       ]
     },
@@ -546,86 +546,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 9009.98,
-          "count": 20,
-          "average": 450.499
+          "total": 11982.91,
+          "count": 24,
+          "average": 499.28791666666666
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 5061.91,
-          "count": 20,
-          "average": 253.0955
+          "total": 6721.82,
+          "count": 24,
+          "average": 280.0758333333333
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 5659.95,
-          "count": 20,
-          "average": 282.9975
+          "total": 7391.59,
+          "count": 24,
+          "average": 307.98291666666665
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 8309.72,
-          "count": 20,
-          "average": 415.486
+          "total": 11557.84,
+          "count": 24,
+          "average": 481.57666666666665
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 6696.21,
-          "count": 20,
-          "average": 334.8105
+          "total": 8706.68,
+          "count": 24,
+          "average": 362.77833333333336
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 7421.33,
-          "count": 20,
-          "average": 371.0665
+          "total": 9509.12,
+          "count": 24,
+          "average": 396.21333333333337
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 7869.29,
-          "count": 20,
-          "average": 393.4645
+          "total": 10435.45,
+          "count": 24,
+          "average": 434.8104166666667
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 7742.94,
-          "count": 20,
-          "average": 387.147
+          "total": 9622.04,
+          "count": 24,
+          "average": 400.91833333333335
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 6275.08,
-          "count": 20,
-          "average": 313.754
+          "total": 7760.02,
+          "count": 24,
+          "average": 323.3341666666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 8171.15,
-          "count": 20,
-          "average": 408.5575
+          "total": 10152.61,
+          "count": 24,
+          "average": 423.0254166666667
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 8021.9,
-          "count": 20,
-          "average": 401.095
+          "total": 9630.97,
+          "count": 24,
+          "average": 401.29041666666666
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 6552.7,
-          "count": 20,
-          "average": 327.635
+          "total": 8296.08,
+          "count": 24,
+          "average": 345.67
         }
       ]
     },
@@ -635,86 +635,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 5484.71,
-          "count": 20,
-          "average": 274.2355
+          "total": 7112.81,
+          "count": 24,
+          "average": 296.36708333333337
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 3236.1,
-          "count": 20,
-          "average": 161.805
+          "total": 4154.08,
+          "count": 24,
+          "average": 173.08666666666667
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 3724.92,
-          "count": 20,
-          "average": 186.246
+          "total": 4913.61,
+          "count": 24,
+          "average": 204.73375
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 5364.21,
-          "count": 20,
-          "average": 268.2105
+          "total": 7236.04,
+          "count": 24,
+          "average": 301.50166666666667
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 4169.59,
-          "count": 20,
-          "average": 208.4795
+          "total": 5396.51,
+          "count": 24,
+          "average": 224.85458333333335
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 4846.01,
-          "count": 20,
-          "average": 242.3005
+          "total": 6476.75,
+          "count": 24,
+          "average": 269.8645833333333
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 4906.8,
-          "count": 20,
-          "average": 245.34
+          "total": 6497.7,
+          "count": 24,
+          "average": 270.7375
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 4840.51,
-          "count": 20,
-          "average": 242.0255
+          "total": 6114.69,
+          "count": 24,
+          "average": 254.77874999999997
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 4139.72,
-          "count": 20,
-          "average": 206.986
+          "total": 5313.42,
+          "count": 24,
+          "average": 221.3925
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 5309.57,
-          "count": 20,
-          "average": 265.4785
+          "total": 6651.5,
+          "count": 24,
+          "average": 277.1458333333333
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 4806.99,
-          "count": 20,
-          "average": 240.3495
+          "total": 6063.82,
+          "count": 24,
+          "average": 252.65916666666666
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 4728.03,
-          "count": 20,
-          "average": 236.4015
+          "total": 5844.37,
+          "count": 24,
+          "average": 243.51541666666665
         }
       ]
     },
@@ -724,86 +724,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 28733.93,
-          "count": 45,
-          "average": 638.5317777777777
+          "total": 39486.47,
+          "count": 54,
+          "average": 731.2309259259259
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 18132.31,
-          "count": 45,
-          "average": 402.94022222222225
+          "total": 22809.91,
+          "count": 54,
+          "average": 422.4057407407407
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 19984.48,
-          "count": 45,
-          "average": 444.0995555555556
+          "total": 25607.8,
+          "count": 54,
+          "average": 474.2185185185185
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 32275.5,
-          "count": 45,
-          "average": 717.2333333333333
+          "total": 45592.18,
+          "count": 54,
+          "average": 844.2996296296296
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 25916.47,
-          "count": 45,
-          "average": 575.9215555555555
+          "total": 33499.33,
+          "count": 54,
+          "average": 620.357962962963
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 25612.25,
-          "count": 45,
-          "average": 569.1611111111112
+          "total": 31895.48,
+          "count": 54,
+          "average": 590.6570370370371
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 28430.36,
-          "count": 45,
-          "average": 631.7857777777778
+          "total": 39314.21,
+          "count": 54,
+          "average": 728.0409259259259
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 26958.94,
-          "count": 45,
-          "average": 599.0875555555556
+          "total": 34305.82,
+          "count": 54,
+          "average": 635.292962962963
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 20740.78,
-          "count": 45,
-          "average": 460.9062222222222
+          "total": 25961.37,
+          "count": 54,
+          "average": 480.7661111111111
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 29214.98,
-          "count": 45,
-          "average": 649.2217777777778
+          "total": 38620.09,
+          "count": 54,
+          "average": 715.1868518518518
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 28270.05,
-          "count": 45,
-          "average": 628.2233333333334
+          "total": 35553.06,
+          "count": 54,
+          "average": 658.39
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 22625.73,
-          "count": 45,
-          "average": 502.794
+          "total": 28145.94,
+          "count": 54,
+          "average": 521.2211111111111
         }
       ]
     },
@@ -813,86 +813,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 42452.8,
-          "count": 30,
-          "average": 1415.0933333333332
+          "total": 55368.35,
+          "count": 36,
+          "average": 1538.009722222222
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 24798.69,
-          "count": 30,
-          "average": 826.623
+          "total": 30652.76,
+          "count": 36,
+          "average": 851.4655555555555
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 29049.28,
-          "count": 30,
-          "average": 968.3093333333334
+          "total": 36249.97,
+          "count": 36,
+          "average": 1006.9436111111112
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 45452.88,
-          "count": 30,
-          "average": 1515.096
+          "total": 61761.3,
+          "count": 36,
+          "average": 1715.5916666666667
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 33426.84,
-          "count": 30,
-          "average": 1114.228
+          "total": 42882.37,
+          "count": 36,
+          "average": 1191.1769444444444
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 34700.59,
-          "count": 30,
-          "average": 1156.6863333333333
+          "total": 42847.85,
+          "count": 36,
+          "average": 1190.2180555555556
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 39999.4,
-          "count": 30,
-          "average": 1333.3133333333333
+          "total": 52670.74,
+          "count": 36,
+          "average": 1463.076111111111
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 36361.35,
-          "count": 30,
-          "average": 1212.045
+          "total": 46255.25,
+          "count": 36,
+          "average": 1284.8680555555557
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 28318.05,
-          "count": 30,
-          "average": 943.935
+          "total": 35527.97,
+          "count": 36,
+          "average": 986.8880555555556
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 41386.01,
-          "count": 30,
-          "average": 1379.5336666666667
+          "total": 53449.52,
+          "count": 36,
+          "average": 1484.7088888888889
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 38579.58,
-          "count": 30,
-          "average": 1285.986
+          "total": 48362.43,
+          "count": 36,
+          "average": 1343.4008333333334
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 32733.47,
-          "count": 30,
-          "average": 1091.1156666666666
+          "total": 40068.71,
+          "count": 36,
+          "average": 1113.0197222222223
         }
       ]
     },
@@ -902,86 +902,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 3994.94,
-          "count": 20,
-          "average": 199.747
+          "total": 5146.64,
+          "count": 25,
+          "average": 205.8656
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2213.26,
-          "count": 20,
-          "average": 110.663
+          "total": 2799.44,
+          "count": 25,
+          "average": 111.9776
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 2599.62,
-          "count": 20,
-          "average": 129.981
+          "total": 3314.97,
+          "count": 25,
+          "average": 132.59879999999998
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 3691.18,
-          "count": 20,
-          "average": 184.559
+          "total": 4901.97,
+          "count": 25,
+          "average": 196.0788
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 2773.5,
-          "count": 20,
-          "average": 138.675
+          "total": 3596.11,
+          "count": 25,
+          "average": 143.8444
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 3083.34,
-          "count": 20,
-          "average": 154.167
+          "total": 3960.54,
+          "count": 25,
+          "average": 158.4216
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 3615.21,
-          "count": 20,
-          "average": 180.7605
+          "total": 4675.06,
+          "count": 25,
+          "average": 187.00240000000002
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 3046.93,
-          "count": 20,
-          "average": 152.3465
+          "total": 3862.32,
+          "count": 25,
+          "average": 154.49280000000002
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 2878.29,
-          "count": 20,
-          "average": 143.9145
+          "total": 3606.99,
+          "count": 25,
+          "average": 144.2796
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 3727.79,
-          "count": 20,
-          "average": 186.3895
+          "total": 4725.22,
+          "count": 25,
+          "average": 189.0088
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 3108.68,
-          "count": 20,
-          "average": 155.434
+          "total": 3926.94,
+          "count": 25,
+          "average": 157.0776
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 3351.41,
-          "count": 20,
-          "average": 167.5705
+          "total": 4390.8,
+          "count": 25,
+          "average": 175.632
         }
       ]
     },
@@ -991,86 +991,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 7496.93,
-          "count": 30,
-          "average": 249.89766666666668
+          "total": 9951.26,
+          "count": 36,
+          "average": 276.4238888888889
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 3835.61,
-          "count": 30,
-          "average": 127.85366666666667
+          "total": 4872.71,
+          "count": 36,
+          "average": 135.35305555555556
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 4513.58,
-          "count": 30,
-          "average": 150.45266666666666
+          "total": 6020.24,
+          "count": 36,
+          "average": 167.2288888888889
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 6610.43,
-          "count": 30,
-          "average": 220.34766666666667
+          "total": 9134.53,
+          "count": 36,
+          "average": 253.73694444444448
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 4915.31,
-          "count": 30,
-          "average": 163.84366666666668
+          "total": 6418.98,
+          "count": 36,
+          "average": 178.30499999999998
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 5674.05,
-          "count": 30,
-          "average": 189.135
+          "total": 7567.66,
+          "count": 36,
+          "average": 210.21277777777777
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 6671.37,
-          "count": 30,
-          "average": 222.379
+          "total": 8904.62,
+          "count": 36,
+          "average": 247.3505555555556
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 5731.62,
-          "count": 30,
-          "average": 191.054
+          "total": 7195.07,
+          "count": 36,
+          "average": 199.86305555555555
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 5310.88,
-          "count": 30,
-          "average": 177.02933333333334
+          "total": 6518.67,
+          "count": 36,
+          "average": 181.07416666666666
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 6828.7,
-          "count": 30,
-          "average": 227.62333333333333
+          "total": 8814.26,
+          "count": 36,
+          "average": 244.84055555555557
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 5877.54,
-          "count": 30,
-          "average": 195.918
+          "total": 7357.28,
+          "count": 36,
+          "average": 204.36888888888888
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 6676.92,
-          "count": 30,
-          "average": 222.564
+          "total": 8208.13,
+          "count": 36,
+          "average": 228.0036111111111
         }
       ]
     },
@@ -1080,86 +1080,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 7496.36,
-          "count": 25,
-          "average": 299.8544
+          "total": 9578.43,
+          "count": 30,
+          "average": 319.281
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 3942.46,
-          "count": 25,
-          "average": 157.6984
+          "total": 4986.89,
+          "count": 30,
+          "average": 166.22966666666667
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 4691.86,
-          "count": 25,
-          "average": 187.6744
+          "total": 5925.48,
+          "count": 30,
+          "average": 197.516
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 7001.5,
-          "count": 25,
-          "average": 280.06
+          "total": 9550.4,
+          "count": 30,
+          "average": 318.34666666666664
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 5049.17,
-          "count": 25,
-          "average": 201.9668
+          "total": 6352.93,
+          "count": 30,
+          "average": 211.76433333333335
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 5958.95,
-          "count": 25,
-          "average": 238.358
+          "total": 7639.77,
+          "count": 30,
+          "average": 254.65900000000002
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 6641.12,
-          "count": 25,
-          "average": 265.6448
+          "total": 8598.53,
+          "count": 30,
+          "average": 286.6176666666667
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 5392.28,
-          "count": 25,
-          "average": 215.6912
+          "total": 6812.39,
+          "count": 30,
+          "average": 227.07966666666667
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 5155.63,
-          "count": 25,
-          "average": 206.2252
+          "total": 6432.48,
+          "count": 30,
+          "average": 214.416
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 6829.93,
-          "count": 25,
-          "average": 273.1972
+          "total": 8869.91,
+          "count": 30,
+          "average": 295.66366666666664
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 5434.33,
-          "count": 25,
-          "average": 217.3732
+          "total": 6844.95,
+          "count": 30,
+          "average": 228.165
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 5920.92,
-          "count": 25,
-          "average": 236.8368
+          "total": 7250.81,
+          "count": 30,
+          "average": 241.69366666666667
         }
       ]
     },
@@ -1169,86 +1169,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 35346.23,
-          "count": 20,
-          "average": 1767.3115
+          "total": 45730.89,
+          "count": 24,
+          "average": 1905.45375
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 20319.77,
-          "count": 20,
-          "average": 1015.9885
+          "total": 25279.14,
+          "count": 24,
+          "average": 1053.2975
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 21910.47,
-          "count": 20,
-          "average": 1095.5235
+          "total": 27841.49,
+          "count": 24,
+          "average": 1160.0620833333335
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 43551.86,
-          "count": 20,
-          "average": 2177.593
+          "total": 58246.24,
+          "count": 24,
+          "average": 2426.9266666666667
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 29957.01,
-          "count": 20,
-          "average": 1497.8505
+          "total": 37878.91,
+          "count": 24,
+          "average": 1578.287916666667
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 29227.45,
-          "count": 20,
-          "average": 1461.3725
+          "total": 36029.42,
+          "count": 24,
+          "average": 1501.2258333333332
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 31607.97,
-          "count": 20,
-          "average": 1580.3985
+          "total": 41833.83,
+          "count": 24,
+          "average": 1743.07625
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 33779.18,
-          "count": 20,
-          "average": 1688.959
+          "total": 43119.48,
+          "count": 24,
+          "average": 1796.6450000000002
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 23658.17,
-          "count": 20,
-          "average": 1182.9085
+          "total": 30137.03,
+          "count": 24,
+          "average": 1255.7095833333333
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 32879.18,
-          "count": 20,
-          "average": 1643.959
+          "total": 43008.94,
+          "count": 24,
+          "average": 1792.0391666666667
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 35003.21,
-          "count": 20,
-          "average": 1750.1605
+          "total": 44058.15,
+          "count": 24,
+          "average": 1835.7562500000001
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 25618.07,
-          "count": 20,
-          "average": 1280.9035
+          "total": 31460.7,
+          "count": 24,
+          "average": 1310.8625
         }
       ]
     },
@@ -1258,86 +1258,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 5036.3,
-          "count": 30,
-          "average": 167.87666666666667
+          "total": 6611.42,
+          "count": 36,
+          "average": 183.65055555555557
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2971.59,
-          "count": 30,
-          "average": 99.053
+          "total": 3935.29,
+          "count": 36,
+          "average": 109.31361111111111
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 3422.3,
-          "count": 30,
-          "average": 114.07666666666667
+          "total": 4623.87,
+          "count": 36,
+          "average": 128.44083333333333
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 5172.19,
-          "count": 30,
-          "average": 172.40633333333332
+          "total": 7119.12,
+          "count": 36,
+          "average": 197.75333333333333
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 4203.95,
-          "count": 30,
-          "average": 140.13166666666666
+          "total": 5648.6,
+          "count": 36,
+          "average": 156.90555555555557
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 4326.71,
-          "count": 30,
-          "average": 144.22366666666667
+          "total": 5710.88,
+          "count": 36,
+          "average": 158.63555555555556
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 5062.83,
-          "count": 30,
-          "average": 168.761
+          "total": 6624.57,
+          "count": 36,
+          "average": 184.01583333333332
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 4434.03,
-          "count": 30,
-          "average": 147.801
+          "total": 5559.38,
+          "count": 36,
+          "average": 154.4272222222222
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 4267.41,
-          "count": 30,
-          "average": 142.247
+          "total": 5361.91,
+          "count": 36,
+          "average": 148.94194444444443
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 5031.76,
-          "count": 30,
-          "average": 167.72533333333334
+          "total": 6488.88,
+          "count": 36,
+          "average": 180.24666666666667
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 4269.86,
-          "count": 30,
-          "average": 142.32866666666666
+          "total": 5323.11,
+          "count": 36,
+          "average": 147.86416666666665
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 4757.22,
-          "count": 30,
-          "average": 158.574
+          "total": 5904.13,
+          "count": 36,
+          "average": 164.00361111111113
         }
       ]
     },
@@ -1347,86 +1347,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 7282.18,
-          "count": 25,
-          "average": 291.2872
+          "total": 9401.04,
+          "count": 30,
+          "average": 313.36800000000005
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 4270.4,
-          "count": 25,
-          "average": 170.816
+          "total": 5413.91,
+          "count": 30,
+          "average": 180.46366666666665
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 4956.58,
-          "count": 25,
-          "average": 198.2632
+          "total": 6442.82,
+          "count": 30,
+          "average": 214.76066666666665
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 7049.04,
-          "count": 25,
-          "average": 281.9616
+          "total": 9364.22,
+          "count": 30,
+          "average": 312.1406666666666
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 5409.89,
-          "count": 25,
-          "average": 216.3956
+          "total": 6704.17,
+          "count": 30,
+          "average": 223.47233333333332
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 5822.15,
-          "count": 25,
-          "average": 232.886
+          "total": 7779.16,
+          "count": 30,
+          "average": 259.30533333333335
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 6459.5,
-          "count": 25,
-          "average": 258.38
+          "total": 8450.54,
+          "count": 30,
+          "average": 281.6846666666667
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 6038.93,
-          "count": 25,
-          "average": 241.5572
+          "total": 7444.58,
+          "count": 30,
+          "average": 248.15266666666668
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 5453.24,
-          "count": 25,
-          "average": 218.1296
+          "total": 6777.41,
+          "count": 30,
+          "average": 225.91366666666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 7307.07,
-          "count": 25,
-          "average": 292.2828
+          "total": 9095.63,
+          "count": 30,
+          "average": 303.18766666666664
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 6078.33,
-          "count": 25,
-          "average": 243.1332
+          "total": 7485.39,
+          "count": 30,
+          "average": 249.513
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 6156.95,
-          "count": 25,
-          "average": 246.278
+          "total": 7548.12,
+          "count": 30,
+          "average": 251.60399999999998
         }
       ]
     },
@@ -1436,86 +1436,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 20697.83,
-          "count": 25,
-          "average": 827.9132
+          "total": 26956.18,
+          "count": 30,
+          "average": 898.5393333333334
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 11206.08,
-          "count": 25,
-          "average": 448.2432
+          "total": 14345.27,
+          "count": 30,
+          "average": 478.1756666666667
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 13252.67,
-          "count": 25,
-          "average": 530.1068
+          "total": 16181.06,
+          "count": 30,
+          "average": 539.3686666666666
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 22134.58,
-          "count": 25,
-          "average": 885.3832
+          "total": 30559.18,
+          "count": 30,
+          "average": 1018.6393333333333
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 16419.14,
-          "count": 25,
-          "average": 656.7656
+          "total": 21599.06,
+          "count": 30,
+          "average": 719.9686666666668
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 16502.05,
-          "count": 25,
-          "average": 660.082
+          "total": 20101.04,
+          "count": 30,
+          "average": 670.0346666666667
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 19547.96,
-          "count": 25,
-          "average": 781.9184
+          "total": 25316.05,
+          "count": 30,
+          "average": 843.8683333333333
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 17701.19,
-          "count": 25,
-          "average": 708.0476
+          "total": 22542.13,
+          "count": 30,
+          "average": 751.4043333333334
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 14480.0,
-          "count": 25,
-          "average": 579.2
+          "total": 17983.25,
+          "count": 30,
+          "average": 599.4416666666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 19761.72,
-          "count": 25,
-          "average": 790.4688
+          "total": 25323.14,
+          "count": 30,
+          "average": 844.1046666666666
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 19815.86,
-          "count": 25,
-          "average": 792.6344
+          "total": 25478.5,
+          "count": 30,
+          "average": 849.2833333333333
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 15167.55,
-          "count": 25,
-          "average": 606.702
+          "total": 18455.03,
+          "count": 30,
+          "average": 615.1676666666666
         }
       ]
     },
@@ -1525,86 +1525,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 4920.16,
-          "count": 20,
-          "average": 246.008
+          "total": 6404.36,
+          "count": 24,
+          "average": 266.8483333333333
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2652.63,
-          "count": 20,
-          "average": 132.6315
+          "total": 3282.32,
+          "count": 24,
+          "average": 136.76333333333335
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 3264.66,
-          "count": 20,
-          "average": 163.233
+          "total": 4219.39,
+          "count": 24,
+          "average": 175.80791666666667
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 4761.9,
-          "count": 20,
-          "average": 238.095
+          "total": 6390.25,
+          "count": 24,
+          "average": 266.2604166666667
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 3404.65,
-          "count": 20,
-          "average": 170.2325
+          "total": 4417.07,
+          "count": 24,
+          "average": 184.04458333333332
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 3818.0,
-          "count": 20,
-          "average": 190.9
+          "total": 4947.03,
+          "count": 24,
+          "average": 206.12625
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 4704.7,
-          "count": 20,
-          "average": 235.235
+          "total": 6100.89,
+          "count": 24,
+          "average": 254.20375
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 3992.15,
-          "count": 20,
-          "average": 199.6075
+          "total": 5011.43,
+          "count": 24,
+          "average": 208.80958333333334
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 3430.71,
-          "count": 20,
-          "average": 171.5355
+          "total": 4394.14,
+          "count": 24,
+          "average": 183.08916666666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 4580.05,
-          "count": 20,
-          "average": 229.0025
+          "total": 5871.34,
+          "count": 24,
+          "average": 244.63916666666668
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 4361.85,
-          "count": 20,
-          "average": 218.0925
+          "total": 5490.1,
+          "count": 24,
+          "average": 228.7541666666667
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 4480.42,
-          "count": 20,
-          "average": 224.021
+          "total": 5765.54,
+          "count": 24,
+          "average": 240.23083333333332
         }
       ]
     },
@@ -1614,86 +1614,86 @@
         {
           "month": "January",
           "month_num": 1,
-          "total": 3962.74,
-          "count": 20,
-          "average": 198.137
+          "total": 5264.38,
+          "count": 24,
+          "average": 219.34916666666666
         },
         {
           "month": "February",
           "month_num": 2,
-          "total": 2255.54,
-          "count": 20,
-          "average": 112.777
+          "total": 2938.22,
+          "count": 24,
+          "average": 122.42583333333333
         },
         {
           "month": "March",
           "month_num": 3,
-          "total": 2669.93,
-          "count": 20,
-          "average": 133.4965
+          "total": 3447.98,
+          "count": 24,
+          "average": 143.66583333333332
         },
         {
           "month": "April",
           "month_num": 4,
-          "total": 3569.19,
-          "count": 20,
-          "average": 178.4595
+          "total": 4752.73,
+          "count": 24,
+          "average": 198.03041666666664
         },
         {
           "month": "May",
           "month_num": 5,
-          "total": 3021.03,
-          "count": 20,
-          "average": 151.0515
+          "total": 3917.88,
+          "count": 24,
+          "average": 163.245
         },
         {
           "month": "June",
           "month_num": 6,
-          "total": 3182.82,
-          "count": 20,
-          "average": 159.141
+          "total": 4221.13,
+          "count": 24,
+          "average": 175.88041666666666
         },
         {
           "month": "July",
           "month_num": 7,
-          "total": 3324.18,
-          "count": 20,
-          "average": 166.209
+          "total": 4472.03,
+          "count": 24,
+          "average": 186.3345833333333
         },
         {
           "month": "August",
           "month_num": 8,
-          "total": 3370.68,
-          "count": 20,
-          "average": 168.534
+          "total": 4242.71,
+          "count": 24,
+          "average": 176.77958333333333
         },
         {
           "month": "September",
           "month_num": 9,
-          "total": 3213.29,
-          "count": 20,
-          "average": 160.6645
+          "total": 4189.54,
+          "count": 24,
+          "average": 174.56416666666667
         },
         {
           "month": "October",
           "month_num": 10,
-          "total": 3743.42,
-          "count": 20,
-          "average": 187.171
+          "total": 4718.61,
+          "count": 24,
+          "average": 196.60875
         },
         {
           "month": "November",
           "month_num": 11,
-          "total": 3527.27,
-          "count": 20,
-          "average": 176.3635
+          "total": 4309.41,
+          "count": 24,
+          "average": 179.55875
         },
         {
           "month": "December",
           "month_num": 12,
-          "total": 3176.2,
-          "count": 20,
-          "average": 158.81
+          "total": 3922.22,
+          "count": 24,
+          "average": 163.42583333333332
         }
       ]
     }

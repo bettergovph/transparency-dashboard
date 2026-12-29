@@ -6,7 +6,7 @@ import PageMasthead from '@/components/PageMasthead'
 import { RevenueStatus, ReportPanel } from './revenue/RevenueControls'
 import { TreasuryNavigation, TreasurySummary, TreasuryTrend } from './revenue/TreasuryControls'
 import TreasuryTable, { type TreasuryItem } from './revenue/TreasuryTable'
-import { axisCurrency, chartColors, formatCurrency } from './revenue/chart'
+import { axisCurrency, chartColors, formatCurrency, preliminaryYear } from './revenue/chart'
 import {
   BarChart,
   Bar,
@@ -304,7 +304,7 @@ const TreasuryByYear = () => {
             <ReportPanel
               title={`Cash operations in ${selectedYear}`}
               icon={Table2}
-              description="Select a row to compare its values across years."
+              description={`${selectedYear === preliminaryYear ? 'These figures are preliminary. ' : ''}Select a row to compare its values across years.`}
             >
               <TreasuryTable rows={yearlyRows} year={selectedYear} onSelect={setSelectedLineItem} />
             </ReportPanel>
