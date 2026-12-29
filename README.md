@@ -182,6 +182,9 @@ npm run gaa:reload              # Re-import and configure search only
 ```bash
 # Full pipeline: DEPDev reports → JSON (see data/oda/README.md)
 npm run oda:pipeline
+
+# JSON → MeiliSearch, for the search on the home page:
+npm run oda:reload
 ```
 
 #### Sitemap Generation

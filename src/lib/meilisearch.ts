@@ -14,6 +14,7 @@ const client = new MeiliSearch({
 export const searchIndex = client.index(MEILISEARCH_INDEX_NAME)
 export const budgetIndex = client.index('gaa')
 export const dpwhIndex = client.index('dpwh')
+export const loansIndex = client.index('oda')
 export const awardeesIndex = client.index('philgeps_awardees')
 export const areasIndex = client.index('philgeps_area_of_deliveries')
 export const organizationsIndex = client.index('philgeps_organizations')

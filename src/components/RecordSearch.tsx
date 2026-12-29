@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Building2, FileText, HardHat, Landmark, Loader2, MapPin, Search, Users, X } from 'lucide-react'
+import { ArrowRight, Building2, FileText, Handshake, HardHat, Landmark, Loader2, MapPin, Search, Users, X } from 'lucide-react'
 import { displayRecord } from '@/lib/utils'
-import { searchIndex, budgetIndex, dpwhIndex, awardeesIndex, areasIndex, organizationsIndex } from '@/lib/meilisearch'
+import { searchIndex, budgetIndex, dpwhIndex, loansIndex, awardeesIndex, areasIndex, organizationsIndex } from '@/lib/meilisearch'
 
 const indices = [
   { index: searchIndex, label: 'Contract', path: '/procurement', icon: FileText },
   { index: budgetIndex, label: 'Budget item', path: '/budget/search', icon: Landmark },
   { index: dpwhIndex, label: 'Project', path: '/dpwh', icon: HardHat },
+  { index: loansIndex, label: 'Loan', path: '/loans/browse', icon: Handshake },
   { index: awardeesIndex, label: 'Contractor', path: '/awardees', icon: Users },
   { index: organizationsIndex, label: 'Organization', path: '/organizations', icon: Building2 },
   { index: areasIndex, label: 'Location', path: '/locations', icon: MapPin },
@@ -16,7 +17,11 @@ const indices = [
 async function lookup(query: string) {
   const keyword = encodeURIComponent(query)
   const groups = await Promise.allSettled(indices.map(async ({ index, label, icon, path }) => {
-    const { hits, estimatedTotalHits } = await index.search(query, { limit: 2 })
+    const { hits, estimatedTotalHits } = await index.search(query, {
+      limit: 2,
+      // The Browse loans page only lists loans that match every word.
+      matchingStrategy: label === 'Loan' ? 'all' : 'last',
+    })
     const url = path + '?q=' + keyword
     const results = hits.map(hit => {
       const result = { label, icon, url }
@@ -27,6 +32,7 @@ async function lookup(query: string) {
         detail: hit.location?.province || hit.location?.region,
         url: hit.contractId ? path + '/projects/' + encodeURIComponent(hit.contractId) : url,
       }
+      if (label === 'Loan') return { ...result, title: hit.title, detail: hit.partner, url: '/loans/projects/' + hit.project }
       const name = hit.awardee_name || hit.organization_name || hit.area_of_delivery
       return { ...result, title: name, detail: hit.count === 1 ? '1 contract' : (hit.count || 0).toLocaleString('en-PH') + ' contracts', url: path + '/' + encodeURIComponent(name) }
     })
@@ -37,7 +43,7 @@ async function lookup(query: string) {
 
   // Enter searches the record index with the most matches. Directory suggestions
   // are separate destinations and should only be opened by explicit selection.
-  const best = groups.slice(0, 3).flatMap(group => group.status === 'fulfilled' ? [group.value] : [])
+  const best = groups.slice(0, 4).flatMap(group => group.status === 'fulfilled' ? [group.value] : [])
     .sort((a, b) => b.count - a.count)[0]
   return {
     query,
@@ -108,7 +114,7 @@ export default function RecordSearch() {
           <Search size={21} className="ml-4 shrink-0 text-gray-500 max-sm:hidden" aria-hidden />
           <input
             ref={input}
-            aria-label="Search contracts, budget items, and infrastructure projects"
+            aria-label="Search contracts, budget items, infrastructure projects, and loans"
             role="combobox"
             aria-autocomplete="list"
             aria-controls={visible ? 'record-options' : undefined}
@@ -133,7 +139,7 @@ export default function RecordSearch() {
                 setSelected(event.key === 'ArrowDown' ? (selected === last ? 0 : selected + 1) : (selected <= 0 ? last : selected - 1))
               }
             }}
-            placeholder="Search contracts, budgets, or projects"
+            placeholder="Search contracts, budgets, projects, or loans"
             className="h-12 min-w-0 flex-1 px-3 text-base max-lg:placeholder:text-transparent! outline-none! focus-visible:shadow-none! sm:h-14 sm:text-[17px]"
           />
           {!value && <span aria-hidden className="pointer-events-none absolute left-3 text-base text-gray-500 sm:left-12 lg:hidden">Search records</span>}
