@@ -42,7 +42,7 @@ https://github.com/<your-username>/transparency-dashboard.git
 
 ```bash
 git clone <your-forked-repository-url>
-cd philgeps
+cd transparency-dashboard
 npm install
 ```
 
@@ -60,11 +60,9 @@ Edit `.env` with your configuration:
 VITE_MEILISEARCH_HOST=http://localhost:7700
 VITE_MEILISEARCH_API_KEY=your_master_key_here
 VITE_MEILISEARCH_INDEX_NAME=philgeps
-
-# Application Configuration
-VITE_APP_NAME=PHILGEPS Search
-VITE_APP_DESCRIPTION=Government Procurement Search Platform
 ```
+
+You can skip this step if you only need the pages that work without MeiliSearch (see step 3).
 
 ### 3. Start Development Server
 
@@ -73,6 +71,10 @@ npm run dev
 ```
 
 Visit `http://localhost:5173` to see your application running!
+
+Many pages read JSON files that are already in the repository, so they work right away: Budget (departments, agencies and regions), BIR, Treasury, Loans, `/universe`, and the DPWH overview, regions, provinces, categories and contractors lists.
+
+These need a MeiliSearch server with the data loaded: procurement search, the Contractors, Organizations, Locations and Categories directories and their detail pages, budget search and line-item pages, DPWH project search and single DPWH contractor pages. Without one, most of them show "Could not load" or "unavailable". See [data/README.md](data/README.md) to set it up.
 
 ## 📋 Search Fields
 
@@ -148,8 +150,6 @@ The data loading process includes:
 | `VITE_MEILISEARCH_HOST` | MeiliSearch server URL | `http://localhost:7700` |
 | `VITE_MEILISEARCH_API_KEY` | MeiliSearch API key | `masterKey` |
 | `VITE_MEILISEARCH_INDEX_NAME` | Search index name | `philgeps` |
-| `VITE_APP_NAME` | Application name | `PHILGEPS Search` |
-| `VITE_APP_DESCRIPTION` | App description | `Government Procurement Search Platform` |
 
 ## 🧪 Development
 
@@ -194,14 +194,13 @@ npm run generate:sitemaps:all        # Generate all sitemaps
 
 #### Search & Data
 ```bash
-npm run seed            # Seed MeiliSearch with sample data
 npm run search:stats    # Display search statistics
 ```
 
 ### Project Structure
 
 ```
-philgeps/
+transparency-dashboard/
 ├── src/
 │   ├── components/
 │   │   ├── ui/                      # shadcn/ui components

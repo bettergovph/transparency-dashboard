@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "seed": "node seed-meilisearch.mjs",
     "search:stats": "node scripts/search-stats.mjs",
     "test:department-csv": "node scripts/test-department-csv-download.mjs",
     "test:loans-data": "node scripts/test-loans-data.mjs",
